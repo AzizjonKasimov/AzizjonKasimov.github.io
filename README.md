@@ -12,8 +12,8 @@ by GitHub Actions. The site is in English, Korean, German, Russian, Uzbek, and C
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Homepage: photo, headline metrics with small charts, selected work, how I build (with two personal apps and the body physics engine), experience, skills, credentials, contact |
-| `work/<slug>/index.html` | Case-study pages: work projects (`semantic-search`, `aws-data-pipeline`, `solar-mlops`, `catalog-agent`) and personal projects (`expense-tracker`, `network-app`, `body-physics`) |
+| `index.html` | Homepage: photo, headline metrics with small charts, selected work, how I build (with the Sorted app and the body physics engine), experience, skills, credentials, contact |
+| `work/<slug>/index.html` | Case-study pages: work projects (`semantic-search`, `aws-data-pipeline`, `solar-mlops`, `catalog-agent`) and personal projects (`expense-tracker`, `body-physics`). `network-app` is kept but not built (below) |
 | `ko/`, `de/`, `ru/`, `uz/`, `zh/` | The same pages in Korean, German, Russian, Uzbek, and Chinese; each new language gets its own folder |
 | `404.html` | Not-found page (English only); GitHub Pages serves it for unknown URLs |
 | `partials/` | Shared `<head>` tags, header (with the language menu), and footer, plus the diagram icons (`icons/`), the work-card drawings (`art/`), the hero stats' drawings (`stats/`), and the case-study figure drawings (`figures/`), inlined into pages at build time |
@@ -237,8 +237,16 @@ sentence you change.
 3. Add a card to the Selected work section in `index.html` (or, for a personal project, to the How
    I build section), and update the previous/next links at the bottom of the neighboring case
    studies. The links run in one loop: the four work case studies, then Sorted (the expense
-   tracker), Network App, and the body physics engine.
+   tracker) and the body physics engine.
 4. Make the same changes in every language folder, then run `npm run check`.
+
+### Hidden case study
+
+The Network App case study (`work/network-app/` in every language) has been hidden since
+2026-11-29: its app moved into Notes and its repository was deleted. Its pages stay in the repo but
+are not in `pages` in `site.mjs`, so they are not built, published, or in the sitemap, and nothing
+links to them. To bring it back, add it to `pages` again, restore its How I build card and the
+previous/next links from the commit that hid it, and update its links to the deleted repository.
 
 ## Social preview image and touch icon
 

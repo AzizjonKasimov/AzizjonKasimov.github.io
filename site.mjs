@@ -14,7 +14,6 @@ export const pages = [
   'work/solar-mlops/index.html',
   'work/catalog-agent/index.html',
   'work/expense-tracker/index.html',
-  'work/network-app/index.html',
   'work/body-physics/index.html',
 ]
 
