@@ -72,6 +72,13 @@
       function gtag() {
         dataLayer.push(arguments);
       }
+      // The owner's own browsers send nothing. Opening the game page with #toggle-goatcounter
+      // (/realistic-human-body-deformation-physics/#toggle-goatcounter) makes GoatCounter keep
+      // skipgc=t in the browser for this address, which both sites share, and Google Analytics'
+      // own switch turns its measurement off wherever that mark is found.
+      try {
+        if (localStorage.getItem('skipgc') === 't') window['ga-disable-G-1FK1J6QDJP'] = true;
+      } catch (e) {}
       // No page view for an English page that is redirecting to a translation. The translated page
       // reports the referrer the visitor had before the redirect, not the English page.
       if (!window.langRedirect) {

@@ -9,7 +9,9 @@
 // - no redirect for an English-first browser, a language the site does not have, a click inside
 //   the site, a translated page, or the 404 page;
 // - the redirect still works when browser storage is blocked;
-// - the translated page reports the visitor's original referrer to analytics, once.
+// - the translated page reports the visitor's original referrer to analytics, once;
+// - Google Analytics is off in the owner's browsers, which GoatCounter's switch on the game page
+//   marks with skipgc=t, and on for every other visitor.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -20,9 +22,10 @@ const docs = resolve(import.meta.dirname, '..', 'docs')
 const inlineScripts = (file) =>
   [...readFileSync(resolve(docs, file), 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1])
 
-// Loads a built page with fake browser settings. Returns where it redirected to, if anywhere, and
-// the options it passed to the Google Analytics config (undefined when no page view was sent).
-function visit(file, { languages = ['en-US'], saved = null, referrer = '', storageBlocked = false, session = {} }) {
+// Loads a built page with fake browser settings. Returns where it redirected to, if anywhere, the
+// options it passed to the Google Analytics config (undefined when no page view was sent), and
+// whether it turned Google Analytics off (its window['ga-disable-<id>'] switch).
+function visit(file, { languages = ['en-US'], saved = null, referrer = '', storageBlocked = false, session = {}, owner = false }) {
   const [languageScript, analyticsScript] = inlineScripts(file)
   const fail = () => {
     throw new Error('storage is blocked')
@@ -36,7 +39,7 @@ function visit(file, { languages = ['en-US'], saved = null, referrer = '', stora
   const path = urlPath(file)
   const window = {
     dataLayer: [],
-    localStorage: storage(saved ? { lang: saved } : {}),
+    localStorage: storage({ ...(saved ? { lang: saved } : {}), ...(owner ? { skipgc: 't' } : {}) }),
     sessionStorage: storage(session),
     navigator: { languages, language: languages[0] },
     location: { origin: SITE_URL, pathname: path, search: '', hash: '#top', replace: (url) => (redirect = url) },
@@ -47,12 +50,13 @@ function visit(file, { languages = ['en-US'], saved = null, referrer = '', stora
   vm.runInContext(languageScript, context)
   if (!redirect) vm.runInContext(analyticsScript, context)
   const config = window.dataLayer.find((args) => args[0] === 'config')
-  return { redirect, analytics: config?.[2] }
+  const off = Object.keys(window).some((key) => key.startsWith('ga-disable-') && window[key] === true)
+  return { redirect, analytics: config?.[2], off }
 }
 
 let failures = 0
 function expect(name, result, redirect) {
-  const ok = result.redirect === redirect && Boolean(result.analytics) === !redirect
+  const ok = result.redirect === redirect && Boolean(result.analytics) === !redirect && !result.off
   if (!ok) failures++
   const outcome = result.redirect ? `redirects to ${result.redirect}` : 'stays'
   console.log(`${ok ? 'ok  ' : 'FAIL'}  ${name}: ${outcome}${result.analytics ? ', page view counted' : ', no page view'}`)
@@ -93,6 +97,14 @@ for (const { code, htmlLang, ogLocale } of locales.filter(({ code }) => code !==
 }
 expect('English-first browser', visit('index.html', { languages: ['en-US', ...locales.map(({ code }) => code)] }), null)
 expect('browser with only a language the site lacks', visit('index.html', { languages: ['qaa'] }), null)
+
+// The owner's browsers, marked by GoatCounter's switch on the game page, which shares the address.
+for (const file of ['index.html', localizedFile(locales.find(({ code }) => code !== 'en').code, caseStudy)]) {
+  const owner = visit(file, { owner: true, saved: 'en' })
+  const ok = !owner.redirect && owner.off
+  if (!ok) failures++
+  console.log(`${ok ? 'ok  ' : 'FAIL'}  owner's browser on ${urlPath(file)}: Google Analytics ${owner.off ? 'turned off' : 'still measures'}`)
+}
 
 console.log(failures ? `\n${failures} language redirect check(s) failed.` : '\nLanguage redirects work as expected.')
 process.exit(failures ? 1 : 0)

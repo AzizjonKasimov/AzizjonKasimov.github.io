@@ -316,6 +316,15 @@ page that redirects a visitor to a translation does not count a page view, and t
 reports the referrer the visitor came from (for example LinkedIn) instead of the English page. The
 Google Search Console verification tag is in the English homepage `<head>`.
 
+To leave your own visits out, open the body physics game once in each browser you use with
+`#toggle-goatcounter` at the end of its address
+(<https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/#toggle-goatcounter>).
+The game's visit counter, GoatCounter, then keeps `skipgc=t` in that browser for this address, which
+both sites share, and the analytics script here turns Google Analytics off wherever it finds that
+mark (`window['ga-disable-G-1FK1J6QDJP']`). Opening the link again counts the browser again.
+`tools/check-language-redirect.mjs` checks that the mark turns analytics off and that no other
+visitor's browser does.
+
 ## License
 
 [MIT](LICENSE)
