@@ -128,8 +128,7 @@
             </div>
             <h3><a href="/zh/work/aws-data-pipeline/">基于 AWS 的无服务器数据管道</a></h3>
             <p>
-              定价研究需要每天从市场获取二手零件的商品信息。我构建了一个事件驱动的数据管道：定时触发后，Lambda 工作函数从 SQS 队列领取任务，并把商品信息保存到 PostgreSQL；出现故障时，CloudWatch
-              会发出告警。
+              定价研究需要每天从市场获取二手零件的商品信息。我构建了一个事件驱动的数据管道<span class="wide-only">：定时触发后，Lambda 工作函数从 SQS 队列领取任务，并把商品信息保存到 PostgreSQL；出现故障时，CloudWatch 会发出告警</span>。
             </p>
             <p class="result">测试中，它在最小规格的数据库实例上达到了每天 500 万条商品信息的目标。在生产环境中，数据源的访问频率限制使它每天只能采集约 5000 条。</p>
             <ul class="tags" aria-label="技术栈">
@@ -150,7 +149,7 @@
             </div>
             <h3><a href="/zh/work/solar-mlops/">投入生产的光伏发电预测与异常检测</a></h3>
             <p>
-              我带领团队把两个模型投入生产：一个预测光伏电站的发电量，另一个标记电站数据中的异常读数。两者都接入了一个虚拟电厂，即把许多电站当作一个整体来运行的平台。
+              我带领团队把两个模型投入生产：一个预测光伏电站的发电量，另一个标记电站数据中的异常读数。<span class="wide-only">两者都接入了一个虚拟电厂，即把许多电站当作一个整体来运行的平台。</span>
             </p>
             <p class="result">
               预测误差从 9% 降至 7%，足以在 Korea Power Exchange 上出售电力。异常检测器的精确率提高了 35 个百分点，召回率提高了 37 个百分点。一次部署从 3 小时缩短至 15 分钟。
@@ -174,7 +173,7 @@
             </div>
             <h3><a href="/zh/work/catalog-agent/">用于目录数据的 LangGraph 智能体</a></h3>
             <p>
-              数据团队过去靠手工导入第三方目录数据。我构建了一个智能体工作流：输入品牌、车型、年份和地区，它就会获取匹配的零件数据，清洗后写入目录。任务定时运行，失败后可以续跑，结束时生成一份团队可以核查的报告。
+              数据团队过去靠手工导入第三方目录数据。我构建了一个智能体工作流：输入品牌、车型、年份和地区，它就会获取匹配的零件数据，清洗后写入目录。<span class="wide-only">任务定时运行，失败后可以续跑，结束时生成一份团队可以核查的报告。</span>
             </p>
             <p class="result">为数据团队打造的可运行原型，带有演示界面。我离职时，它尚未投入生产。</p>
             <ul class="tags" aria-label="技术栈">
@@ -190,22 +189,28 @@
         <h3 class="subhead">在 G-Man Auto Parts 的其他工作</h3>
         <ul class="mini-list">
           <li>
-            <h4>二手零件价格预测</h4>
-            <p>
-              我研究了一个根据折旧、需求和实时市场信号为二手零件定价的模型。在一小组真实价格上，它的准确率约为 70–80%，用 MAE 和 MAPE 衡量。
-            </p>
+            <details class="fold">
+              <summary><h4>二手零件价格预测</h4></summary>
+              <p>
+                我研究了一个根据折旧、需求和实时市场信号为二手零件定价的模型。在一小组真实价格上，它的准确率约为 70–80%，用 MAE 和 MAPE 衡量。
+              </p>
+            </details>
           </li>
           <li>
-            <h4>双语商品摘要</h4>
-            <p>
-              我构建了一条 LLM 流水线，按照零件专家制定的规则，为公司约 4 万件商品中的每一件撰写一份英文摘要和一份韩文摘要。它停留在概念验证阶段。
-            </p>
+            <details class="fold">
+              <summary><h4>双语商品摘要</h4></summary>
+              <p>
+                我构建了一条 LLM 流水线，按照零件专家制定的规则，为公司约 4 万件商品中的每一件撰写一份英文摘要和一份韩文摘要。它停留在概念验证阶段。
+              </p>
+            </details>
           </li>
           <li>
-            <h4>大规模数据迁移</h4>
-            <p>
-              我把约 4 万条公司记录迁移到新数据库，并导入了超过 200 万条第三方目录记录。重复数据被剔除，每个批次都以原子方式写入，因此故障不会留下写了一半的数据。
-            </p>
+            <details class="fold">
+              <summary><h4>大规模数据迁移</h4></summary>
+              <p>
+                我把约 4 万条公司记录迁移到新数据库，并导入了超过 200 万条第三方目录记录。重复数据被剔除，每个批次都以原子方式写入，因此故障不会留下写了一半的数据。
+              </p>
+            </details>
           </li>
         </ul>
       </section>
@@ -228,7 +233,7 @@
             </div>
             <h3><a href="/zh/work/expense-tracker/">可导入银行流水的 AI 记账应用</a></h3>
             <p>
-              这款应用在我的手机上读取 Excel 格式的银行流水。代码读取每一笔金额和日期，AI 为每一笔选择类别，我再逐行检查。然后，我的女朋友会收到一条 Telegram 消息，写明她应付多少钱。
+              这款应用在我的手机上读取 Excel 格式的银行流水。代码读取每一笔金额和日期，AI 为每一笔选择类别，我再逐行检查。<span class="wide-only">然后，我的女朋友会收到一条 Telegram 消息，写明她应付多少钱。</span>
             </p>
             <p class="result">我估计它每年能为我节省 40 到 100 小时。</p>
             <ul class="tags" aria-label="技术栈">
@@ -249,7 +254,7 @@
             </div>
             <h3><a href="/zh/work/body-physics/">对照损伤研究检验的人体物理引擎</a></h3>
             <p>
-              在浏览器中，皮肤、肌肉和骨骼会通过真实的物理模拟，对每一次击打做出反应。我无法判断物理数值是否合理，所以每项测试都写明现实中的结果和所依据的研究。
+              在浏览器中，皮肤、肌肉和骨骼会通过真实的物理模拟，对每一次击打做出反应。<span class="wide-only">我无法判断物理数值是否合理，所以每项测试都写明现实中的结果和所依据的研究。</span>
             </p>
             <p class="result">每次改动上线前，每个挥击测试都会以 45 种略有不同的方式重放。</p>
             <ul class="tags" aria-label="技术栈">
@@ -265,38 +270,50 @@
         <h3 class="subhead">应用背后</h3>
         <div class="card-grid card-grid-3">
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">私有仓库 · 2026</span></div>
-            <h3>编程智能体的共享规则</h3>
-            <p>
-              我维护着一套集中管理的规则和项目笔记，有 19 个项目在加载它：9 个公司项目和 10 个个人项目。Claude Code 和 Codex
-              读取同一套标准，并接续之前会话的上下文。无法加载规则的智能体必须停下来询问。
-            </p>
-            <p>
-              这些规则要求智能体保持小范围改动、更新文档，并且绝不读取密钥或触碰生产数据库。只有通过一次真实的端到端检查，任务才算完成。
-            </p>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">私有仓库 · 2026</span></span>
+                <h3>编程智能体的共享规则</h3>
+              </summary>
+              <p>
+                我维护着一套集中管理的规则和项目笔记，有 19 个项目在加载它：9 个公司项目和 10 个个人项目。Claude Code 和 Codex
+                读取同一套标准，并接续之前会话的上下文。无法加载规则的智能体必须停下来询问。
+              </p>
+              <p>
+                这些规则要求智能体保持小范围改动、更新文档，并且绝不读取密钥或触碰生产数据库。只有通过一次真实的端到端检查，任务才算完成。
+              </p>
+            </details>
           </article>
 
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">私有仓库 · 2026</span></div>
-            <h3>私有 AI 网关</h3>
-            <p>
-              一个由 Claude 驱动的小型服务，为我的所有应用提供同一个 AI 接口。它接受 OpenAI 风格的请求，因此现有客户端无需修改即可使用；它返回的输出符合 JSON Schema。
-            </p>
-            <p>
-              它还能运行智能体循环：模型决定调用哪个工具，但工具由调用方应用在自己的数据上运行，只把结果发回。网关不会存储应用数据。
-            </p>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">私有仓库 · 2026</span></span>
+                <h3>私有 AI 网关</h3>
+              </summary>
+              <p>
+                一个由 Claude 驱动的小型服务，为我的所有应用提供同一个 AI 接口。它接受 OpenAI 风格的请求，因此现有客户端无需修改即可使用；它返回的输出符合 JSON Schema。
+              </p>
+              <p>
+                它还能运行智能体循环：模型决定调用哪个工具，但工具由调用方应用在自己的数据上运行，只把结果发回。网关不会存储应用数据。
+              </p>
+            </details>
           </article>
 
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">Android · 2026</span></div>
-            <h3>完全由 AI 智能体构建的 Android 应用</h3>
-            <p>
-              除了记账应用 Sorted，智能体还构建了 Notes 和 Life Simulator。这些应用通过已签名的 GitHub Releases 自动更新。
-            </p>
-            <ul class="card-links">
-              <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
-              <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
-            </ul>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">Android · 2026</span></span>
+                <h3>完全由 AI 智能体构建的 Android 应用</h3>
+              </summary>
+              <p>
+                除了记账应用 Sorted，智能体还构建了 Notes 和 Life Simulator。这些应用通过已签名的 GitHub Releases 自动更新。
+              </p>
+              <ul class="card-links">
+                <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
+                <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
+              </ul>
+            </details>
           </article>
 
         </div>
@@ -329,16 +346,21 @@
                   用 Weaviate、spaCy 和 OpenAI API 为超过 200 万个汽车零件构建了 AI 搜索。它在一个政府研发计划的 3000 个零件测试中取得了 95%+
                   的准确率，该计划批准了这个研发项目。
                 </li>
-                <li>
-                  用 Lambda、SQS、EventBridge 和 PostgreSQL 在 AWS 上构建了无服务器数据管道。它在测试中达到了每天 500 万条商品信息的目标，之后数据源的访问频率限制使它每天只能采集约 5000 条。它会自动重试失败的任务，并在出现故障时发出告警。
-                </li>
-                <li>
-                  在一次资深工程师的代码评审之后加固了服务，加入了查询超时、URL 白名单和安全的数据库写入，并把一个 6000 行的 Django 文件拆分成小模块。
-                </li>
-                <li>
-                  与技术型 PM 合作，向 CEO、COO 和数据标注团队解释结果与权衡，还以非正式的方式指导了一位初级同事。
-                </li>
               </ul>
+              <details class="fold fold-more">
+                <summary>查看更多工作内容</summary>
+                <ul class="bullets">
+                  <li>
+                    用 Lambda、SQS、EventBridge 和 PostgreSQL 在 AWS 上构建了无服务器数据管道。它在测试中达到了每天 500 万条商品信息的目标，之后数据源的访问频率限制使它每天只能采集约 5000 条。它会自动重试失败的任务，并在出现故障时发出告警。
+                  </li>
+                  <li>
+                    在一次资深工程师的代码评审之后加固了服务，加入了查询超时、URL 白名单和安全的数据库写入，并把一个 6000 行的 Django 文件拆分成小模块。
+                  </li>
+                  <li>
+                    与技术型 PM 合作，向 CEO、COO 和数据标注团队解释结果与权衡，还以非正式的方式指导了一位初级同事。
+                  </li>
+                </ul>
+              </details>
             </div>
           </li>
 
@@ -374,10 +396,15 @@
                 <li>
                   用 Docker、GitHub Actions、Prometheus 和 Grafana 实现了部署和监控自动化。一次部署从 3 小时缩短至 15 分钟，人工运维工作减少了 80%，每年约 4.8 万美元。
                 </li>
-                <li>
-                  把预测误差从 9% 降至 7%，使公司得以在 Korea Power Exchange 上出售电站的电力。把异常检测器的精确率提高了约 35 个百分点，召回率提高了约 37 个百分点。
-                </li>
               </ul>
+              <details class="fold fold-more">
+                <summary>查看更多工作内容</summary>
+                <ul class="bullets">
+                  <li>
+                    把预测误差从 9% 降至 7%，使公司得以在 Korea Power Exchange 上出售电站的电力。把异常检测器的精确率提高了约 35 个百分点，召回率提高了约 37 个百分点。
+                  </li>
+                </ul>
+              </details>
             </div>
           </li>
         </ol>

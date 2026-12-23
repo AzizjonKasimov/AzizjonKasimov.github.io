@@ -444,6 +444,43 @@ strong {
 }
 
 /* ==========================================================================
+   Folds: detail that phones show on a tap
+   ========================================================================== */
+
+/* On phones, a .fold shows only its heading, and a tap opens the text under it (src/phone.css), so
+   the page can be skimmed. Wider screens and print always show the text: the fold's own boxes fall
+   away (display: contents), so the page looks as if it were not there, and the keyboard does not
+   stop at it. The script in partials/head.html marks it open there for screen readers. A browser
+   too old for ::details-content shows the heading as a button at every width instead. */
+.fold > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+@supports selector(::details-content) {
+  @media print, (width > 600px) {
+    .fold,
+    .fold > summary {
+      display: contents;
+    }
+
+    .fold::details-content {
+      display: contents;
+      content-visibility: visible;
+    }
+
+    /* Here the summary is only a label for the tap, not the heading of what follows. */
+    .fold-more > summary {
+      display: none;
+    }
+  }
+}
+
+/* ==========================================================================
    Buttons, badges, tags
    ========================================================================== */
 
@@ -896,12 +933,6 @@ strong {
   }
 }
 
-@media (max-width: 420px) {
-  .stat {
-    padding: 18px 16px 20px;
-  }
-}
-
 /* ==========================================================================
    Work cards
    ========================================================================== */
@@ -1246,7 +1277,9 @@ strong {
   color: var(--text-2);
 }
 
-.bullets li + li {
+/* The points in a fold carry on the list above it. */
+.bullets li + li,
+.fold > .bullets {
   margin-top: 6px;
 }
 

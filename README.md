@@ -19,6 +19,7 @@ by GitHub Actions. The site is in English, Korean, German, Russian, Uzbek, and C
 | `partials/` | Shared `<head>` tags, header (with the language menu), and footer, plus the diagram icons (`icons/`), the work-card drawings (`art/`), the hero stats' drawings (`stats/`), and the case-study figure drawings (`figures/`), inlined into pages at build time |
 | `site.mjs` | The page list, the languages, and the translated header and footer text |
 | `src/styles.css` | All styles, including the dark theme and print styles |
+| `src/phone.css` | How the pages read on phones (600px and narrower), loaded after `styles.css` |
 | `src/figures.css` | The case-study figures that show how a system works (imported by `styles.css`) |
 | `src/motion.css` | The animations of the photo, charts, drawings, diagrams, and figures (imported by `styles.css`) |
 | `public/` | Files copied as-is: favicon, social preview image, touch icon, the homepage photo (`images/`), certificate scans (`certificates/`), case-study screenshots (`screenshots/`), `robots.txt` |
@@ -76,10 +77,12 @@ shows the same drawing.
 - **Screenshots:** `public/screenshots/`, shown in a `.shots` gallery of thumbnails that open the
   full image. Each `<img>` lists the thumbnail, medium, and full image in `srcset`, and its `sizes`
   follows the gallery's columns, so phones get the 960 px image instead of a blurry thumbnail. A
-  screenshot alone in its gallery takes the full width and is shown whole. The solar case study
+  screenshot alone in its gallery takes the full width and is shown whole. On phones, a gallery of
+  two to four is a strip to swipe: each picture is numbered ("1 / 3", from `src/phone.css`), and the
+  next one shows at the edge. The solar case study
   shows seven screenshots of the Recs Innovation systems, with the plant's name, its location, and
   its sales figures covered. Phone screenshots go in a `.shots shots-phone` gallery, three to a row
-  (two below 480px), each shown whole; take them from a test phone or emulator with made-up data
+  (a strip on phones), each shown whole; take them from a test phone or emulator with made-up data
   (the Sorted app's demo mode, or made-up people in Network App), never from real data. Crop the
   status bar off first (the top 110 px of a 1080×2400 screen), so every phone screenshot is
   1080×2290, the shape the gallery expects. The body physics screenshots come from that game's own
@@ -115,6 +118,31 @@ shows the same drawing.
   versions with the same timing: change a script and run it (`python tools/figures/swing-sweep.py`)
   rather than editing its SVGs by hand.
 
+### Phones
+
+Up to 600px wide, the pages are laid out to be read on a phone (`src/phone.css`), not as the desktop
+page in one column, which made the homepage 20 to 23 phone screens long. Nothing in that file
+applies to wider screens or to print.
+
+- **One left edge.** Cards and lists lose their boxes, so text gets the full width, about 42
+  characters a line. Boxes stay for the headline numbers, a result, figures, and the contact details.
+- **A project's card fits on one screen.** Where its text is long, the detail of how the project works
+  is in `<span class="wide-only">`, which phones leave out. What is left must still say what was
+  built, and the case study must say what is left out.
+- **Folds.** Detail that is not needed to skim the page is in a `<details class="fold">` with its
+  heading in the `<summary>`: a tap on a phone opens it, and wider screens and print always show it,
+  as if the fold were not there (a small script in `partials/head.html` marks it open for screen
+  readers). When the summary is only a label ("More about this role"), it is a
+  `fold fold-more`, and only phones show the label. The homepage folds the smaller projects, the
+  cards under "Behind the apps", and each role's points after the first two: what the work was, and a
+  result.
+- **Text sizes.** Text to read is 16 or 17px, labels and notes are 13px or more, and labels in a
+  figure 12px or more.
+
+The layout check below fails when the homepage gets longer than 18 phone screens, a card no longer
+fits on one, text gets smaller than that, or a paragraph is squeezed into a narrow column. When it
+does, fold detail away or leave it to a case study.
+
 ### Motion
 
 The photo, the hero charts, the work-card drawings, the diagrams, the worked example, the
@@ -148,13 +176,17 @@ item as it comes into view.
 ### Layout check
 
 `tools/check-layout.mjs` (read-only, run by `npm run build`) opens every built page in every language
-in headless Edge or Chrome, with the language menu open, at about 40 screen widths from 320px (the
+in headless Edge or Chrome, with the language menu and every fold open, at about 40 screen widths from 320px (the
 narrowest phone screen that web accessibility rules require) to 1440px, including both sides of
 every width breakpoint in `src/styles.css`. It fails when:
 
 - the page scrolls sideways, or anything reaches past the left or right edge of the screen;
-- text sticks out of its box, such as a long word poking out of a card or a button;
+- text sticks out of its box, such as a long word poking out of a card or a button, touches the edge
+  of a box with a border or a tint, or runs under a dot or line drawn beside it;
 - the header does not fit on one row.
+
+On one phone screen (384×740, with the folds closed), it also fails when the page is tiring to read
+there (Phones, above).
 
 It measures these with reduced motion, so every chart and drawing is in its final place. Then it
 scrolls through every page with motion on, at 375px and 1280px, and fails when the page scrolls
@@ -163,7 +195,8 @@ counted as scrolled into view.
 
 It measures text in Arial and Courier New, or on Linux their twins Liberation Sans and Liberation
 Mono. The twins have identical letter widths, so a PC and GitHub's build server get the same result.
-To run it again without rebuilding: `node tools/check-layout.mjs`.
+To run it again without rebuilding: `node tools/check-layout.mjs`, or, for only the pages with one of
+these in their path, `node tools/check-layout.mjs ru/ solar-mlops`.
 
 When it fails, fix the CSS or the text; do not weaken the check. If a layout bug ever gets past it,
 extend the check so it catches that bug too. The header menu drops links as the screen narrows (five
@@ -235,7 +268,8 @@ sentence you change.
 1. Copy an existing `work/<slug>/index.html` into a new folder and replace the content.
 2. Add the page to `pages` in `site.mjs`.
 3. Add a card to the Selected work section in `index.html` (or, for a personal project, to the How
-   I build section), and update the previous/next links at the bottom of the neighboring case
+   I build section), with long detail about how it works in `<span class="wide-only">` (Phones,
+   above), and update the previous/next links at the bottom of the neighboring case
    studies. The links run in one loop: the four work case studies, then Sorted (the expense
    tracker) and the body physics engine.
 4. Make the same changes in every language folder, then run `npm run check`.

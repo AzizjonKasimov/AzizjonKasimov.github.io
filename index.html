@@ -166,8 +166,8 @@
             <h3><a href="/work/aws-data-pipeline/">Serverless data pipeline on AWS</a></h3>
             <p>
               Pricing research needed a daily feed of used-parts listings from the market. I built an event-driven
-              pipeline: on a schedule, Lambda workers take jobs from an SQS queue and save the listings to PostgreSQL,
-              and CloudWatch raises an alarm when something fails.
+              pipeline<span class="wide-only">: on a schedule, Lambda workers take jobs from an SQS queue and save the
+              listings to PostgreSQL, and CloudWatch raises an alarm when something fails</span>.
             </p>
             <p class="result">
               It reached its target of 5M listings a day in testing, on the smallest database instance. In production,
@@ -192,8 +192,9 @@
             <h3><a href="/work/solar-mlops/">Solar forecasting and anomaly detection, in production</a></h3>
             <p>
               I led the team that put two models into production: one forecasts how much power a solar plant will make,
-              and one flags unusual readings in the plant's data. Both fed a Virtual Power Plant, a platform that runs
-              many plants together as one.
+              and one flags unusual readings in the plant's data.
+              <span class="wide-only">Both fed a Virtual Power Plant, a platform that runs many plants together as
+              one.</span>
             </p>
             <p class="result">
               Forecast error fell from 9% to 7%, enough to sell power on the Korea Power Exchange. The detector's
@@ -219,8 +220,9 @@
             <h3><a href="/work/catalog-agent/">LangGraph agent for catalog data</a></h3>
             <p>
               The data team loaded third-party catalog data by hand. I built an agent workflow that takes a brand,
-              model, year, and region, fetches the matching parts data, cleans it, and writes it into the catalog. Jobs
-              run on a schedule, resume after a failure, and end with a report the team can check.
+              model, year, and region, fetches the matching parts data, cleans it, and writes it into the catalog.
+              <span class="wide-only">Jobs run on a schedule, resume after a failure, and end with a report the team can
+              check.</span>
             </p>
             <p class="result">A working prototype with a demo UI for the data team. It was not in production when I left.</p>
             <ul class="tags" aria-label="Technologies">
@@ -236,25 +238,31 @@
         <h3 class="subhead">Also at G-Man Auto Parts</h3>
         <ul class="mini-list">
           <li>
-            <h4>Used-parts price prediction</h4>
-            <p>
-              I researched a model that prices a used part from depreciation, demand, and live market signals. On a
-              small set of real prices it was about 70–80% accurate, measured with MAE and MAPE.
-            </p>
+            <details class="fold">
+              <summary><h4>Used-parts price prediction</h4></summary>
+              <p>
+                I researched a model that prices a used part from depreciation, demand, and live market signals. On a
+                small set of real prices it was about 70–80% accurate, measured with MAE and MAPE.
+              </p>
+            </details>
           </li>
           <li>
-            <h4>Bilingual product summaries</h4>
-            <p>
-              I built an LLM pipeline that wrote an English and a Korean summary for each of the company's ~40K
-              products, following rules from the parts experts. It stayed a proof of concept.
-            </p>
+            <details class="fold">
+              <summary><h4>Bilingual product summaries</h4></summary>
+              <p>
+                I built an LLM pipeline that wrote an English and a Korean summary for each of the company's ~40K
+                products, following rules from the parts experts. It stayed a proof of concept.
+              </p>
+            </details>
           </li>
           <li>
-            <h4>Data migration at scale</h4>
-            <p>
-              I moved ~40K company records to a new database and loaded 2M+ third-party catalog records. Duplicates were
-              removed, and each batch was written atomically, so a failure could not leave half-written data.
-            </p>
+            <details class="fold">
+              <summary><h4>Data migration at scale</h4></summary>
+              <p>
+                I moved ~40K company records to a new database and loaded 2M+ third-party catalog records. Duplicates were
+                removed, and each batch was written atomically, so a failure could not leave half-written data.
+              </p>
+            </details>
           </li>
         </ul>
       </section>
@@ -280,7 +288,8 @@
             <h3><a href="/work/expense-tracker/">AI expense tracker with bank-statement import</a></h3>
             <p>
               The app reads my bank's Excel statement on my phone. Code reads every amount and date, AI picks each
-              category, and I check each row. Then my girlfriend gets a Telegram message with what she owes.
+              category, and I check each row.
+              <span class="wide-only">Then my girlfriend gets a Telegram message with what she owes.</span>
             </p>
             <p class="result">I estimate it saves me 40 to 100 hours a year.</p>
             <ul class="tags" aria-label="Technologies">
@@ -301,8 +310,9 @@
             </div>
             <h3><a href="/work/body-physics/">A body physics engine, checked against injury research</a></h3>
             <p>
-              Skin, muscle, and bone respond to each blow through real physics, right in the browser. I can't judge
-              physics numbers, so each test names the real outcome and the study behind it.
+              Skin, muscle, and bone respond to each blow through real physics, right in the browser.
+              <span class="wide-only">I can't judge physics numbers, so each test names the real outcome and the study
+              behind it.</span>
             </p>
             <p class="result">Every change replays each test swing 45 ways before it goes live.</p>
             <ul class="tags" aria-label="Technologies">
@@ -318,43 +328,55 @@
         <h3 class="subhead">Behind the apps</h3>
         <div class="card-grid card-grid-3">
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">Private repo · 2026</span></div>
-            <h3>Shared rules for coding agents</h3>
-            <p>
-              I keep one central set of rules and project notes, and 19 projects load it: 9 at work and 10 personal.
-              Claude Code and Codex read the same standards and pick up the context of earlier sessions. An agent that
-              cannot load the rules must stop and ask.
-            </p>
-            <p>
-              The rules make agents keep changes small, update the docs, and never read secrets or touch production
-              databases. A task counts as done only after a real end-to-end check passes.
-            </p>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">Private repo · 2026</span></span>
+                <h3>Shared rules for coding agents</h3>
+              </summary>
+              <p>
+                I keep one central set of rules and project notes, and 19 projects load it: 9 at work and 10 personal.
+                Claude Code and Codex read the same standards and pick up the context of earlier sessions. An agent that
+                cannot load the rules must stop and ask.
+              </p>
+              <p>
+                The rules make agents keep changes small, update the docs, and never read secrets or touch production
+                databases. A task counts as done only after a real end-to-end check passes.
+              </p>
+            </details>
           </article>
 
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">Private repo · 2026</span></div>
-            <h3>Private AI gateway</h3>
-            <p>
-              A small service, backed by Claude, that gives all my apps one AI endpoint. It accepts OpenAI-style
-              requests, so existing clients work unchanged, and it returns output that matches a JSON Schema.
-            </p>
-            <p>
-              It can also run an agent loop: the model decides which tool to call, but the calling app runs the tool on
-              its own data and sends back only the result. The gateway never stores app data.
-            </p>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">Private repo · 2026</span></span>
+                <h3>Private AI gateway</h3>
+              </summary>
+              <p>
+                A small service, backed by Claude, that gives all my apps one AI endpoint. It accepts OpenAI-style
+                requests, so existing clients work unchanged, and it returns output that matches a JSON Schema.
+              </p>
+              <p>
+                It can also run an agent loop: the model decides which tool to call, but the calling app runs the tool on
+                its own data and sends back only the result. The gateway never stores app data.
+              </p>
+            </details>
           </article>
 
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">Android · 2026</span></div>
-            <h3>Android apps built entirely with AI agents</h3>
-            <p>
-              Besides the expense tracker Sorted, the agents built Notes and Life Simulator. The apps update themselves
-              from signed GitHub Releases.
-            </p>
-            <ul class="card-links">
-              <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
-              <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
-            </ul>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">Android · 2026</span></span>
+                <h3>Android apps built entirely with AI agents</h3>
+              </summary>
+              <p>
+                Besides the expense tracker Sorted, the agents built Notes and Life Simulator. The apps update themselves
+                from signed GitHub Releases.
+              </p>
+              <ul class="card-links">
+                <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
+                <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
+              </ul>
+            </details>
           </article>
 
         </div>
@@ -391,20 +413,25 @@
                   Built an AI search over 2M+ auto parts with Weaviate, spaCy, and the OpenAI API. It scored 95%+ on the
                   3,000-part test of a government R&amp;D program, which approved the project.
                 </li>
-                <li>
-                  Built a serverless data pipeline on AWS with Lambda, SQS, EventBridge, and PostgreSQL. It reached its
-                  target of 5M listings a day in testing, before rate limits at the source held it to about 5,000 a day.
-                  It retried failures on its own and raised alerts when something broke.
-                </li>
-                <li>
-                  Hardened the services after a senior code review, with query timeouts, URL allow-lists, and safe
-                  database writes, and split a 6,000-line Django file into small modules.
-                </li>
-                <li>
-                  Worked with technical PMs, explained results and trade-offs to the CEO, the COO, and the data-labeling
-                  team, and mentored a junior teammate informally.
-                </li>
               </ul>
+              <details class="fold fold-more">
+                <summary>More about this role</summary>
+                <ul class="bullets">
+                  <li>
+                    Built a serverless data pipeline on AWS with Lambda, SQS, EventBridge, and PostgreSQL. It reached its
+                    target of 5M listings a day in testing, before rate limits at the source held it to about 5,000 a day.
+                    It retried failures on its own and raised alerts when something broke.
+                  </li>
+                  <li>
+                    Hardened the services after a senior code review, with query timeouts, URL allow-lists, and safe
+                    database writes, and split a 6,000-line Django file into small modules.
+                  </li>
+                  <li>
+                    Worked with technical PMs, explained results and trade-offs to the CEO, the COO, and the data-labeling
+                    team, and mentored a junior teammate informally.
+                  </li>
+                </ul>
+              </details>
             </div>
           </li>
 
@@ -445,11 +472,16 @@
                   Automated deployment and monitoring with Docker, GitHub Actions, Prometheus, and Grafana. A deploy
                   took 15 minutes instead of 3 hours, and manual operations work fell 80%, about $48K a year.
                 </li>
-                <li>
-                  Cut the forecast error from 9% to 7%, which let the company sell the plants' power on the Korea Power
-                  Exchange. Raised the detector's precision by about 35 percentage points and its recall by about 37.
-                </li>
               </ul>
+              <details class="fold fold-more">
+                <summary>More about this role</summary>
+                <ul class="bullets">
+                  <li>
+                    Cut the forecast error from 9% to 7%, which let the company sell the plants' power on the Korea Power
+                    Exchange. Raised the detector's precision by about 35 percentage points and its recall by about 37.
+                  </li>
+                </ul>
+              </details>
             </div>
           </li>
         </ol>

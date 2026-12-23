@@ -140,9 +140,9 @@
             <h3><a href="/uz/work/aws-data-pipeline/">AWS asosidagi serversiz maʼlumotlar konveyeri</a></h3>
             <p>
               Narxlarni tadqiq qilish uchun bozordagi ishlatilgan ehtiyot qismlar eʼlonlari har kuni kerak edi.
-              Hodisalarga asoslangan konveyer qurdim: jadval boʻyicha Lambda ishchi funksiyalari SQS navbatidan
-              vazifalarni oladi va eʼlonlarni PostgreSQL bazasiga yozadi, biror narsa ishlamay qolsa esa CloudWatch
-              ogohlantirish beradi.
+              Hodisalarga asoslangan konveyer qurdim<span class="wide-only">: jadval boʻyicha Lambda ishchi funksiyalari
+              SQS navbatidan vazifalarni oladi va eʼlonlarni PostgreSQL bazasiga yozadi, biror narsa ishlamay qolsa esa
+              CloudWatch ogohlantirish beradi</span>.
             </p>
             <p class="result">
               U testlarda, eng kichik maʼlumotlar bazasi instansiyasida, kuniga 5&nbsp;mln eʼlon degan maqsadga yetdi.
@@ -168,8 +168,9 @@
             <p>
               Ikkita modelni ishga tushirgan jamoaga rahbarlik qildim: biri quyosh elektr stansiyasi qancha energiya
               ishlab chiqarishini bashorat qiladi, ikkinchisi stansiya maʼlumotlaridagi gʻayrioddiy koʻrsatkichlarni
-              aniqlaydi. Ikkalasi ham natijalarini virtual elektr stansiyasiga (VPP) uzatib turdi. VPP — koʻplab
-              stansiyalarni bitta stansiya kabi boshqaradigan platforma.
+              aniqlaydi.
+              <span class="wide-only">Ikkalasi ham natijalarini virtual elektr stansiyasiga (VPP) uzatib turdi. VPP —
+              koʻplab stansiyalarni bitta stansiya kabi boshqaradigan platforma.</span>
             </p>
             <p class="result">
               Bashorat xatoligi 9 foizdan 7 foizga tushdi, bu energiyani Korea Power Exchange birjasida sotish uchun
@@ -197,8 +198,9 @@
             <p>
               Maʼlumotlar jamoasi uchinchi tomon katalog maʼlumotlarini qoʻlda yuklardi. Marka, model, yil va hududni
               oladigan, mos ehtiyot qismlar maʼlumotini yuklab olib, tozalab, katalogga yozadigan agent jarayonini
-              yaratdim. Vazifalar jadval boʻyicha ishlaydi, nosozlikdan keyin davom etadi va jamoa tekshira oladigan
-              hisobot bilan tugaydi.
+              yaratdim.
+              <span class="wide-only">Vazifalar jadval boʻyicha ishlaydi, nosozlikdan keyin davom etadi va jamoa
+              tekshira oladigan hisobot bilan tugaydi.</span>
             </p>
             <p class="result">Maʼlumotlar jamoasi uchun demo interfeysli ishlaydigan prototip. Men ishdan ketganimda u hali ishga tushirilmagan edi.</p>
             <ul class="tags" aria-label="Texnologiyalar">
@@ -214,28 +216,34 @@
         <h3 class="subhead">G-Man Auto Parts kompaniyasidagi boshqa ishlar</h3>
         <ul class="mini-list">
           <li>
-            <h4>Ishlatilgan ehtiyot qismlar narxini bashorat qilish</h4>
-            <p>
-              Ishlatilgan qism narxini eskirish, talab va jonli bozor signallari asosida hisoblaydigan modelni tadqiq
-              qildim. Kichik real narxlar toʻplamida uning aniqligi taxminan 70–80% boʻldi; buni MAE va MAPE bilan
-              oʻlchadim.
-            </p>
+            <details class="fold">
+              <summary><h4>Ishlatilgan ehtiyot qismlar narxini bashorat qilish</h4></summary>
+              <p>
+                Ishlatilgan qism narxini eskirish, talab va jonli bozor signallari asosida hisoblaydigan modelni tadqiq
+                qildim. Kichik real narxlar toʻplamida uning aniqligi taxminan 70–80% boʻldi; buni MAE va MAPE bilan
+                oʻlchadim.
+              </p>
+            </details>
           </li>
           <li>
-            <h4>Ikki tilli mahsulot tavsiflari</h4>
-            <p>
-              Kompaniyaning ~40&nbsp;ming mahsulotining har biri uchun inglizcha va koreyscha qisqacha tavsif yozadigan
-              LLM konveyerini yaratdim; u ehtiyot qismlar boʻyicha mutaxassislarning qoidalariga amal qildi. Bu ish
-              konsepsiya isboti (proof of concept) darajasida qoldi.
-            </p>
+            <details class="fold">
+              <summary><h4>Ikki tilli mahsulot tavsiflari</h4></summary>
+              <p>
+                Kompaniyaning ~40&nbsp;ming mahsulotining har biri uchun inglizcha va koreyscha qisqacha tavsif yozadigan
+                LLM konveyerini yaratdim; u ehtiyot qismlar boʻyicha mutaxassislarning qoidalariga amal qildi. Bu ish
+                konsepsiya isboti (proof of concept) darajasida qoldi.
+              </p>
+            </details>
           </li>
           <li>
-            <h4>Katta hajmdagi maʼlumotlar migratsiyasi</h4>
-            <p>
-              ~40&nbsp;ming kompaniya yozuvini yangi maʼlumotlar bazasiga koʻchirdim va uchinchi tomon katalogidan
-              2&nbsp;milliondan ortiq yozuvni yukladim. Takrorlar olib tashlandi, har bir paket esa atomar yozildi,
-              shuning uchun nosozlik chala yozilgan maʼlumot qoldira olmasdi.
-            </p>
+            <details class="fold">
+              <summary><h4>Katta hajmdagi maʼlumotlar migratsiyasi</h4></summary>
+              <p>
+                ~40&nbsp;ming kompaniya yozuvini yangi maʼlumotlar bazasiga koʻchirdim va uchinchi tomon katalogidan
+                2&nbsp;milliondan ortiq yozuvni yukladim. Takrorlar olib tashlandi, har bir paket esa atomar yozildi,
+                shuning uchun nosozlik chala yozilgan maʼlumot qoldira olmasdi.
+              </p>
+            </details>
           </li>
         </ul>
       </section>
@@ -262,8 +270,9 @@
             <h3><a href="/uz/work/expense-tracker/">Bank koʻchirmasini import qiladigan AI xarajatlar ilovasi</a></h3>
             <p>
               Ilova telefonimda bankimning Excel koʻchirmasini oʻqiydi. Har bir summa va sanani kod oʻqiydi, kategoriyani
-              AI tanlaydi, har bir qatorni esa men tekshiraman. Keyin qiz doʻstim Telegram orqali menga qancha qarzi
-              borligi haqida xabar oladi.
+              AI tanlaydi, har bir qatorni esa men tekshiraman.
+              <span class="wide-only">Keyin qiz doʻstim Telegram orqali menga qancha qarzi borligi haqida xabar
+              oladi.</span>
             </p>
             <p class="result">Hisobimcha, u menga yiliga 40–100 soat tejaydi.</p>
             <ul class="tags" aria-label="Texnologiyalar">
@@ -285,8 +294,9 @@
             <h3><a href="/uz/work/body-physics/">Jarohat tadqiqotlari bilan tekshirilgan tana fizikasi dvigateli</a></h3>
             <p>
               Teri, mushak va suyak har bir zarbaga real fizika asosida javob beradi, hammasi brauzerning oʻzida
-              ishlaydi. Fizikaga oid raqamlarni baholay olmayman, shuning uchun har bir test real natijani va unga asos
-              boʻlgan tadqiqotni koʻrsatadi.
+              ishlaydi.
+              <span class="wide-only">Fizikaga oid raqamlarni baholay olmayman, shuning uchun har bir test real natijani
+              va unga asos boʻlgan tadqiqotni koʻrsatadi.</span>
             </p>
             <p class="result">Har bir oʻzgarish saytga joylanishidan oldin barcha sinov zarbalari 45 xil variantda qayta bajariladi.</p>
             <ul class="tags" aria-label="Texnologiyalar">
@@ -302,46 +312,58 @@
         <h3 class="subhead">Ilovalar ortida</h3>
         <div class="card-grid card-grid-3">
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">Yopiq repozitoriy · 2026</span></div>
-            <h3>Kod yozuvchi agentlar uchun umumiy qoidalar</h3>
-            <p>
-              Qoidalar va loyiha qaydlarining yagona markaziy toʻplamini yuritaman, uni 19 ta loyiha yuklaydi: 9 tasi
-              ishda, 10 tasi shaxsiy. Claude Code va Codex bir xil standartlarni oʻqiydi va avvalgi sessiyalar
-              kontekstini davom ettiradi. Qoidalarni yuklay olmagan agent toʻxtashi va soʻrashi shart.
-            </p>
-            <p>
-              Qoidalar agentlarni oʻzgarishlarni kichik qilishga, hujjatlarni yangilashga hamda maxfiy kalitlarni hech
-              qachon oʻqimaslikka va ishchi (production) maʼlumotlar bazalariga tegmaslikka majbur qiladi. Vazifa faqat
-              real end-to-end tekshiruv oʻtgandan keyingina bajarilgan hisoblanadi.
-            </p>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">Yopiq repozitoriy · 2026</span></span>
+                <h3>Kod yozuvchi agentlar uchun umumiy qoidalar</h3>
+              </summary>
+              <p>
+                Qoidalar va loyiha qaydlarining yagona markaziy toʻplamini yuritaman, uni 19 ta loyiha yuklaydi: 9 tasi
+                ishda, 10 tasi shaxsiy. Claude Code va Codex bir xil standartlarni oʻqiydi va avvalgi sessiyalar
+                kontekstini davom ettiradi. Qoidalarni yuklay olmagan agent toʻxtashi va soʻrashi shart.
+              </p>
+              <p>
+                Qoidalar agentlarni oʻzgarishlarni kichik qilishga, hujjatlarni yangilashga hamda maxfiy kalitlarni hech
+                qachon oʻqimaslikka va ishchi (production) maʼlumotlar bazalariga tegmaslikka majbur qiladi. Vazifa faqat
+                real end-to-end tekshiruv oʻtgandan keyingina bajarilgan hisoblanadi.
+              </p>
+            </details>
           </article>
 
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">Yopiq repozitoriy · 2026</span></div>
-            <h3>Shaxsiy AI shlyuzi</h3>
-            <p>
-              Claude asosida ishlaydigan kichik xizmat: u barcha ilovalarimga yagona AI kirish nuqtasini beradi. U
-              OpenAI uslubidagi soʻrovlarni qabul qiladi, shuning uchun mavjud mijoz dasturlar oʻzgarishsiz
-              ishlayveradi. Javobni esa JSON Schema formatiga mos qilib qaytaradi.
-            </p>
-            <p>
-              Shuningdek, u agent siklini ham yurita oladi: model qaysi vositani chaqirishni hal qiladi, vositani esa
-              chaqiruvchi ilovaning oʻzi oʻz maʼlumotlari ustida ishga tushiradi va faqat natijani qaytaradi. Shlyuz
-              ilova maʼlumotlarini saqlamaydi.
-            </p>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">Yopiq repozitoriy · 2026</span></span>
+                <h3>Shaxsiy AI shlyuzi</h3>
+              </summary>
+              <p>
+                Claude asosida ishlaydigan kichik xizmat: u barcha ilovalarimga yagona AI kirish nuqtasini beradi. U
+                OpenAI uslubidagi soʻrovlarni qabul qiladi, shuning uchun mavjud mijoz dasturlar oʻzgarishsiz
+                ishlayveradi. Javobni esa JSON Schema formatiga mos qilib qaytaradi.
+              </p>
+              <p>
+                Shuningdek, u agent siklini ham yurita oladi: model qaysi vositani chaqirishni hal qiladi, vositani esa
+                chaqiruvchi ilovaning oʻzi oʻz maʼlumotlari ustida ishga tushiradi va faqat natijani qaytaradi. Shlyuz
+                ilova maʼlumotlarini saqlamaydi.
+              </p>
+            </details>
           </article>
 
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">Android · 2026</span></div>
-            <h3>Butunlay AI agentlari bilan yaratilgan Android ilovalar</h3>
-            <p>
-              Sorted (xarajatlar ilovasi) bilan bir qatorda agentlar Notes va Life Simulator ilovalarini ham yaratdi.
-              Ilovalar imzolangan GitHub Releases orqali oʻzini oʻzi yangilaydi.
-            </p>
-            <ul class="card-links">
-              <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
-              <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
-            </ul>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">Android · 2026</span></span>
+                <h3>Butunlay AI agentlari bilan yaratilgan Android ilovalar</h3>
+              </summary>
+              <p>
+                Sorted (xarajatlar ilovasi) bilan bir qatorda agentlar Notes va Life Simulator ilovalarini ham yaratdi.
+                Ilovalar imzolangan GitHub Releases orqali oʻzini oʻzi yangilaydi.
+              </p>
+              <ul class="card-links">
+                <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
+                <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
+              </ul>
+            </details>
           </article>
 
         </div>
@@ -381,22 +403,27 @@
                   yaratdim. U davlat R&amp;D dasturining 3000 ta qismdan iborat testida 95%+ natija koʻrsatdi va dastur
                   loyihani tasdiqladi.
                 </li>
-                <li>
-                  Lambda, SQS, EventBridge va PostgreSQL yordamida AWS platformasida serversiz maʼlumotlar konveyerini
-                  qurdim. U testlarda kuniga 5&nbsp;mln eʼlon degan maqsadga yetdi; keyin manbadagi soʻrovlar cheklovi
-                  uni kuniga taxminan 5000 eʼlon bilan chegaraladi. Konveyer nosozliklarda oʻzi qayta urinar va biror
-                  narsa buzilganda ogohlantirish yuborar edi.
-                </li>
-                <li>
-                  Katta muhandisning kod tekshiruvidan soʻng xizmatlarni mustahkamladim: soʻrovlar uchun taymautlar,
-                  ruxsat etilgan URL roʻyxatlari va maʼlumotlar bazasiga xavfsiz yozish qoʻshdim, 6000 qatorli Django
-                  faylini esa kichik modullarga ajratdim.
-                </li>
-                <li>
-                  Texnik PM mutaxassislari bilan ishladim. Natijalar hamda turli yechimlarning afzallik va kamchiliklarini CEO,
-                  COO va maʼlumotlarni belgilash jamoasiga tushuntirdim, junior hamkasbga norasmiy ustozlik qildim.
-                </li>
               </ul>
+              <details class="fold fold-more">
+                <summary>Bu ish haqida batafsil</summary>
+                <ul class="bullets">
+                  <li>
+                    Lambda, SQS, EventBridge va PostgreSQL yordamida AWS platformasida serversiz maʼlumotlar konveyerini
+                    qurdim. U testlarda kuniga 5&nbsp;mln eʼlon degan maqsadga yetdi; keyin manbadagi soʻrovlar cheklovi
+                    uni kuniga taxminan 5000 eʼlon bilan chegaraladi. Konveyer nosozliklarda oʻzi qayta urinar va biror
+                    narsa buzilganda ogohlantirish yuborar edi.
+                  </li>
+                  <li>
+                    Katta muhandisning kod tekshiruvidan soʻng xizmatlarni mustahkamladim: soʻrovlar uchun taymautlar,
+                    ruxsat etilgan URL roʻyxatlari va maʼlumotlar bazasiga xavfsiz yozish qoʻshdim, 6000 qatorli Django
+                    faylini esa kichik modullarga ajratdim.
+                  </li>
+                  <li>
+                    Texnik PM mutaxassislari bilan ishladim. Natijalar hamda turli yechimlarning afzallik va kamchiliklarini CEO,
+                    COO va maʼlumotlarni belgilash jamoasiga tushuntirdim, junior hamkasbga norasmiy ustozlik qildim.
+                  </li>
+                </ul>
+              </details>
             </div>
           </li>
 
@@ -440,12 +467,17 @@
                   avtomatlashtirdim. Joylashtirish vaqti 3 soatdan 15 daqiqaga qisqardi, qoʻlda bajariladigan operatsion
                   ishlar esa 80 foizga kamaydi, bu yiliga taxminan $48&nbsp;ming degani.
                 </li>
-                <li>
-                  Bashorat xatoligini 9 foizdan 7 foizga tushirdim; bu kompaniyaga stansiyalar energiyasini Korea Power
-                  Exchange birjasida sotish imkonini berdi. Detektorning precision koʻrsatkichini taxminan 35 foiz
-                  punktiga, recall koʻrsatkichini esa taxminan 37 foiz punktiga oshirdim.
-                </li>
               </ul>
+              <details class="fold fold-more">
+                <summary>Bu ish haqida batafsil</summary>
+                <ul class="bullets">
+                  <li>
+                    Bashorat xatoligini 9 foizdan 7 foizga tushirdim; bu kompaniyaga stansiyalar energiyasini Korea Power
+                    Exchange birjasida sotish imkonini berdi. Detektorning precision koʻrsatkichini taxminan 35 foiz
+                    punktiga, recall koʻrsatkichini esa taxminan 37 foiz punktiga oshirdim.
+                  </li>
+                </ul>
+              </details>
             </div>
           </li>
         </ol>

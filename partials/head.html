@@ -57,6 +57,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/phone.css" />
     {{alternates}}
     <meta property="og:site_name" content="Azizjon Kasimov" />
     <meta property="og:locale" content="{{ogLocale}}" />
@@ -92,10 +93,32 @@
       }
     </script>
     <script>
+      // Folds (.fold in src/styles.css). Screens wider than a phone always show what a fold holds, so
+      // there each one counts as open; a screen reader would call it collapsed otherwise. When the
+      // screen narrows to a phone's width again, each fold goes back to how the visitor left it.
+      (function () {
+        var phone = matchMedia('(max-width: 600px)');
+        function sync() {
+          document.querySelectorAll('.fold').forEach(function (fold) {
+            if (phone.matches) {
+              fold.open = fold.hasAttribute('data-opened');
+            } else {
+              fold.toggleAttribute('data-opened', fold.open);
+              fold.open = true;
+            }
+          });
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+          if (!phone.matches) sync();
+        });
+        phone.addEventListener('change', sync);
+      })();
+    </script>
+    <script>
       // Motion. Each chart, drawing, and diagram plays once, when it first scrolls into view (see
       // src/motion.css). Nothing moves without this script, for visitors who ask for reduced motion,
-      // or on a page that is redirecting. tools/check-language-redirect.mjs runs the two scripts
-      // above, so keep this one last.
+      // or on a page that is redirecting. tools/check-language-redirect.mjs runs the first two
+      // scripts on the page, so keep new ones after them.
       (function () {
         var root = document.documentElement;
         if (window.langRedirect || !window.IntersectionObserver) return;

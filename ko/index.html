@@ -133,8 +133,8 @@
             </div>
             <h3><a href="/ko/work/aws-data-pipeline/">AWS 서버리스 데이터 파이프라인</a></h3>
             <p>
-              가격 분석에는 시장의 중고 부품 매물을 매일 받아 오는 피드가 필요했습니다. 저는 이벤트 기반 파이프라인을 만들었습니다. 정해진 일정에 따라 Lambda 워커가 SQS 큐에서 작업을 가져와
-              매물을 PostgreSQL에 저장하고, 무언가 실패하면 CloudWatch가 알람을 보냅니다.
+              가격 분석에는 시장의 중고 부품 매물을 매일 받아 오는 피드가 필요했습니다. 저는 이벤트 기반 파이프라인을 만들었습니다. <span class="wide-only">정해진 일정에 따라
+              Lambda 워커가 SQS 큐에서 작업을 가져와 매물을 PostgreSQL에 저장하고, 무언가 실패하면 CloudWatch가 알람을 보냅니다.</span>
             </p>
             <p class="result">
               테스트에서는 가장 작은 데이터베이스 인스턴스로 하루 500만 건이라는 목표를 달성했습니다. 프로덕션에서는 데이터 소스의 요청 속도 제한 때문에 하루 약 5,000건에 머물렀습니다.
@@ -157,8 +157,8 @@
             </div>
             <h3><a href="/ko/work/solar-mlops/">프로덕션 환경의 태양광 발전량 예측과 이상 탐지</a></h3>
             <p>
-              두 가지 모델을 프로덕션에 올린 팀을 이끌었습니다. 하나는 태양광 발전소가 전력을 얼마나 생산할지 예측하고, 다른 하나는 발전소 데이터에서 평소와 다른 측정값을 찾아냅니다. 두 모델 모두
-              여러 발전소를 하나처럼 묶어 운영하는 플랫폼인 가상발전소(VPP)에 연동되었습니다.
+              두 가지 모델을 프로덕션에 올린 팀을 이끌었습니다. 하나는 태양광 발전소가 전력을 얼마나 생산할지 예측하고, 다른 하나는 발전소 데이터에서 평소와 다른 측정값을 찾아냅니다.
+              <span class="wide-only">두 모델 모두 여러 발전소를 하나처럼 묶어 운영하는 플랫폼인 가상발전소(VPP)에 연동되었습니다.</span>
             </p>
             <p class="result">
               예측 오차가 9%에서 7%로 떨어져, 한국전력거래소에서 전력을 팔 수 있는 수준이 되었습니다. 이상 탐지 모델의 precision은 35퍼센트포인트(%p), recall은 37%p
@@ -184,7 +184,8 @@
             <h3><a href="/ko/work/catalog-agent/">카탈로그 데이터용 LangGraph 에이전트</a></h3>
             <p>
               데이터팀은 외부 카탈로그 데이터를 손으로 적재하고 있었습니다. 저는 브랜드, 모델, 연식, 지역을 받아 그에 맞는 부품 데이터를 가져오고, 정리해서 카탈로그에 써 넣는 에이전트 워크플로를
-              만들었습니다. 작업은 예약된 일정에 따라 실행되고, 실패한 뒤에도 이어서 진행되며, 팀이 확인할 수 있는 리포트로 끝납니다.
+              만들었습니다.
+              <span class="wide-only">작업은 예약된 일정에 따라 실행되고, 실패한 뒤에도 이어서 진행되며, 팀이 확인할 수 있는 리포트로 끝납니다.</span>
             </p>
             <p class="result">데이터팀을 위한 데모 UI를 갖춘 작동하는 프로토타입입니다. 제가 퇴사할 때는 프로덕션에 적용되지 않은 상태였습니다.</p>
             <ul class="tags" aria-label="기술">
@@ -200,24 +201,30 @@
         <h3 class="subhead">G-Man Auto Parts의 다른 작업</h3>
         <ul class="mini-list">
           <li>
-            <h4>중고 부품 가격 예측</h4>
-            <p>
-              감가상각, 수요, 실시간 시장 신호로 중고 부품의 가격을 매기는 모델을 연구했습니다. 실제 가격으로 이루어진 작은 테스트 세트에서 MAE와 MAPE로 측정한 정확도는 약 70–80%였습니다.
-            </p>
+            <details class="fold">
+              <summary><h4>중고 부품 가격 예측</h4></summary>
+              <p>
+                감가상각, 수요, 실시간 시장 신호로 중고 부품의 가격을 매기는 모델을 연구했습니다. 실제 가격으로 이루어진 작은 테스트 세트에서 MAE와 MAPE로 측정한 정확도는 약 70–80%였습니다.
+              </p>
+            </details>
           </li>
           <li>
-            <h4>이중 언어 상품 요약</h4>
-            <p>
-              회사의 약 4만 개 상품 하나하나에 영어 요약과 한국어 요약을 써 주는 LLM 파이프라인을 만들었습니다. 요약은 부품 전문가들이 정한 규칙을 따랐습니다. 이 파이프라인은 개념 검증(PoC)
-              단계에 머물렀습니다.
-            </p>
+            <details class="fold">
+              <summary><h4>이중 언어 상품 요약</h4></summary>
+              <p>
+                회사의 약 4만 개 상품 하나하나에 영어 요약과 한국어 요약을 써 주는 LLM 파이프라인을 만들었습니다. 요약은 부품 전문가들이 정한 규칙을 따랐습니다. 이 파이프라인은 개념 검증(PoC)
+                단계에 머물렀습니다.
+              </p>
+            </details>
           </li>
           <li>
-            <h4>대규모 데이터 마이그레이션</h4>
-            <p>
-              회사 레코드 약 4만 건을 새 데이터베이스로 옮기고, 외부 카탈로그 레코드 200만 건 이상을 적재했습니다. 중복은 제거했고, 각 배치는 원자적으로 썼기 때문에 실패해도 데이터가 반쯤 쓰인
-              채로 남을 수 없었습니다.
-            </p>
+            <details class="fold">
+              <summary><h4>대규모 데이터 마이그레이션</h4></summary>
+              <p>
+                회사 레코드 약 4만 건을 새 데이터베이스로 옮기고, 외부 카탈로그 레코드 200만 건 이상을 적재했습니다. 중복은 제거했고, 각 배치는 원자적으로 썼기 때문에 실패해도 데이터가 반쯤 쓰인
+                채로 남을 수 없었습니다.
+              </p>
+            </details>
           </li>
         </ul>
       </section>
@@ -242,7 +249,8 @@
             <h3><a href="/ko/work/expense-tracker/">은행 거래내역을 불러오는 AI 가계부</a></h3>
             <p>
               앱이 제 휴대폰에서 은행의 Excel 거래내역을 읽습니다. 코드가 모든 금액과 날짜를 읽고, AI가 카테고리를 하나씩 고르고, 제가
-              각 행을 확인합니다. 그러면 여자친구는 정산할 금액이 담긴 Telegram 메시지를 받습니다.
+              각 행을 확인합니다.
+              <span class="wide-only">그러면 여자친구는 정산할 금액이 담긴 Telegram 메시지를 받습니다.</span>
             </p>
             <p class="result">이 앱이 매년 40~100시간을 아껴 준다고 추정합니다.</p>
             <ul class="tags" aria-label="기술">
@@ -263,8 +271,8 @@
             </div>
             <h3><a href="/ko/work/body-physics/">부상 연구로 검증한 인체 물리 엔진</a></h3>
             <p>
-              피부, 근육, 뼈가 실제 물리에 따라 타격 하나하나에 반응하며, 브라우저에서 바로 실행됩니다. 저는 물리 수치를 판단할 수
-              없어서, 각 테스트에 실제로 일어나는 결과와 그 근거가 된 연구를 적어 둡니다.
+              피부, 근육, 뼈가 실제 물리에 따라 타격 하나하나에 반응하며, 브라우저에서 바로 실행됩니다.
+              <span class="wide-only">저는 물리 수치를 판단할 수 없어서, 각 테스트에 실제로 일어나는 결과와 그 근거가 된 연구를 적어 둡니다.</span>
             </p>
             <p class="result">변경할 때마다, 사이트에 반영하기 전에 각 테스트 스윙을 45가지 조건으로 다시 실행합니다.</p>
             <ul class="tags" aria-label="기술">
@@ -280,42 +288,54 @@
         <h3 class="subhead">앱을 뒷받침하는 것들</h3>
         <div class="card-grid card-grid-3">
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">비공개 저장소 · 2026</span></div>
-            <h3>코딩 에이전트 공통 규칙</h3>
-            <p>
-              규칙과 프로젝트 노트를 한곳에 모아 두고, 19개 프로젝트가 이를 불러옵니다. 회사 프로젝트 9개와 개인 프로젝트 10개입니다. Claude Code와 Codex는 같은 기준을 읽고, 이전
-              세션의 맥락을 이어받습니다. 규칙을 불러오지 못하는 에이전트는 멈추고 질문해야 합니다.
-            </p>
-            <p>
-              이 규칙에 따라 에이전트는 변경을 작게 유지하고, 문서를 갱신하며, 비밀 정보를 읽거나 프로덕션 데이터베이스를 건드리지 않습니다. 작업은 실제 엔드투엔드 검증을 통과한 뒤에야 완료로
-              인정됩니다.
-            </p>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">비공개 저장소 · 2026</span></span>
+                <h3>코딩 에이전트 공통 규칙</h3>
+              </summary>
+              <p>
+                규칙과 프로젝트 노트를 한곳에 모아 두고, 19개 프로젝트가 이를 불러옵니다. 회사 프로젝트 9개와 개인 프로젝트 10개입니다. Claude Code와 Codex는 같은 기준을 읽고, 이전
+                세션의 맥락을 이어받습니다. 규칙을 불러오지 못하는 에이전트는 멈추고 질문해야 합니다.
+              </p>
+              <p>
+                이 규칙에 따라 에이전트는 변경을 작게 유지하고, 문서를 갱신하며, 비밀 정보를 읽거나 프로덕션 데이터베이스를 건드리지 않습니다. 작업은 실제 엔드투엔드 검증을 통과한 뒤에야 완료로
+                인정됩니다.
+              </p>
+            </details>
           </article>
 
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">비공개 저장소 · 2026</span></div>
-            <h3>비공개 AI 게이트웨이</h3>
-            <p>
-              Claude 기반의 작은 서비스로, 제 모든 앱에 하나의 AI 엔드포인트를 제공합니다. OpenAI 형식의 요청을 받기 때문에 기존 클라이언트를 수정 없이 쓸 수 있고, JSON
-              Schema에 맞는 출력을 반환합니다.
-            </p>
-            <p>
-              에이전트 루프도 실행할 수 있습니다. 모델이 어떤 도구를 호출할지 정하지만, 도구는 호출한 앱이 자기 데이터로 직접 실행하고 그 결과만
-              돌려보냅니다. 게이트웨이는 앱 데이터를 저장하지 않습니다.
-            </p>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">비공개 저장소 · 2026</span></span>
+                <h3>비공개 AI 게이트웨이</h3>
+              </summary>
+              <p>
+                Claude 기반의 작은 서비스로, 제 모든 앱에 하나의 AI 엔드포인트를 제공합니다. OpenAI 형식의 요청을 받기 때문에 기존 클라이언트를 수정 없이 쓸 수 있고, JSON
+                Schema에 맞는 출력을 반환합니다.
+              </p>
+              <p>
+                에이전트 루프도 실행할 수 있습니다. 모델이 어떤 도구를 호출할지 정하지만, 도구는 호출한 앱이 자기 데이터로 직접 실행하고 그 결과만
+                돌려보냅니다. 게이트웨이는 앱 데이터를 저장하지 않습니다.
+              </p>
+            </details>
           </article>
 
           <article class="card card-plain">
-            <div class="card-meta"><span class="mono">Android · 2026</span></div>
-            <h3>AI 에이전트만으로 만든 Android 앱</h3>
-            <p>
-              가계부 앱 Sorted 외에도 에이전트는 Notes와 Life Simulator를 만들었습니다. 앱들은 서명된 GitHub Releases에서
-              스스로 업데이트됩니다.
-            </p>
-            <ul class="card-links">
-              <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
-              <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
-            </ul>
+            <details class="fold">
+              <summary>
+                <span class="card-meta"><span class="mono">Android · 2026</span></span>
+                <h3>AI 에이전트만으로 만든 Android 앱</h3>
+              </summary>
+              <p>
+                가계부 앱 Sorted 외에도 에이전트는 Notes와 Life Simulator를 만들었습니다. 앱들은 서명된 GitHub Releases에서
+                스스로 업데이트됩니다.
+              </p>
+              <ul class="card-links">
+                <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
+                <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
+              </ul>
+            </details>
           </article>
 
         </div>
@@ -350,18 +370,23 @@
                   Weaviate, spaCy, OpenAI API로 200만 개 이상의 자동차 부품을 다루는 AI 검색을 구축했습니다. 이 검색은 정부 R&amp;D 사업의 3,000개 부품
                   테스트에서 95% 이상을 기록했고, 그 사업에서 과제가 승인되었습니다.
                 </li>
-                <li>
-                  Lambda, SQS, EventBridge, PostgreSQL로 AWS 서버리스 데이터 파이프라인을 구축했습니다. 테스트에서 하루 500만 건이라는 목표를 달성했지만, 이후 데이터
-                  소스의 속도 제한 때문에 하루 약 5,000건에 머물렀습니다. 실패한 작업은 스스로 재시도했고, 문제가 생기면 알림을 보냈습니다.
-                </li>
-                <li>
-                  시니어 코드 리뷰 후 쿼리 타임아웃, URL 허용 목록, 안전한 데이터베이스 쓰기로 서비스를 강화했고, 6,000줄짜리 Django 파일을 작은 모듈로 나눴습니다.
-                </li>
-                <li>
-                  기술 PM들과 협업했고, CEO, COO, 데이터 라벨링 팀에 결과와 트레이드오프를 설명했으며, 주니어 팀원을
-                  비공식적으로 멘토링했습니다.
-                </li>
               </ul>
+              <details class="fold fold-more">
+                <summary>업무 내용 더 보기</summary>
+                <ul class="bullets">
+                  <li>
+                    Lambda, SQS, EventBridge, PostgreSQL로 AWS 서버리스 데이터 파이프라인을 구축했습니다. 테스트에서 하루 500만 건이라는 목표를 달성했지만, 이후 데이터
+                    소스의 속도 제한 때문에 하루 약 5,000건에 머물렀습니다. 실패한 작업은 스스로 재시도했고, 문제가 생기면 알림을 보냈습니다.
+                  </li>
+                  <li>
+                    시니어 코드 리뷰 후 쿼리 타임아웃, URL 허용 목록, 안전한 데이터베이스 쓰기로 서비스를 강화했고, 6,000줄짜리 Django 파일을 작은 모듈로 나눴습니다.
+                  </li>
+                  <li>
+                    기술 PM들과 협업했고, CEO, COO, 데이터 라벨링 팀에 결과와 트레이드오프를 설명했으며, 주니어 팀원을
+                    비공식적으로 멘토링했습니다.
+                  </li>
+                </ul>
+              </details>
             </div>
           </li>
 
@@ -400,11 +425,16 @@
                   Docker, GitHub Actions, Prometheus, Grafana로 배포와 모니터링을 자동화했습니다. 배포는 3시간 대신 15분이 걸리게 되었고, 수동 운영 업무는 80%
                   줄어 연간 약 48,000달러를 절감했습니다.
                 </li>
-                <li>
-                  예측 오차를 9%에서 7%로 줄여, 회사가 발전소의 전력을 한국전력거래소에서 팔 수 있게 했습니다. 이상 탐지 모델의 precision을 약 35%p, recall을 약 37%p
-                  높였습니다.
-                </li>
               </ul>
+              <details class="fold fold-more">
+                <summary>업무 내용 더 보기</summary>
+                <ul class="bullets">
+                  <li>
+                    예측 오차를 9%에서 7%로 줄여, 회사가 발전소의 전력을 한국전력거래소에서 팔 수 있게 했습니다. 이상 탐지 모델의 precision을 약 35%p, recall을 약 37%p
+                    높였습니다.
+                  </li>
+                </ul>
+              </details>
             </div>
           </li>
         </ol>

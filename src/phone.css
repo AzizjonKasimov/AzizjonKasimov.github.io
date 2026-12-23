@@ -1,0 +1,622 @@
+/* ==========================================================================
+   Phones (600px and narrower). Loaded after styles.css, so a rule here wins over the same rule
+   there. Nothing here applies to wider screens or to print.
+
+   In one column, the desktop page was 20 phone screens long and hard to read: text sat in boxes
+   inside boxes, about 36 characters to a line, and no project fit on one screen. So on phones:
+   - Text has one left edge and the full width. Cards and lists lose their boxes; a box is kept
+     only for a figure, the headline numbers, a result, and the contact details.
+   - A project's card fits on one screen.
+   - Detail that is not needed to skim the page folds away behind its heading (.fold), one tap away.
+   - Screenshots that belong together sit in a strip to swipe instead of a pile to scroll past.
+   - Text to read is 16 or 17px. Labels and notes are 13px or more, and 12px inside a figure.
+   tools/check-layout.mjs measures these, so the page cannot slowly grow back.
+   ========================================================================== */
+
+@media screen and (max-width: 600px) {
+  :root {
+    --section-gap: 60px;
+  }
+
+  /* Short lines need less space between them than long ones do. Korean and Chinese characters fill
+     their whole box, so they keep more. */
+  body {
+    line-height: 1.55;
+  }
+
+  :root:is(:lang(ko), :lang(zh)) body {
+    line-height: 1.65;
+  }
+
+  /* In a narrow column, avoiding a short last line leaves several others half empty. The company
+     line keeps it: "e-commerce" would break after its hyphen. */
+  p:not(.org) {
+    text-wrap: wrap;
+  }
+
+  /* The header stays put while the page moves under it: solid, so pictures do not shine through. */
+  .site-header {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .mono,
+  .badge,
+  .tags li,
+  .glance dt,
+  .facts dt,
+  .trace-label,
+  .case-footer .dir {
+    font-size: 0.8125rem;
+  }
+
+  /* 4.5:1 or better on its soft green, for reading outdoors (src/figures.css). */
+  .badge-prod {
+    color: var(--ok-ink);
+  }
+
+  .section-head {
+    margin-bottom: 24px;
+  }
+
+  .section-head p:not(.eyebrow) {
+    margin-top: 10px;
+  }
+
+  .subhead {
+    margin: 40px 0 10px;
+  }
+
+  .note {
+    margin-top: 24px;
+    font-size: 1rem;
+  }
+
+  /* What a project's card leaves to its case study, one tap away, which says the same thing. */
+  .wide-only {
+    display: none;
+  }
+
+  /* --------------------------------------------------------------------------
+     Folds: a heading with an arrow. A tap anywhere on the row opens the text under it.
+     -------------------------------------------------------------------------- */
+
+  .fold > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 16px;
+    min-height: 54px;
+    padding-block: 12px;
+    -webkit-tap-highlight-color: var(--accent-soft);
+  }
+
+  .fold > summary > * {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .fold > summary::after {
+    content: "";
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    border: solid var(--accent);
+    border-width: 0 2px 2px 0;
+    translate: 0 -2px;
+    rotate: 45deg;
+  }
+
+  .fold[open] > summary::after {
+    translate: 0 2px;
+    rotate: 225deg;
+  }
+
+  .fold > summary ~ * + * {
+    margin-top: 10px;
+  }
+
+  .fold > :last-child:not(summary) {
+    margin-bottom: 18px;
+  }
+
+  /* A role's other points: the label is a link-like line, not a heading, so its arrow follows it. */
+  .fold-more > summary {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    column-gap: 12px;
+    min-height: 44px;
+    padding-block: 8px;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .fold-more > .bullets {
+    margin-block: 0 6px;
+  }
+
+  /* --------------------------------------------------------------------------
+     Hero: the photo beside the name, and the contact buttons before the longer availability
+     line, so the first screen says who, what, and how to get in touch.
+     -------------------------------------------------------------------------- */
+
+  .hero {
+    padding-top: 24px;
+  }
+
+  .hero-intro {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .hero-text {
+    display: contents;
+  }
+
+  .hero-text > * {
+    grid-column: 1 / -1;
+  }
+
+  .hero-photo {
+    grid-row: 1 / span 2;
+    width: 72px;
+    margin: 4px 0 4px 4px;
+    box-shadow:
+      0 0 0 3px var(--surface),
+      0 0 0 4px var(--border),
+      var(--shadow);
+  }
+
+  .hero h1 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    font-size: clamp(1.625rem, 8.2vw, 2.1rem);
+  }
+
+  .hero .role {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin-top: 0;
+    font-size: 1.125rem;
+  }
+
+  .hero .lead {
+    margin-top: 18px;
+    line-height: 1.5;
+  }
+
+  .hero .sub {
+    margin-top: 10px;
+  }
+
+  /* Two equal columns, unless a label, such as the German "E-Mail schreiben", needs more. */
+  .hero .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(max-content, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .hero .btn {
+    justify-content: center;
+    padding-inline: 10px;
+  }
+
+  .availability {
+    order: 1;
+    margin-top: 20px;
+    font-size: 1rem;
+  }
+
+  /* The headline numbers: one row each, the number and its drawing on one line and the sentence
+     under them at full width. Two columns left the sentences about 20 characters a line. */
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 28px;
+  }
+
+  .stat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 24px;
+    padding: 15px 16px;
+  }
+
+  .stat + .stat {
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .stat dt {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .stat .stat-viz {
+    justify-self: end;
+    width: 100%;
+    max-width: 132px;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  /* --------------------------------------------------------------------------
+     Project cards: the drawing keeps its frame, and the text under it runs the full width.
+     -------------------------------------------------------------------------- */
+
+  .card-grid,
+  .card-grid-3 {
+    gap: 44px;
+  }
+
+  .card {
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .card-link:hover {
+    box-shadow: none;
+  }
+
+  .card-art {
+    margin: 0 0 4px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .card-art svg {
+    max-height: 92px;
+  }
+
+  .card h3 {
+    font-size: 1.3125rem;
+  }
+
+  .result {
+    padding: 10px 12px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .card-cta,
+  .card-links {
+    font-size: 1rem;
+  }
+
+  /* The smaller projects are rows of folds with a line between them. */
+  .mini-list,
+  .card-grid-3 {
+    gap: 0;
+  }
+
+  .mini-list li,
+  .card-plain {
+    padding-top: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+  }
+
+  .mini-list li:last-child,
+  .card-plain:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mini-list h4,
+  .card-plain h3 {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  .mini-list p,
+  .card-plain p {
+    font-size: 1rem;
+  }
+
+  /* --------------------------------------------------------------------------
+     Experience, skills, and credentials
+     -------------------------------------------------------------------------- */
+
+  .role-item {
+    gap: 6px;
+    padding-block: 22px;
+  }
+
+  /* The dates and the place on one line. */
+  .role-when {
+    font-size: 0.9375rem;
+  }
+
+  .role-when .mono {
+    display: inline;
+    font-size: 0.875rem;
+  }
+
+  .role-when .mono::after {
+    content: " · ";
+  }
+
+  /* Each role shows its first two points, what the work was and a result, as plain paragraphs. The
+     others are a list in the fold. */
+  .role-body > .bullets {
+    margin-top: 10px;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .role-body > .bullets li {
+    padding-left: 0;
+  }
+
+  .role-body > .bullets li + li {
+    margin-top: 10px;
+  }
+
+  .fold > .bullets {
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+
+  .skill-row {
+    gap: 2px;
+    padding-block: 13px;
+  }
+
+  .skill-row dd {
+    font-size: 1rem;
+  }
+
+  .cred-grid {
+    gap: 36px;
+  }
+
+  .cred-grid > div {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .cred-grid h3 {
+    margin-bottom: 12px;
+    font-size: 1.125rem;
+  }
+
+  .cred-list li {
+    font-size: 1rem;
+  }
+
+  .cred-list .when {
+    font-size: 0.9375rem;
+  }
+
+  .contact-box {
+    gap: 24px;
+    padding: 22px 18px;
+  }
+
+  .facts {
+    gap: 12px;
+  }
+
+  .facts div {
+    padding-bottom: 12px;
+  }
+
+  .facts dd {
+    font-size: 1rem;
+  }
+
+  /* --------------------------------------------------------------------------
+     Case studies
+     -------------------------------------------------------------------------- */
+
+  .case-hero {
+    padding-top: 20px;
+  }
+
+  .case-hero .card-meta {
+    margin-top: 18px;
+  }
+
+  .case-hero h1 {
+    margin-top: 10px;
+    font-size: clamp(1.7rem, 8vw, 2.1rem);
+  }
+
+  .case-hero .lead {
+    margin-top: 14px;
+    line-height: 1.55;
+  }
+
+  .glance {
+    margin-top: 24px;
+  }
+
+  .glance div {
+    padding: 12px 16px;
+  }
+
+  .glance dd {
+    margin-top: 2px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .prose > * + * {
+    margin-top: 14px;
+  }
+
+  .prose h2 {
+    margin-top: 44px;
+    font-size: 1.4375rem;
+  }
+
+  /* Plain lists only: the lists that draw a diagram, a legend, or a gallery set their own space. */
+  .prose :is(ul, ol):not([class]) {
+    padding-left: 1em;
+  }
+
+  .prose :is(ul, ol):not([class]) > li {
+    padding-left: 2px;
+  }
+
+  .flow,
+  .trace {
+    padding: 18px 16px;
+  }
+
+  .steps > li {
+    column-gap: 14px;
+    padding-bottom: 22px;
+  }
+
+  .step-desc,
+  .sidecars li,
+  .viz .viz-steps li {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .flow figcaption,
+  .trace figcaption,
+  .chart-legend,
+  .shot-caption,
+  .viz .viz-legend,
+  :is(.viz, .trace) .viz-note {
+    font-size: 0.875rem;
+  }
+
+  /* Labels in a figure. */
+  .viz-pin,
+  .alarm-state {
+    font-size: 0.75rem;
+  }
+
+  /* A long chip wraps inside its box instead of breaking the box in two. */
+  .trace-chips code {
+    display: block;
+  }
+
+  /* The results: one box with a row per number, instead of a pile of boxes. */
+  .metric-grid {
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .metric-grid li {
+    padding: 12px 16px 13px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .metric-grid li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .metric-grid .num {
+    font-size: 1.5rem;
+  }
+
+  .metric-grid .lbl {
+    margin-top: 0;
+    font-size: 1rem;
+  }
+
+  .case-footer {
+    margin-top: 48px;
+  }
+
+  .case-footer a,
+  .case-cta {
+    padding: 14px 16px;
+  }
+
+  .case-cta {
+    padding-block: 18px;
+  }
+
+  .callout,
+  .shots-note,
+  .video-text span {
+    font-size: 1rem;
+  }
+
+  /* A strip to swipe. Each picture says which one it is ("1 / 3") and the next one shows at the
+     edge, so it is clear that there are more. The strip runs to both edges of the screen, so nothing
+     looks cut off inside the page. */
+  .shots:has(> li + li) {
+    counter-reset: shot;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter) !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .shots:has(> li + li) > li {
+    counter-increment: shot;
+    position: relative;
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+
+  .shots > li:first-child:nth-last-child(2),
+  .shots > li:first-child:nth-last-child(2) ~ li {
+    --of: " / 2";
+  }
+
+  .shots > li:first-child:nth-last-child(3),
+  .shots > li:first-child:nth-last-child(3) ~ li {
+    --of: " / 3";
+  }
+
+  .shots > li:first-child:nth-last-child(4),
+  .shots > li:first-child:nth-last-child(4) ~ li {
+    --of: " / 4";
+  }
+
+  .shots:has(> li + li) > li::after {
+    content: counter(shot) var(--of, "");
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgb(14 17 19 / 0.78);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+
+  .shots-phone:has(> li + li) > li {
+    flex-basis: 64%;
+  }
+
+  /* A picture further along the strip is off the screen, so an entrance that waits for it to scroll
+     into view would leave it blank until it is swiped to. */
+  .motion .shots:has(> li + li) > li {
+    animation: none;
+  }
+}
