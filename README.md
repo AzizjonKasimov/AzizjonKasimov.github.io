@@ -121,7 +121,7 @@ shows the same drawing.
 ### Phones
 
 Up to 600px wide, the pages are laid out to be read on a phone (`src/phone.css`), not as the desktop
-page in one column, which made the homepage 20 to 23 phone screens long. Nothing in that file
+page in one column, which made the homepage 18 to 23 phone screens long. Nothing in that file
 applies to wider screens or to print.
 
 - **One left edge.** Cards and lists lose their boxes, so text gets the full width, about 42

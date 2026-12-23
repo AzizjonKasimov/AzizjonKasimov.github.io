@@ -43,8 +43,10 @@ const maxWidth = 1440
 // Common screens: small and large phones, tablets, laptops, and desktops.
 const deviceWidths = [320, 360, 375, 390, 412, 430, 600, 768, 820, 1024, 1280, 1440]
 // A phone in the hand: a Galaxy S25 Ultra's 384px, and the height Chrome leaves for the page while
-// its address bar shows. The homepage was 20 to 23 of these screens long before it had its own phone
-// layout (December 2026) and is 14 to 17 since; its limit leaves room for about one more project.
+// its address bar shows. The homepage was 18 to 23 of these screens long, by language, before it had
+// its own phone layout (December 2026) and is 14 to 17 since; its limit leaves room for about one
+// more project. A card may be 700px tall: scrolling hides the address bar, which leaves 735px under
+// the site's header.
 const phoneScreen = { width: 384, height: 740 }
 const phoneLimits = { homeScreens: 18, cardHeight: 700, smallestText: 13, smallestLabel: 12, paragraphWidth: 0.8 }
 const testFonts = `:root, :root:lang(ko) {
