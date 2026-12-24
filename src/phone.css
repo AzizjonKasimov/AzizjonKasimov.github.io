@@ -519,6 +519,7 @@
   .role-item .org {
     font-size: 1rem;
     line-height: 1.45;
+    text-wrap: wrap;
   }
 
   .role-item .bullets {
