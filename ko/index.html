@@ -68,7 +68,7 @@
 
         <dl class="stats">
           <div class="stat">
-            <dt>정부 R&amp;D 사업의 3,000개 부품 테스트에서 얻은 검색 정확도. 과제는 승인되었습니다.</dt>
+            <dt>정부 R&amp;D 사업의 3,000개 부품 테스트에서 얻은 검색 정확도. <span class="wide-only">과제는 승인되었습니다.</span></dt>
             <dd>95%+</dd>
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/accuracy.html --></dd>
           </div>
@@ -78,7 +78,7 @@
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/catalog.html --></dd>
           </div>
           <div class="stat">
-            <dt>태양광 발전량 예측 오차. 한국전력거래소는 오차가 8% 이하일 때만 인센티브를 지급했고, 오차를 줄인 덕분에 회사는 수익을 얻었습니다.</dt>
+            <dt>태양광 발전량 예측 오차. <span class="wide-only">한국전력거래소는 오차가 8% 이하일 때만 인센티브를 지급했고, 오차를 줄인 덕분에 회사는 수익을 얻었습니다.</span></dt>
             <dd>9% → 7%</dd>
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/forecast.html --></dd>
           </div>
@@ -95,8 +95,8 @@
           <p class="eyebrow">주요 프로젝트</p>
           <h2 id="work-title">프로덕션 AI: 문제 정의부터 모니터링까지</h2>
           <p>
-            제가 일하는 방식을 보여 주는 네 가지 프로젝트입니다. 각 사례는 어떤 문제가 있었는지, 무엇을 만들었는지, 어떻게 측정했는지, 무엇이 달라졌는지를 이야기합니다. 회사 코드와 비공개 데이터는 이
-            페이지들에 싣지 않았습니다.
+            제가 일하는 방식을 보여 주는 네 가지 프로젝트입니다. <span class="wide-only">각 사례는 어떤 문제가 있었는지, 무엇을 만들었는지, 어떻게 측정했는지, 무엇이 달라졌는지를
+            이야기합니다. 회사 코드와 비공개 데이터는 이 페이지들에 싣지 않았습니다.</span>
           </p>
         </div>
 
@@ -109,7 +109,7 @@
             </div>
             <h3><a href="/ko/work/semantic-search/">자동차 부품 AI 의미 검색</a></h3>
             <p>
-              구매자가 자기 언어로 평범한 설명을 입력하면, 검색이 구매자의 차량에 정확히 맞는 부품을 찾아 줍니다. 벡터 검색, 개체명 인식, 질의를 정제하는 LLM을 결합했고, 자동 정확도 테스트
+              <span class="wide-only">구매자가 자기 언어로 평범한 설명을 입력하면, 검색이 구매자의 차량에 정확히 맞는 부품을 찾아 줍니다.</span> 벡터 검색, 개체명 인식, 질의를 정제하는 LLM을 결합했고, 자동 정확도 테스트
               스위트도 만들었습니다.
             </p>
             <p class="result">
@@ -132,9 +132,9 @@
               <span class="mono">G-Man Auto Parts · 2026</span>
             </div>
             <h3><a href="/ko/work/aws-data-pipeline/">AWS 서버리스 데이터 파이프라인</a></h3>
-            <p>
-              가격 분석에는 시장의 중고 부품 매물을 매일 받아 오는 피드가 필요했습니다. 저는 이벤트 기반 파이프라인을 만들었습니다. <span class="wide-only">정해진 일정에 따라
-              Lambda 워커가 SQS 큐에서 작업을 가져와 매물을 PostgreSQL에 저장하고, 무언가 실패하면 CloudWatch가 알람을 보냅니다.</span>
+            <p class="wide-only">
+              가격 분석에는 시장의 중고 부품 매물을 매일 받아 오는 피드가 필요했습니다. 저는 이벤트 기반 파이프라인을 만들었습니다. 정해진 일정에 따라 Lambda 워커가 SQS 큐에서 작업을 가져와
+              매물을 PostgreSQL에 저장하고, 무언가 실패하면 CloudWatch가 알람을 보냅니다.
             </p>
             <p class="result">
               테스트에서는 가장 작은 데이터베이스 인스턴스로 하루 500만 건이라는 목표를 달성했습니다. 프로덕션에서는 데이터 소스의 요청 속도 제한 때문에 하루 약 5,000건에 머물렀습니다.
@@ -157,12 +157,12 @@
             </div>
             <h3><a href="/ko/work/solar-mlops/">프로덕션 환경의 태양광 발전량 예측과 이상 탐지</a></h3>
             <p>
-              두 가지 모델을 프로덕션에 올린 팀을 이끌었습니다. 하나는 태양광 발전소가 전력을 얼마나 생산할지 예측하고, 다른 하나는 발전소 데이터에서 평소와 다른 측정값을 찾아냅니다.
-              <span class="wide-only">두 모델 모두 여러 발전소를 하나처럼 묶어 운영하는 플랫폼인 가상발전소(VPP)에 연동되었습니다.</span>
+              두 가지 모델을 프로덕션에 올린 팀을 이끌었습니다. <span class="wide-only">하나는 태양광 발전소가 전력을 얼마나 생산할지 예측하고, 다른 하나는 발전소 데이터에서 평소와 다른 측정값을 찾아냅니다. 두 모델 모두
+              여러 발전소를 하나처럼 묶어 운영하는 플랫폼인 가상발전소(VPP)에 연동되었습니다.</span>
             </p>
             <p class="result">
-              예측 오차가 9%에서 7%로 떨어져, 한국전력거래소에서 전력을 팔 수 있는 수준이 되었습니다. 이상 탐지 모델의 precision은 35퍼센트포인트(%p), recall은 37%p
-              올랐습니다. 배포는 3시간 대신 15분이 걸렸습니다.
+              예측 오차가 9%에서 7%로 떨어져, 한국전력거래소에서 전력을 팔 수 있는 수준이 되었습니다. <span class="wide-only">이상 탐지 모델의 precision은
+              35퍼센트포인트(%p), recall은 37%p 올랐습니다. 배포는 3시간 대신 15분이 걸렸습니다.</span>
             </p>
             <ul class="tags" aria-label="기술">
               <li>PyTorch</li>
@@ -183,11 +183,11 @@
             </div>
             <h3><a href="/ko/work/catalog-agent/">카탈로그 데이터용 LangGraph 에이전트</a></h3>
             <p>
-              데이터팀은 외부 카탈로그 데이터를 손으로 적재하고 있었습니다. 저는 브랜드, 모델, 연식, 지역을 받아 그에 맞는 부품 데이터를 가져오고, 정리해서 카탈로그에 써 넣는 에이전트 워크플로를
-              만들었습니다.
-              <span class="wide-only">작업은 예약된 일정에 따라 실행되고, 실패한 뒤에도 이어서 진행되며, 팀이 확인할 수 있는 리포트로 끝납니다.</span>
+              <span class="wide-only">데이터팀은 외부 카탈로그 데이터를 손으로 적재하고 있었습니다.</span> 저는 브랜드, 모델, 연식, 지역을 받아 그에 맞는 부품 데이터를
+              가져오고, 정리해서 카탈로그에 써 넣는 에이전트 워크플로를 만들었습니다. <span class="wide-only">작업은 예약된 일정에 따라 실행되고, 실패한 뒤에도 이어서 진행되며, 팀이
+              확인할 수 있는 리포트로 끝납니다.</span>
             </p>
-            <p class="result">데이터팀을 위한 데모 UI를 갖춘 작동하는 프로토타입입니다. 제가 퇴사할 때는 프로덕션에 적용되지 않은 상태였습니다.</p>
+            <p class="result wide-only">데이터팀을 위한 데모 UI를 갖춘 작동하는 프로토타입입니다. 제가 퇴사할 때는 프로덕션에 적용되지 않은 상태였습니다.</p>
             <ul class="tags" aria-label="기술">
               <li>LangGraph</li>
               <li>OpenAI API</li>
@@ -198,35 +198,31 @@
           </article>
         </div>
 
-        <h3 class="subhead">G-Man Auto Parts의 다른 작업</h3>
-        <ul class="mini-list">
-          <li>
-            <details class="fold">
-              <summary><h4>중고 부품 가격 예측</h4></summary>
+        <details class="fold fold-box">
+          <summary><h3 class="subhead">G-Man Auto Parts의 다른 작업</h3></summary>
+          <ul class="mini-list">
+            <li>
+              <h4>중고 부품 가격 예측</h4>
               <p>
                 감가상각, 수요, 실시간 시장 신호로 중고 부품의 가격을 매기는 모델을 연구했습니다. 실제 가격으로 이루어진 작은 테스트 세트에서 MAE와 MAPE로 측정한 정확도는 약 70–80%였습니다.
               </p>
-            </details>
-          </li>
-          <li>
-            <details class="fold">
-              <summary><h4>이중 언어 상품 요약</h4></summary>
+            </li>
+            <li>
+              <h4>이중 언어 상품 요약</h4>
               <p>
                 회사의 약 4만 개 상품 하나하나에 영어 요약과 한국어 요약을 써 주는 LLM 파이프라인을 만들었습니다. 요약은 부품 전문가들이 정한 규칙을 따랐습니다. 이 파이프라인은 개념 검증(PoC)
                 단계에 머물렀습니다.
               </p>
-            </details>
-          </li>
-          <li>
-            <details class="fold">
-              <summary><h4>대규모 데이터 마이그레이션</h4></summary>
+            </li>
+            <li>
+              <h4>대규모 데이터 마이그레이션</h4>
               <p>
                 회사 레코드 약 4만 건을 새 데이터베이스로 옮기고, 외부 카탈로그 레코드 200만 건 이상을 적재했습니다. 중복은 제거했고, 각 배치는 원자적으로 썼기 때문에 실패해도 데이터가 반쯤 쓰인
                 채로 남을 수 없었습니다.
               </p>
-            </details>
-          </li>
-        </ul>
+            </li>
+          </ul>
+        </details>
       </section>
 
       <section class="section container" id="how-i-build" aria-labelledby="build-title">
@@ -234,8 +230,8 @@
           <p class="eyebrow">개발 방식</p>
           <h2 id="build-title">가드레일을 갖춘 AI 네이티브 개발</h2>
           <p>
-            2026년 4월부터 대부분의 소프트웨어를 코딩 에이전트인 Claude Code와 Codex에게 지시하는 방식으로 만듭니다. 에이전트는 빠릅니다. 그 주변에 제가 둔 규칙, 프로젝트 노트,
-            검증 절차가 작업의 신뢰성을 지킵니다. 제가 직접 쓰는 앱 하나와 누구나 해 볼 수 있는 물리 엔진이 그 결과를 보여 줍니다.
+            2026년 4월부터 대부분의 소프트웨어를 코딩 에이전트인 Claude Code와 Codex에게 지시하는 방식으로 만듭니다. 에이전트는 빠릅니다. 그 주변에 제가 둔 규칙, 프로젝트 노트, 검증
+            절차가 작업의 신뢰성을 지킵니다. <span class="wide-only">제가 직접 쓰는 앱 하나와 누구나 해 볼 수 있는 물리 엔진이 그 결과를 보여 줍니다.</span>
           </p>
         </div>
 
@@ -248,9 +244,8 @@
             </div>
             <h3><a href="/ko/work/expense-tracker/">은행 거래내역을 불러오는 AI 가계부</a></h3>
             <p>
-              앱이 제 휴대폰에서 은행의 Excel 거래내역을 읽습니다. 코드가 모든 금액과 날짜를 읽고, AI가 카테고리를 하나씩 고르고, 제가
-              각 행을 확인합니다.
-              <span class="wide-only">그러면 여자친구는 정산할 금액이 담긴 Telegram 메시지를 받습니다.</span>
+              <span class="wide-only">앱이 제 휴대폰에서 은행의 Excel 거래내역을 읽습니다.</span> 코드가 모든 금액과 날짜를 읽고, AI가 카테고리를 하나씩 고르고, 제가 각
+              행을 확인합니다. <span class="wide-only">그러면 여자친구는 정산할 금액이 담긴 Telegram 메시지를 받습니다.</span>
             </p>
             <p class="result">이 앱이 매년 40~100시간을 아껴 준다고 추정합니다.</p>
             <ul class="tags" aria-label="기술">
@@ -271,10 +266,10 @@
             </div>
             <h3><a href="/ko/work/body-physics/">부상 연구로 검증한 인체 물리 엔진</a></h3>
             <p>
-              피부, 근육, 뼈가 실제 물리에 따라 타격 하나하나에 반응하며, 브라우저에서 바로 실행됩니다.
-              <span class="wide-only">저는 물리 수치를 판단할 수 없어서, 각 테스트에 실제로 일어나는 결과와 그 근거가 된 연구를 적어 둡니다.</span>
+              피부, 근육, 뼈가 실제 물리에 따라 타격 하나하나에 반응하며, 브라우저에서 바로 실행됩니다. <span class="wide-only">저는 물리 수치를 판단할 수 없어서, 각 테스트에
+              실제로 일어나는 결과와 그 근거가 된 연구를 적어 둡니다.</span>
             </p>
-            <p class="result">변경할 때마다, 사이트에 반영하기 전에 각 테스트 스윙을 45가지 조건으로 다시 실행합니다.</p>
+            <p class="result wide-only">변경할 때마다, 사이트에 반영하기 전에 각 테스트 스윙을 45가지 조건으로 다시 실행합니다.</p>
             <ul class="tags" aria-label="기술">
               <li>Physics simulation</li>
               <li>WebAssembly</li>
@@ -285,14 +280,12 @@
           </article>
         </div>
 
-        <h3 class="subhead">앱을 뒷받침하는 것들</h3>
-        <div class="card-grid card-grid-3">
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">비공개 저장소 · 2026</span></span>
-                <h3>코딩 에이전트 공통 규칙</h3>
-              </summary>
+        <details class="fold fold-box">
+          <summary><h3 class="subhead">앱을 뒷받침하는 것들</h3></summary>
+          <div class="card-grid card-grid-3">
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">비공개 저장소 · 2026</span></div>
+              <h3>코딩 에이전트 공통 규칙</h3>
               <p>
                 규칙과 프로젝트 노트를 한곳에 모아 두고, 19개 프로젝트가 이를 불러옵니다. 회사 프로젝트 9개와 개인 프로젝트 10개입니다. Claude Code와 Codex는 같은 기준을 읽고, 이전
                 세션의 맥락을 이어받습니다. 규칙을 불러오지 못하는 에이전트는 멈추고 질문해야 합니다.
@@ -301,15 +294,11 @@
                 이 규칙에 따라 에이전트는 변경을 작게 유지하고, 문서를 갱신하며, 비밀 정보를 읽거나 프로덕션 데이터베이스를 건드리지 않습니다. 작업은 실제 엔드투엔드 검증을 통과한 뒤에야 완료로
                 인정됩니다.
               </p>
-            </details>
-          </article>
+            </article>
 
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">비공개 저장소 · 2026</span></span>
-                <h3>비공개 AI 게이트웨이</h3>
-              </summary>
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">비공개 저장소 · 2026</span></div>
+              <h3>비공개 AI 게이트웨이</h3>
               <p>
                 Claude 기반의 작은 서비스로, 제 모든 앱에 하나의 AI 엔드포인트를 제공합니다. OpenAI 형식의 요청을 받기 때문에 기존 클라이언트를 수정 없이 쓸 수 있고, JSON
                 Schema에 맞는 출력을 반환합니다.
@@ -318,15 +307,11 @@
                 에이전트 루프도 실행할 수 있습니다. 모델이 어떤 도구를 호출할지 정하지만, 도구는 호출한 앱이 자기 데이터로 직접 실행하고 그 결과만
                 돌려보냅니다. 게이트웨이는 앱 데이터를 저장하지 않습니다.
               </p>
-            </details>
-          </article>
+            </article>
 
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">Android · 2026</span></span>
-                <h3>AI 에이전트만으로 만든 Android 앱</h3>
-              </summary>
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">Android · 2026</span></div>
+              <h3>AI 에이전트만으로 만든 Android 앱</h3>
               <p>
                 가계부 앱 Sorted 외에도 에이전트는 Notes와 Life Simulator를 만들었습니다. 앱들은 서명된 GitHub Releases에서
                 스스로 업데이트됩니다.
@@ -335,15 +320,15 @@
                 <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
                 <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
               </ul>
-            </details>
-          </article>
+            </article>
 
-        </div>
+          </div>
 
-        <p class="note">
-          이전 ML 작업으로는 프리랜스 고객을 위해 만든, 당뇨망막병증의 등급을 매기는 이미지 분류 모델과 태양광 예측을 위한 강화학습 실험이 있습니다. 더 많은 작업은
-          <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>에서 볼 수 있습니다.
-        </p>
+          <p class="note">
+            이전 ML 작업으로는 프리랜스 고객을 위해 만든, 당뇨망막병증의 등급을 매기는 이미지 분류 모델과 태양광 예측을 위한 강화학습 실험이 있습니다. 더 많은 작업은
+            <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>에서 볼 수 있습니다.
+          </p>
+        </details>
       </section>
 
       <section class="section container" id="experience" aria-labelledby="experience-title">
@@ -354,88 +339,84 @@
 
         <ol class="timeline">
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">2025년 3월 – 2026년 7월</span>
-              대한민국 (원격)
-            </p>
-            <div class="role-body">
-              <h3>AI/ML Engineer</h3>
-              <p class="org"><strong>G-Man Auto Parts</strong> · 중고 자동차 부품 이커머스</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">2025년 3월 – 2026년 7월</span>
+                  대한민국 (원격)
+                </span>
+                <h3>AI/ML Engineer</h3>
+                <span class="org"><strong>G-Man Auto Parts</strong> · 중고 자동차 부품 이커머스</span>
+              </summary>
               <ul class="bullets">
                 <li>
-                  회사의 유일한 AI/ML 엔지니어였습니다. AI 검색과 데이터 파이프라인을 설계하고 운영했으며, 시니어 엔지니어가 퇴사한 뒤 AWS 인프라를 인수받았습니다. Django로 백엔드
-                  기능을, 온라인 스토어의 회원가입·로그인 페이지 같은 프론트엔드 기능을 만들기도 했습니다.
+                  회사의 유일한 AI/ML 엔지니어였습니다. AI 검색과 데이터 파이프라인을 설계하고 운영했으며, 시니어 엔지니어가 퇴사한 뒤 AWS 인프라를 인수받았습니다. <span class="more">Django로 백엔드
+                  기능을, 온라인 스토어의 회원가입·로그인 페이지 같은 프론트엔드 기능을 만들기도 했습니다.</span>
                 </li>
                 <li>
                   Weaviate, spaCy, OpenAI API로 200만 개 이상의 자동차 부품을 다루는 AI 검색을 구축했습니다. 이 검색은 정부 R&amp;D 사업의 3,000개 부품
                   테스트에서 95% 이상을 기록했고, 그 사업에서 과제가 승인되었습니다.
                 </li>
-              </ul>
-              <details class="fold fold-more">
-                <summary>업무 내용 더 보기</summary>
-                <ul class="bullets">
-                  <li>
-                    Lambda, SQS, EventBridge, PostgreSQL로 AWS 서버리스 데이터 파이프라인을 구축했습니다. 테스트에서 하루 500만 건이라는 목표를 달성했지만, 이후 데이터
-                    소스의 속도 제한 때문에 하루 약 5,000건에 머물렀습니다. 실패한 작업은 스스로 재시도했고, 문제가 생기면 알림을 보냈습니다.
-                  </li>
-                  <li>
-                    시니어 코드 리뷰 후 쿼리 타임아웃, URL 허용 목록, 안전한 데이터베이스 쓰기로 서비스를 강화했고, 6,000줄짜리 Django 파일을 작은 모듈로 나눴습니다.
-                  </li>
-                  <li>
-                    기술 PM들과 협업했고, CEO, COO, 데이터 라벨링 팀에 결과와 트레이드오프를 설명했으며, 주니어 팀원을
-                    비공식적으로 멘토링했습니다.
-                  </li>
-                </ul>
-              </details>
-            </div>
-          </li>
-
-          <li class="role-item">
-            <p class="role-when">
-              <span class="mono">2024년 11월 – 2025년 2월</span>
-              원격
-            </p>
-            <div class="role-body">
-              <h3>ML Engineer &amp; Data Scientist (프리랜서)</h3>
-              <p class="org"><strong>Upwork</strong> · 의료 영상 분석</p>
-              <ul class="bullets">
                 <li>
-                  망막 이미지로 당뇨망막병증의 중증도를 판정하는 모델을 ResNet50 기반으로 PyTorch에서 만들었습니다. 전처리, 데이터 증강, 전이학습을 거쳐 첫 프로젝트는 약 70%, 두
-                  번째 프로젝트는 약 80%의 정확도에 도달했습니다.
+                  Lambda, SQS, EventBridge, PostgreSQL로 AWS 서버리스 데이터 파이프라인을 구축했습니다. 테스트에서 하루 500만 건이라는 목표를 달성했지만, 이후 데이터
+                  소스의 속도 제한 때문에 하루 약 5,000건에 머물렀습니다. 실패한 작업은 스스로 재시도했고, 문제가 생기면 알림을 보냈습니다.
+                </li>
+                <li>
+                  시니어 코드 리뷰 후 쿼리 타임아웃, URL 허용 목록, 안전한 데이터베이스 쓰기로 서비스를 강화했고, 6,000줄짜리 Django 파일을 작은 모듈로 나눴습니다.
+                </li>
+                <li>
+                  기술 PM들과 협업했고, CEO, COO, 데이터 라벨링 팀에 결과와 트레이드오프를 설명했으며, 주니어 팀원을
+                  비공식적으로 멘토링했습니다.
                 </li>
               </ul>
-            </div>
+            </details>
           </li>
 
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">2024년 3월 – 2024년 11월</span>
-              대한민국 나주
-            </p>
-            <div class="role-body">
-              <h3>AI Team Lead</h3>
-              <p class="org"><strong>Recs Innovation</strong> · 재생에너지</p>
-              <p class="progression">두 차례 승진: Data Science Intern → AI Engineer → AI Team Lead</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">2024년 11월 – 2025년 2월</span>
+                  원격
+                </span>
+                <h3>ML Engineer &amp; Data Scientist (프리랜서)</h3>
+                <span class="org"><strong>Upwork</strong> · 의료 영상 분석</span>
+              </summary>
               <ul class="bullets">
                 <li>
-                  두 가지 모델을 프로덕션에 올린 ML, 백엔드, 프론트엔드 팀을 이끌었습니다. 하나는 각 태양광 발전소의 발전량 예측 모델이고, 다른 하나는 발전소 데이터에서 평소와 다른 측정값을
-                  찾아내는 이상 탐지 모델입니다. FastAPI 서비스가 두 모델을 가상발전소(VPP) 플랫폼에 연결했습니다.
+                  망막 이미지로 당뇨망막병증의 중증도를 판정하는 모델을 ResNet50 기반으로 PyTorch에서 만들었습니다. <span class="more">전처리, 데이터 증강, 전이학습을 거쳐 첫 프로젝트는 약 70%, 두
+                  번째 프로젝트는 약 80%의 정확도에 도달했습니다.</span>
+                </li>
+              </ul>
+            </details>
+          </li>
+
+          <li class="role-item">
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">2024년 3월 – 2024년 11월</span>
+                  대한민국 나주
+                </span>
+                <h3>AI Team Lead</h3>
+                <span class="org"><strong>Recs Innovation</strong> · 재생에너지</span>
+                <span class="progression">두 차례 승진: Data Science Intern → AI Engineer → AI Team Lead</span>
+              </summary>
+              <ul class="bullets">
+                <li>
+                  두 가지 모델을 프로덕션에 올린 ML, 백엔드, 프론트엔드 팀을 이끌었습니다. <span class="more">하나는 각 태양광 발전소의 발전량 예측 모델이고, 다른 하나는 발전소 데이터에서 평소와 다른 측정값을
+                  찾아내는 이상 탐지 모델입니다. FastAPI 서비스가 두 모델을 가상발전소(VPP) 플랫폼에 연결했습니다.</span>
                 </li>
                 <li>
                   Docker, GitHub Actions, Prometheus, Grafana로 배포와 모니터링을 자동화했습니다. 배포는 3시간 대신 15분이 걸리게 되었고, 수동 운영 업무는 80%
                   줄어 연간 약 48,000달러를 절감했습니다.
                 </li>
+                <li>
+                  예측 오차를 9%에서 7%로 줄여, 회사가 발전소의 전력을 한국전력거래소에서 팔 수 있게 했습니다. 이상 탐지 모델의 precision을 약 35%p, recall을 약 37%p
+                  높였습니다.
+                </li>
               </ul>
-              <details class="fold fold-more">
-                <summary>업무 내용 더 보기</summary>
-                <ul class="bullets">
-                  <li>
-                    예측 오차를 9%에서 7%로 줄여, 회사가 발전소의 전력을 한국전력거래소에서 팔 수 있게 했습니다. 이상 탐지 모델의 precision을 약 35%p, recall을 약 37%p
-                    높였습니다.
-                  </li>
-                </ul>
-              </details>
-            </div>
+            </details>
           </li>
         </ol>
       </section>
@@ -446,52 +427,59 @@
           <h2 id="skills-title">사용하는 기술</h2>
         </div>
 
-        <dl class="skills">
-          <div class="skill-row">
-            <dt>LLM &amp; 검색</dt>
-            <dd>
-              RAG, 벡터 검색(Weaviate), LangGraph, LangChain, OpenAI·Claude·Gemini API, 프롬프트 엔지니어링, LLM 재정렬,
-              Neo4j와 지식 그래프
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>머신러닝</dt>
-            <dd>
-              PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy(NER), 시계열 예측, 이상 탐지, 컴퓨터 비전
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>평가</dt>
-            <dd>
-              accuracy@k, precision / recall / F1, 혼동 행렬, 교차 검증, MAE / MAPE, 재현 가능한 테스트 세트, 오류 분석
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>백엔드 &amp; 데이터</dt>
-            <dd>Python, Django REST Framework, FastAPI, Celery, PostgreSQL, REST API, 데이터 마이그레이션, Playwright</dd>
-          </div>
-          <div class="skill-row">
-            <dt>클라우드 &amp; MLOps</dt>
-            <dd>
-              AWS (Lambda, SQS, EventBridge, RDS, S3, CloudWatch, ECR), Docker, GitHub Actions, Prometheus, Grafana, MLflow
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>AI 활용 개발</dt>
-            <dd>Claude Code, Codex CLI, Cursor, 에이전트 규칙·컨텍스트 파일(AGENTS.md, CLAUDE.md)</dd>
-          </div>
-          <div class="skill-row">
-            <dt>기타</dt>
-            <dd>프론트엔드 기능 개발 및 API 연동, Chrome 확장 프로그램</dd>
-          </div>
-        </dl>
+        <div class="skill-list">
+          <dl class="skills">
+            <div class="skill-row">
+              <dt>LLM &amp; 검색</dt>
+              <dd>
+                RAG, 벡터 검색(Weaviate), LangGraph, LangChain, OpenAI·Claude·Gemini API, 프롬프트 엔지니어링, LLM 재정렬,
+                Neo4j와 지식 그래프
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>머신러닝</dt>
+              <dd>
+                PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy(NER), 시계열 예측, 이상 탐지, 컴퓨터 비전
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>클라우드 &amp; MLOps</dt>
+              <dd>
+                AWS (Lambda, SQS, EventBridge, RDS, S3, CloudWatch, ECR), Docker, GitHub Actions, Prometheus, Grafana, MLflow
+              </dd>
+            </div>
+          </dl>
+          <details class="fold fold-box fold-more">
+            <summary><span>기술 더 보기</span></summary>
+            <dl class="skills">
+              <div class="skill-row">
+                <dt>평가</dt>
+                <dd>
+                  accuracy@k, precision / recall / F1, 혼동 행렬, 교차 검증, MAE / MAPE, 재현 가능한 테스트 세트, 오류 분석
+                </dd>
+              </div>
+              <div class="skill-row">
+                <dt>백엔드 &amp; 데이터</dt>
+                <dd>Python, Django REST Framework, FastAPI, Celery, PostgreSQL, REST API, 데이터 마이그레이션, Playwright</dd>
+              </div>
+              <div class="skill-row">
+                <dt>AI 활용 개발</dt>
+                <dd>Claude Code, Codex CLI, Cursor, 에이전트 규칙·컨텍스트 파일(AGENTS.md, CLAUDE.md)</dd>
+              </div>
+              <div class="skill-row">
+                <dt>기타</dt>
+                <dd>프론트엔드 기능 개발 및 API 연동, Chrome 확장 프로그램</dd>
+              </div>
+            </dl>
+          </details>
+        </div>
       </section>
 
       <section class="section container" id="education" aria-labelledby="education-title">
         <div class="section-head">
           <p class="eyebrow">학력 &amp; 자격</p>
           <h2 id="education-title">학력, 수상, 자격·수료</h2>
-          <p>
+          <p class="wide-only">
             작은 이미지는 학위증과 상장을 스캔한 것이며, 생년월일은 가렸습니다. 누르면 크게 볼 수 있습니다.
           </p>
         </div>
@@ -512,86 +500,92 @@
                 </div>
               </li>
             </ul>
-            <h3 class="subhead">커뮤니티</h3>
-            <ul class="cred-list">
-              <li>
-                <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
-                <span class="who">
-                  대전에서 테크, AI, 데이터 분야 사람들을 위한 영어 친화적인 밋업의 공동 창립자이자 공동 운영자입니다. 이후 모임부터는 코드와
-                  AI 에이전트 데모를 함께 볼 스크린을 마련했습니다.
-                </span>
-                <span class="when">2026년 1월부터</span>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3 class="subhead">커뮤니티</h3></summary>
+              <ul class="cred-list">
+                <li>
+                  <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
+                  <span class="who">
+                    대전에서 테크, AI, 데이터 분야 사람들을 위한 영어 친화적인 밋업의 공동 창립자이자 공동 운영자입니다. 이후 모임부터는 코드와
+                    AI 에이전트 데모를 함께 볼 스크린을 마련했습니다.
+                  </span>
+                  <span class="when">2026년 1월부터</span>
+                </li>
+              </ul>
+            </details>
           </div>
 
           <div class="cred-awards">
-            <h3>수상</h3>
-            <ul class="cred-list">
-              <li class="has-scans">
-                <div>
-                  <span class="what">학업우수상, 공로상</span>
-                  <span class="who">졸업식에서 학업 성적과 품행, 학교 발전에 기여한 공로로 받았습니다</span>
-                  <span class="when">우송대학교 · 2024년&nbsp;8월</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/academic-excellence-award.jpg"><img src="/certificates/academic-excellence-award-thumb.jpg" alt="학업우수상 상장" width="400" height="566" loading="lazy" decoding="async" /></a>
-                  <a href="/certificates/commendation-award.jpg"><img src="/certificates/commendation-award-thumb.jpg" alt="공로상 상장" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">SW중심대학 SW창의융합 경진대회 자립상</span>
-                  <span class="who">팀 프로젝트: 시계열 데이터로 수처리 시설의 악취 예측</span>
-                  <span class="when">우송대학교 · 2023년&nbsp;12월</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/software-competition-award.jpg"><img src="/certificates/software-competition-award-thumb.jpg" alt="자립상 상장" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">LINC 3.0 스마트시티 챌린지 실용상</span>
-                  <span class="who">같은 프로젝트, 대전의 산학협력 프로그램</span>
-                  <span class="when">2023년&nbsp;12월</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/linc-3-award.jpg"><img src="/certificates/linc-3-award-thumb.jpg" alt="실용상 상장" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">실리콘밸리 비즈니스 플랜 경진대회 결선 진출</span>
-                  <span class="who">AI 언어 학습 MVP로 5인 팀을 이끌었습니다</span>
-                  <span class="when">Berkeley AMENA Center &amp; Silicon Valley Business Forum · 2023년&nbsp;5월</span>
-                </div>
-                <div class="scans">
-                  <a class="landscape" href="/certificates/business-plan-finalist.jpg"><img src="/certificates/business-plan-finalist-thumb.jpg" alt="비즈니스 플랜 경진대회 결선 진출 증서" width="400" height="283" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3>수상</h3></summary>
+              <ul class="cred-list">
+                <li class="has-scans">
+                  <div>
+                    <span class="what">학업우수상, 공로상</span>
+                    <span class="who">졸업식에서 학업 성적과 품행, 학교 발전에 기여한 공로로 받았습니다</span>
+                    <span class="when">우송대학교 · 2024년&nbsp;8월</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/academic-excellence-award.jpg"><img src="/certificates/academic-excellence-award-thumb.jpg" alt="학업우수상 상장" width="400" height="566" loading="lazy" decoding="async" /></a>
+                    <a href="/certificates/commendation-award.jpg"><img src="/certificates/commendation-award-thumb.jpg" alt="공로상 상장" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">SW중심대학 SW창의융합 경진대회 자립상</span>
+                    <span class="who">팀 프로젝트: 시계열 데이터로 수처리 시설의 악취 예측</span>
+                    <span class="when">우송대학교 · 2023년&nbsp;12월</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/software-competition-award.jpg"><img src="/certificates/software-competition-award-thumb.jpg" alt="자립상 상장" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">LINC 3.0 스마트시티 챌린지 실용상</span>
+                    <span class="who">같은 프로젝트, 대전의 산학협력 프로그램</span>
+                    <span class="when">2023년&nbsp;12월</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/linc-3-award.jpg"><img src="/certificates/linc-3-award-thumb.jpg" alt="실용상 상장" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">실리콘밸리 비즈니스 플랜 경진대회 결선 진출</span>
+                    <span class="who">AI 언어 학습 MVP로 5인 팀을 이끌었습니다</span>
+                    <span class="when">Berkeley AMENA Center &amp; Silicon Valley Business Forum · 2023년&nbsp;5월</span>
+                  </div>
+                  <div class="scans">
+                    <a class="landscape" href="/certificates/business-plan-finalist.jpg"><img src="/certificates/business-plan-finalist-thumb.jpg" alt="비즈니스 플랜 경진대회 결선 진출 증서" width="400" height="283" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+              </ul>
+            </details>
           </div>
 
           <div>
-            <h3>자격·수료</h3>
-            <ul class="cred-list">
-              <li>
-                <a class="what" href="https://www.coursera.org/account/accomplishments/records/RYY8XQWFGMQ6">Machine Learning in Production</a>
-                <span class="when">DeepLearning.AI · 2024</span>
-              </li>
-              <li>
-                <a class="what" href="https://www.coursera.org/account/accomplishments/specialization/VSSWBDDGNX4Y">Mathematics for ML and Data Science</a>
-                <span class="when">DeepLearning.AI · 2024</span>
-              </li>
-              <li>
-                <a class="what" href="https://www.credly.com/badges/aaa7f165-1c9a-4a0e-9419-b61f184309d4">Deep Learning Specialization</a>
-                <span class="when">DeepLearning.AI · 2023</span>
-              </li>
-              <li>
-                <a class="what" href="https://graphacademy.neo4j.com/c/d1e50896-ac48-4057-bc94-eaacbc5c4897/">Building Knowledge Graphs with LLMs</a>
-                <span class="when">Neo4j GraphAcademy · 2025 · Neo4j 강좌 9개 중 하나</span>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3>자격·수료</h3></summary>
+              <ul class="cred-list">
+                <li>
+                  <a class="what" href="https://www.coursera.org/account/accomplishments/records/RYY8XQWFGMQ6">Machine Learning in Production</a>
+                  <span class="when">DeepLearning.AI · 2024</span>
+                </li>
+                <li>
+                  <a class="what" href="https://www.coursera.org/account/accomplishments/specialization/VSSWBDDGNX4Y">Mathematics for ML and Data Science</a>
+                  <span class="when">DeepLearning.AI · 2024</span>
+                </li>
+                <li>
+                  <a class="what" href="https://www.credly.com/badges/aaa7f165-1c9a-4a0e-9419-b61f184309d4">Deep Learning Specialization</a>
+                  <span class="when">DeepLearning.AI · 2023</span>
+                </li>
+                <li>
+                  <a class="what" href="https://graphacademy.neo4j.com/c/d1e50896-ac48-4057-bc94-eaacbc5c4897/">Building Knowledge Graphs with LLMs</a>
+                  <span class="when">Neo4j GraphAcademy · 2025 · Neo4j 강좌 9개 중 하나</span>
+                </li>
+              </ul>
+            </details>
           </div>
         </div>
       </section>
@@ -612,11 +606,11 @@
             </div>
           </div>
           <dl class="facts">
-            <div>
+            <div class="wide-only">
               <dt>위치</dt>
               <dd>대한민국 대전</dd>
             </div>
-            <div>
+            <div class="wide-only">
               <dt>희망 근무</dt>
               <dd>한국, 독일 및 유럽 지역(추후 이주 예정), 원격</dd>
             </div>

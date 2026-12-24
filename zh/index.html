@@ -67,7 +67,7 @@
 
         <dl class="stats">
           <div class="stat">
-            <dt>在一个政府研发计划的 3000 个零件测试中的搜索准确率。研发项目已获批准。</dt>
+            <dt>在一个政府研发计划的 3000 个零件测试中的搜索准确率。<span class="wide-only">研发项目已获批准。</span></dt>
             <dd>95%+</dd>
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/accuracy.html --></dd>
           </div>
@@ -77,7 +77,7 @@
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/catalog.html --></dd>
           </div>
           <div class="stat">
-            <dt>光伏发电预测误差。Korea Power Exchange（韩国电力交易所）只对误差在 8% 及以下的预测发放奖励，因此误差降低为公司带来了收入。</dt>
+            <dt>光伏发电预测误差。<span class="wide-only">Korea Power Exchange（韩国电力交易所）只对误差在 8% 及以下的预测发放奖励，因此误差降低为公司带来了收入。</span></dt>
             <dd>9% → 7%</dd>
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/forecast.html --></dd>
           </div>
@@ -94,7 +94,7 @@
           <p class="eyebrow">精选项目</p>
           <h2 id="work-title">生产级 AI：从问题到可监控的系统</h2>
           <p>
-            以下四个项目展示了我的工作方式。每个案例都会讲述问题是什么、我构建了什么、如何衡量效果，以及它改变了什么。这些页面不含雇主代码和私有数据。
+            以下四个项目展示了我的工作方式。<span class="wide-only">每个案例都会讲述问题是什么、我构建了什么、如何衡量效果，以及它改变了什么。这些页面不含雇主代码和私有数据。</span>
           </p>
         </div>
 
@@ -107,7 +107,7 @@
             </div>
             <h3><a href="/zh/work/semantic-search/">汽车零部件 AI 语义搜索</a></h3>
             <p>
-              买家用自己的语言输入一句普通的描述，搜索就能为他们的具体车型找到准确的零件。我把向量搜索、实体识别和一个清洗查询的 LLM 结合起来，并构建了自动化的准确率测试套件。
+              <span class="wide-only">买家用自己的语言输入一句普通的描述，搜索就能为他们的具体车型找到准确的零件。</span>我把向量搜索、实体识别和一个清洗查询的 LLM 结合起来，并构建了自动化的准确率测试套件。
             </p>
             <p class="result">它在一个政府研发计划的 3000 个零件测试中取得了 95%+ 的准确率，研发项目获得了批准。</p>
             <ul class="tags" aria-label="技术栈">
@@ -127,8 +127,8 @@
               <span class="mono">G-Man Auto Parts · 2026</span>
             </div>
             <h3><a href="/zh/work/aws-data-pipeline/">基于 AWS 的无服务器数据管道</a></h3>
-            <p>
-              定价研究需要每天从市场获取二手零件的商品信息。我构建了一个事件驱动的数据管道<span class="wide-only">：定时触发后，Lambda 工作函数从 SQS 队列领取任务，并把商品信息保存到 PostgreSQL；出现故障时，CloudWatch 会发出告警</span>。
+            <p class="wide-only">
+              定价研究需要每天从市场获取二手零件的商品信息。我构建了一个事件驱动的数据管道：定时触发后，Lambda 工作函数从 SQS 队列领取任务，并把商品信息保存到 PostgreSQL；出现故障时，CloudWatch 会发出告警。
             </p>
             <p class="result">测试中，它在最小规格的数据库实例上达到了每天 500 万条商品信息的目标。在生产环境中，数据源的访问频率限制使它每天只能采集约 5000 条。</p>
             <ul class="tags" aria-label="技术栈">
@@ -152,7 +152,7 @@
               我带领团队把两个模型投入生产：一个预测光伏电站的发电量，另一个标记电站数据中的异常读数。<span class="wide-only">两者都接入了一个虚拟电厂，即把许多电站当作一个整体来运行的平台。</span>
             </p>
             <p class="result">
-              预测误差从 9% 降至 7%，足以在 Korea Power Exchange 上出售电力。异常检测器的精确率提高了 35 个百分点，召回率提高了 37 个百分点。一次部署从 3 小时缩短至 15 分钟。
+              预测误差从 9% 降至 7%，足以在 Korea Power Exchange 上出售电力。<span class="wide-only">异常检测器的精确率提高了 35 个百分点，召回率提高了 37 个百分点。一次部署从 3 小时缩短至 15 分钟。</span>
             </p>
             <ul class="tags" aria-label="技术栈">
               <li>PyTorch</li>
@@ -173,9 +173,9 @@
             </div>
             <h3><a href="/zh/work/catalog-agent/">用于目录数据的 LangGraph 智能体</a></h3>
             <p>
-              数据团队过去靠手工导入第三方目录数据。我构建了一个智能体工作流：输入品牌、车型、年份和地区，它就会获取匹配的零件数据，清洗后写入目录。<span class="wide-only">任务定时运行，失败后可以续跑，结束时生成一份团队可以核查的报告。</span>
+              <span class="wide-only">数据团队过去靠手工导入第三方目录数据。</span>我构建了一个智能体工作流：输入品牌、车型、年份和地区，它就会获取匹配的零件数据，清洗后写入目录。<span class="wide-only">任务定时运行，失败后可以续跑，结束时生成一份团队可以核查的报告。</span>
             </p>
-            <p class="result">为数据团队打造的可运行原型，带有演示界面。我离职时，它尚未投入生产。</p>
+            <p class="result wide-only">为数据团队打造的可运行原型，带有演示界面。我离职时，它尚未投入生产。</p>
             <ul class="tags" aria-label="技术栈">
               <li>LangGraph</li>
               <li>OpenAI API</li>
@@ -186,33 +186,29 @@
           </article>
         </div>
 
-        <h3 class="subhead">在 G-Man Auto Parts 的其他工作</h3>
-        <ul class="mini-list">
-          <li>
-            <details class="fold">
-              <summary><h4>二手零件价格预测</h4></summary>
+        <details class="fold fold-box">
+          <summary><h3 class="subhead">在 G-Man Auto Parts 的其他工作</h3></summary>
+          <ul class="mini-list">
+            <li>
+              <h4>二手零件价格预测</h4>
               <p>
                 我研究了一个根据折旧、需求和实时市场信号为二手零件定价的模型。在一小组真实价格上，它的准确率约为 70–80%，用 MAE 和 MAPE 衡量。
               </p>
-            </details>
-          </li>
-          <li>
-            <details class="fold">
-              <summary><h4>双语商品摘要</h4></summary>
+            </li>
+            <li>
+              <h4>双语商品摘要</h4>
               <p>
                 我构建了一条 LLM 流水线，按照零件专家制定的规则，为公司约 4 万件商品中的每一件撰写一份英文摘要和一份韩文摘要。它停留在概念验证阶段。
               </p>
-            </details>
-          </li>
-          <li>
-            <details class="fold">
-              <summary><h4>大规模数据迁移</h4></summary>
+            </li>
+            <li>
+              <h4>大规模数据迁移</h4>
               <p>
                 我把约 4 万条公司记录迁移到新数据库，并导入了超过 200 万条第三方目录记录。重复数据被剔除，每个批次都以原子方式写入，因此故障不会留下写了一半的数据。
               </p>
-            </details>
-          </li>
-        </ul>
+            </li>
+          </ul>
+        </details>
       </section>
 
       <section class="section container" id="how-i-build" aria-labelledby="build-title">
@@ -220,7 +216,7 @@
           <p class="eyebrow">工作方式</p>
           <h2 id="build-title">AI 原生开发，辅以护栏</h2>
           <p>
-            自 2026&nbsp;年&nbsp;4&nbsp;月起，我的大部分软件都是通过指挥编程智能体 Claude Code 和 Codex 来编写的。智能体速度很快。我为它们设定的规则、项目笔记和检查保证了工作的可靠性。我自己在用的一款应用，以及一个任何人都能试玩的物理引擎，展示了这种方式的成果。
+            自 2026&nbsp;年&nbsp;4&nbsp;月起，我的大部分软件都是通过指挥编程智能体 Claude Code 和 Codex 来编写的。智能体速度很快。我为它们设定的规则、项目笔记和检查保证了工作的可靠性。<span class="wide-only">我自己在用的一款应用，以及一个任何人都能试玩的物理引擎，展示了这种方式的成果。</span>
           </p>
         </div>
 
@@ -233,7 +229,7 @@
             </div>
             <h3><a href="/zh/work/expense-tracker/">可导入银行流水的 AI 记账应用</a></h3>
             <p>
-              这款应用在我的手机上读取 Excel 格式的银行流水。代码读取每一笔金额和日期，AI 为每一笔选择类别，我再逐行检查。<span class="wide-only">然后，我的女朋友会收到一条 Telegram 消息，写明她应付多少钱。</span>
+              <span class="wide-only">这款应用在我的手机上读取 Excel 格式的银行流水。</span>代码读取每一笔金额和日期，AI 为每一笔选择类别，我再逐行检查。<span class="wide-only">然后，我的女朋友会收到一条 Telegram 消息，写明她应付多少钱。</span>
             </p>
             <p class="result">我估计它每年能为我节省 40 到 100 小时。</p>
             <ul class="tags" aria-label="技术栈">
@@ -256,7 +252,7 @@
             <p>
               在浏览器中，皮肤、肌肉和骨骼会通过真实的物理模拟，对每一次击打做出反应。<span class="wide-only">我无法判断物理数值是否合理，所以每项测试都写明现实中的结果和所依据的研究。</span>
             </p>
-            <p class="result">每次改动上线前，每个挥击测试都会以 45 种略有不同的方式重放。</p>
+            <p class="result wide-only">每次改动上线前，每个挥击测试都会以 45 种略有不同的方式重放。</p>
             <ul class="tags" aria-label="技术栈">
               <li>Physics simulation</li>
               <li>WebAssembly</li>
@@ -267,14 +263,12 @@
           </article>
         </div>
 
-        <h3 class="subhead">应用背后</h3>
-        <div class="card-grid card-grid-3">
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">私有仓库 · 2026</span></span>
-                <h3>编程智能体的共享规则</h3>
-              </summary>
+        <details class="fold fold-box">
+          <summary><h3 class="subhead">应用背后</h3></summary>
+          <div class="card-grid card-grid-3">
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">私有仓库 · 2026</span></div>
+              <h3>编程智能体的共享规则</h3>
               <p>
                 我维护着一套集中管理的规则和项目笔记，有 19 个项目在加载它：9 个公司项目和 10 个个人项目。Claude Code 和 Codex
                 读取同一套标准，并接续之前会话的上下文。无法加载规则的智能体必须停下来询问。
@@ -282,30 +276,22 @@
               <p>
                 这些规则要求智能体保持小范围改动、更新文档，并且绝不读取密钥或触碰生产数据库。只有通过一次真实的端到端检查，任务才算完成。
               </p>
-            </details>
-          </article>
+            </article>
 
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">私有仓库 · 2026</span></span>
-                <h3>私有 AI 网关</h3>
-              </summary>
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">私有仓库 · 2026</span></div>
+              <h3>私有 AI 网关</h3>
               <p>
                 一个由 Claude 驱动的小型服务，为我的所有应用提供同一个 AI 接口。它接受 OpenAI 风格的请求，因此现有客户端无需修改即可使用；它返回的输出符合 JSON Schema。
               </p>
               <p>
                 它还能运行智能体循环：模型决定调用哪个工具，但工具由调用方应用在自己的数据上运行，只把结果发回。网关不会存储应用数据。
               </p>
-            </details>
-          </article>
+            </article>
 
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">Android · 2026</span></span>
-                <h3>完全由 AI 智能体构建的 Android 应用</h3>
-              </summary>
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">Android · 2026</span></div>
+              <h3>完全由 AI 智能体构建的 Android 应用</h3>
               <p>
                 除了记账应用 Sorted，智能体还构建了 Notes 和 Life Simulator。这些应用通过已签名的 GitHub Releases 自动更新。
               </p>
@@ -313,14 +299,14 @@
                 <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
                 <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
               </ul>
-            </details>
-          </article>
+            </article>
 
-        </div>
+          </div>
 
-        <p class="note">
-          早期的机器学习工作包括为自由职业客户构建的糖尿病视网膜病变分级图像分类器，以及用于光伏发电预测的强化学习实验。更多内容见 <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>。
-        </p>
+          <p class="note">
+            早期的机器学习工作包括为自由职业客户构建的糖尿病视网膜病变分级图像分类器，以及用于光伏发电预测的强化学习实验。更多内容见 <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>。
+          </p>
+        </details>
       </section>
 
       <section class="section container" id="experience" aria-labelledby="experience-title">
@@ -331,81 +317,77 @@
 
         <ol class="timeline">
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">2025&nbsp;年&nbsp;3&nbsp;月 – 2026&nbsp;年&nbsp;7&nbsp;月</span>
-              韩国（远程）
-            </p>
-            <div class="role-body">
-              <h3>AI/ML Engineer</h3>
-              <p class="org"><strong>G-Man Auto Parts</strong> · 二手汽车零部件电商</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">2025&nbsp;年&nbsp;3&nbsp;月 – 2026&nbsp;年&nbsp;7&nbsp;月</span>
+                  韩国（远程）
+                </span>
+                <h3>AI/ML Engineer</h3>
+                <span class="org"><strong>G-Man Auto Parts</strong> · 二手汽车零部件电商</span>
+              </summary>
               <ul class="bullets">
                 <li>
-                  我是公司唯一的 AI/ML 工程师。我设计并运维 AI 搜索和数据管道，并在资深工程师离职后接手了 AWS 基础设施。我还用 Django 开发后端功能，并开发了商城的注册和登录页面等前端功能。
+                  我是公司唯一的 AI/ML 工程师。我设计并运维 AI 搜索和数据管道，并在资深工程师离职后接手了 AWS 基础设施。<span class="more">我还用 Django 开发后端功能，并开发了商城的注册和登录页面等前端功能。</span>
                 </li>
                 <li>
                   用 Weaviate、spaCy 和 OpenAI API 为超过 200 万个汽车零件构建了 AI 搜索。它在一个政府研发计划的 3000 个零件测试中取得了 95%+
                   的准确率，该计划批准了这个研发项目。
                 </li>
-              </ul>
-              <details class="fold fold-more">
-                <summary>查看更多工作内容</summary>
-                <ul class="bullets">
-                  <li>
-                    用 Lambda、SQS、EventBridge 和 PostgreSQL 在 AWS 上构建了无服务器数据管道。它在测试中达到了每天 500 万条商品信息的目标，之后数据源的访问频率限制使它每天只能采集约 5000 条。它会自动重试失败的任务，并在出现故障时发出告警。
-                  </li>
-                  <li>
-                    在一次资深工程师的代码评审之后加固了服务，加入了查询超时、URL 白名单和安全的数据库写入，并把一个 6000 行的 Django 文件拆分成小模块。
-                  </li>
-                  <li>
-                    与技术型 PM 合作，向 CEO、COO 和数据标注团队解释结果与权衡，还以非正式的方式指导了一位初级同事。
-                  </li>
-                </ul>
-              </details>
-            </div>
-          </li>
-
-          <li class="role-item">
-            <p class="role-when">
-              <span class="mono">2024&nbsp;年&nbsp;11&nbsp;月 – 2025&nbsp;年&nbsp;2&nbsp;月</span>
-              远程
-            </p>
-            <div class="role-body">
-              <h3>ML Engineer &amp; Data Scientist（自由职业）</h3>
-              <p class="org"><strong>Upwork</strong> · 医学图像分析</p>
-              <ul class="bullets">
                 <li>
-                  用 PyTorch 基于 ResNet50 构建了根据视网膜图像判断糖尿病视网膜病变严重程度的模型。通过预处理、数据增强和迁移学习，第一个项目的准确率达到约 70%，第二个项目约 80%。
+                  用 Lambda、SQS、EventBridge 和 PostgreSQL 在 AWS 上构建了无服务器数据管道。它在测试中达到了每天 500 万条商品信息的目标，之后数据源的访问频率限制使它每天只能采集约 5000 条。它会自动重试失败的任务，并在出现故障时发出告警。
+                </li>
+                <li>
+                  在一次资深工程师的代码评审之后加固了服务，加入了查询超时、URL 白名单和安全的数据库写入，并把一个 6000 行的 Django 文件拆分成小模块。
+                </li>
+                <li>
+                  与技术型 PM 合作，向 CEO、COO 和数据标注团队解释结果与权衡，还以非正式的方式指导了一位初级同事。
                 </li>
               </ul>
-            </div>
+            </details>
           </li>
 
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">2024&nbsp;年&nbsp;3&nbsp;月 – 2024&nbsp;年&nbsp;11&nbsp;月</span>
-              韩国罗州
-            </p>
-            <div class="role-body">
-              <h3>AI Team Lead</h3>
-              <p class="org"><strong>Recs Innovation</strong> · 可再生能源</p>
-              <p class="progression">两次晋升：Data Science Intern → AI Engineer → AI Team Lead</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">2024&nbsp;年&nbsp;11&nbsp;月 – 2025&nbsp;年&nbsp;2&nbsp;月</span>
+                  远程
+                </span>
+                <h3>ML Engineer &amp; Data Scientist（自由职业）</h3>
+                <span class="org"><strong>Upwork</strong> · 医学图像分析</span>
+              </summary>
               <ul class="bullets">
                 <li>
-                  带领机器学习、后端和前端团队把两个模型投入生产：一个预测每座光伏电站发电量的模型，以及一个检测电站数据中异常读数的检测器。FastAPI 服务把两者接入了虚拟电厂平台。
+                  用 PyTorch 基于 ResNet50 构建了根据视网膜图像判断糖尿病视网膜病变严重程度的模型。<span class="more">通过预处理、数据增强和迁移学习，第一个项目的准确率达到约 70%，第二个项目约 80%。</span>
+                </li>
+              </ul>
+            </details>
+          </li>
+
+          <li class="role-item">
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">2024&nbsp;年&nbsp;3&nbsp;月 – 2024&nbsp;年&nbsp;11&nbsp;月</span>
+                  韩国罗州
+                </span>
+                <h3>AI Team Lead</h3>
+                <span class="org"><strong>Recs Innovation</strong> · 可再生能源</span>
+                <span class="progression">两次晋升：Data Science Intern → AI Engineer → AI Team Lead</span>
+              </summary>
+              <ul class="bullets">
+                <li>
+                  带领机器学习、后端和前端团队把两个模型投入生产：一个预测每座光伏电站发电量的模型，以及一个检测电站数据中异常读数的检测器。<span class="more">FastAPI 服务把两者接入了虚拟电厂平台。</span>
                 </li>
                 <li>
                   用 Docker、GitHub Actions、Prometheus 和 Grafana 实现了部署和监控自动化。一次部署从 3 小时缩短至 15 分钟，人工运维工作减少了 80%，每年约 4.8 万美元。
                 </li>
+                <li>
+                  把预测误差从 9% 降至 7%，使公司得以在 Korea Power Exchange 上出售电站的电力。把异常检测器的精确率提高了约 35 个百分点，召回率提高了约 37 个百分点。
+                </li>
               </ul>
-              <details class="fold fold-more">
-                <summary>查看更多工作内容</summary>
-                <ul class="bullets">
-                  <li>
-                    把预测误差从 9% 降至 7%，使公司得以在 Korea Power Exchange 上出售电站的电力。把异常检测器的精确率提高了约 35 个百分点，召回率提高了约 37 个百分点。
-                  </li>
-                </ul>
-              </details>
-            </div>
+            </details>
           </li>
         </ol>
       </section>
@@ -416,51 +398,58 @@
           <h2 id="skills-title">我使用的技术</h2>
         </div>
 
-        <dl class="skills">
-          <div class="skill-row">
-            <dt>LLM 与搜索</dt>
-            <dd>
-              RAG、向量搜索（Weaviate）、LangGraph、LangChain、OpenAI、Claude 和 Gemini API、提示工程、LLM 重排序、Neo4j 与知识图谱
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>机器学习</dt>
-            <dd>
-              PyTorch、TensorFlow、scikit-learn、Hugging Face、spaCy（NER）、时间序列预测、异常检测、计算机视觉
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>模型评估</dt>
-            <dd>
-              accuracy@k、precision / recall / F1、混淆矩阵、交叉验证、MAE / MAPE、可复现的测试集、错误分析
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>后端与数据</dt>
-            <dd>Python、Django REST Framework、FastAPI、Celery、PostgreSQL、REST API、数据迁移、Playwright</dd>
-          </div>
-          <div class="skill-row">
-            <dt>云与 MLOps</dt>
-            <dd>
-              AWS（Lambda、SQS、EventBridge、RDS、S3、CloudWatch、ECR）、Docker、GitHub Actions、Prometheus、Grafana、MLflow
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>AI 辅助开发</dt>
-            <dd>Claude Code、Codex CLI、Cursor、智能体规则与上下文文件（AGENTS.md、CLAUDE.md）</dd>
-          </div>
-          <div class="skill-row">
-            <dt>其他</dt>
-            <dd>前端功能与 API 集成、Chrome 扩展</dd>
-          </div>
-        </dl>
+        <div class="skill-list">
+          <dl class="skills">
+            <div class="skill-row">
+              <dt>LLM 与搜索</dt>
+              <dd>
+                RAG、向量搜索（Weaviate）、LangGraph、LangChain、OpenAI、Claude 和 Gemini API、提示工程、LLM 重排序、Neo4j 与知识图谱
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>机器学习</dt>
+              <dd>
+                PyTorch、TensorFlow、scikit-learn、Hugging Face、spaCy（NER）、时间序列预测、异常检测、计算机视觉
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>云与 MLOps</dt>
+              <dd>
+                AWS（Lambda、SQS、EventBridge、RDS、S3、CloudWatch、ECR）、Docker、GitHub Actions、Prometheus、Grafana、MLflow
+              </dd>
+            </div>
+          </dl>
+          <details class="fold fold-box fold-more">
+            <summary><span>更多技能</span></summary>
+            <dl class="skills">
+              <div class="skill-row">
+                <dt>模型评估</dt>
+                <dd>
+                  accuracy@k、precision / recall / F1、混淆矩阵、交叉验证、MAE / MAPE、可复现的测试集、错误分析
+                </dd>
+              </div>
+              <div class="skill-row">
+                <dt>后端与数据</dt>
+                <dd>Python、Django REST Framework、FastAPI、Celery、PostgreSQL、REST API、数据迁移、Playwright</dd>
+              </div>
+              <div class="skill-row">
+                <dt>AI 辅助开发</dt>
+                <dd>Claude Code、Codex CLI、Cursor、智能体规则与上下文文件（AGENTS.md、CLAUDE.md）</dd>
+              </div>
+              <div class="skill-row">
+                <dt>其他</dt>
+                <dd>前端功能与 API 集成、Chrome 扩展</dd>
+              </div>
+            </dl>
+          </details>
+        </div>
       </section>
 
       <section class="section container" id="education" aria-labelledby="education-title">
         <div class="section-head">
           <p class="eyebrow">教育与资历</p>
           <h2 id="education-title">教育、奖项与证书</h2>
-          <p>
+          <p class="wide-only">
             小图是学位证书和获奖证书的扫描件，出生日期已遮盖。点击可查看大图。
           </p>
         </div>
@@ -481,85 +470,91 @@
                 </div>
               </li>
             </ul>
-            <h3 class="subhead">社区</h3>
-            <ul class="cred-list">
-              <li>
-                <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
-                <span class="who">
-                  我是大田一个面向科技、AI 和数据从业者的英语友好型聚会的联合发起人和联合组织者。后来的活动增加了一块屏幕，用于演示代码和 AI 智能体。
-                </span>
-                <span class="when">2026&nbsp;年&nbsp;1&nbsp;月起</span>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3 class="subhead">社区</h3></summary>
+              <ul class="cred-list">
+                <li>
+                  <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
+                  <span class="who">
+                    我是大田一个面向科技、AI 和数据从业者的英语友好型聚会的联合发起人和联合组织者。后来的活动增加了一块屏幕，用于演示代码和 AI 智能体。
+                  </span>
+                  <span class="when">2026&nbsp;年&nbsp;1&nbsp;月起</span>
+                </li>
+              </ul>
+            </details>
           </div>
 
           <div class="cred-awards">
-            <h3>奖项</h3>
-            <ul class="cred-list">
-              <li class="has-scans">
-                <div>
-                  <span class="what">Academic Excellence Award 和 Commendation Award</span>
-                  <span class="who">毕业时因学业成绩、品行及对学校的贡献而获得</span>
-                  <span class="when">Woosong University · 2024&nbsp;年&nbsp;8&nbsp;月</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/academic-excellence-award.jpg"><img src="/certificates/academic-excellence-award-thumb.jpg" alt="Academic Excellence Award 获奖证书" width="400" height="566" loading="lazy" decoding="async" /></a>
-                  <a href="/certificates/commendation-award.jpg"><img src="/certificates/commendation-award-thumb.jpg" alt="Commendation Award 获奖证书" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Excellence Award, Software-Centered University Competition</span>
-                  <span class="who">团队项目：基于时间序列数据预测水处理厂的异味</span>
-                  <span class="when">Woosong University · 2023&nbsp;年&nbsp;12&nbsp;月</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/software-competition-award.jpg"><img src="/certificates/software-competition-award-thumb.jpg" alt="Excellence Award 获奖证书" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Practical Application Award, LINC 3.0 Smart City Challenge</span>
-                  <span class="who">同一项目，参加大田的一个产学合作项目</span>
-                  <span class="when">2023&nbsp;年&nbsp;12&nbsp;月</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/linc-3-award.jpg"><img src="/certificates/linc-3-award-thumb.jpg" alt="Practical Application Award 获奖证书" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Silicon Valley Business Plan Competition 决赛入围</span>
-                  <span class="who">带领五人团队，凭借一个 AI 语言学习 MVP 参赛</span>
-                  <span class="when">Berkeley AMENA Center &amp; Silicon Valley Business Forum · 2023&nbsp;年&nbsp;5&nbsp;月</span>
-                </div>
-                <div class="scans">
-                  <a class="landscape" href="/certificates/business-plan-finalist.jpg"><img src="/certificates/business-plan-finalist-thumb.jpg" alt="Business Plan Competition 决赛入围证书" width="400" height="283" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3>奖项</h3></summary>
+              <ul class="cred-list">
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Academic Excellence Award 和 Commendation Award</span>
+                    <span class="who">毕业时因学业成绩、品行及对学校的贡献而获得</span>
+                    <span class="when">Woosong University · 2024&nbsp;年&nbsp;8&nbsp;月</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/academic-excellence-award.jpg"><img src="/certificates/academic-excellence-award-thumb.jpg" alt="Academic Excellence Award 获奖证书" width="400" height="566" loading="lazy" decoding="async" /></a>
+                    <a href="/certificates/commendation-award.jpg"><img src="/certificates/commendation-award-thumb.jpg" alt="Commendation Award 获奖证书" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Excellence Award, Software-Centered University Competition</span>
+                    <span class="who">团队项目：基于时间序列数据预测水处理厂的异味</span>
+                    <span class="when">Woosong University · 2023&nbsp;年&nbsp;12&nbsp;月</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/software-competition-award.jpg"><img src="/certificates/software-competition-award-thumb.jpg" alt="Excellence Award 获奖证书" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Practical Application Award, LINC 3.0 Smart City Challenge</span>
+                    <span class="who">同一项目，参加大田的一个产学合作项目</span>
+                    <span class="when">2023&nbsp;年&nbsp;12&nbsp;月</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/linc-3-award.jpg"><img src="/certificates/linc-3-award-thumb.jpg" alt="Practical Application Award 获奖证书" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Silicon Valley Business Plan Competition 决赛入围</span>
+                    <span class="who">带领五人团队，凭借一个 AI 语言学习 MVP 参赛</span>
+                    <span class="when">Berkeley AMENA Center &amp; Silicon Valley Business Forum · 2023&nbsp;年&nbsp;5&nbsp;月</span>
+                  </div>
+                  <div class="scans">
+                    <a class="landscape" href="/certificates/business-plan-finalist.jpg"><img src="/certificates/business-plan-finalist-thumb.jpg" alt="Business Plan Competition 决赛入围证书" width="400" height="283" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+              </ul>
+            </details>
           </div>
 
           <div>
-            <h3>证书</h3>
-            <ul class="cred-list">
-              <li>
-                <a class="what" href="https://www.coursera.org/account/accomplishments/records/RYY8XQWFGMQ6">Machine Learning in Production</a>
-                <span class="when">DeepLearning.AI · 2024</span>
-              </li>
-              <li>
-                <a class="what" href="https://www.coursera.org/account/accomplishments/specialization/VSSWBDDGNX4Y">Mathematics for ML and Data Science</a>
-                <span class="when">DeepLearning.AI · 2024</span>
-              </li>
-              <li>
-                <a class="what" href="https://www.credly.com/badges/aaa7f165-1c9a-4a0e-9419-b61f184309d4">Deep Learning Specialization</a>
-                <span class="when">DeepLearning.AI · 2023</span>
-              </li>
-              <li>
-                <a class="what" href="https://graphacademy.neo4j.com/c/d1e50896-ac48-4057-bc94-eaacbc5c4897/">Building Knowledge Graphs with LLMs</a>
-                <span class="when">Neo4j GraphAcademy · 2025 · 九门 Neo4j 课程之一</span>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3>证书</h3></summary>
+              <ul class="cred-list">
+                <li>
+                  <a class="what" href="https://www.coursera.org/account/accomplishments/records/RYY8XQWFGMQ6">Machine Learning in Production</a>
+                  <span class="when">DeepLearning.AI · 2024</span>
+                </li>
+                <li>
+                  <a class="what" href="https://www.coursera.org/account/accomplishments/specialization/VSSWBDDGNX4Y">Mathematics for ML and Data Science</a>
+                  <span class="when">DeepLearning.AI · 2024</span>
+                </li>
+                <li>
+                  <a class="what" href="https://www.credly.com/badges/aaa7f165-1c9a-4a0e-9419-b61f184309d4">Deep Learning Specialization</a>
+                  <span class="when">DeepLearning.AI · 2023</span>
+                </li>
+                <li>
+                  <a class="what" href="https://graphacademy.neo4j.com/c/d1e50896-ac48-4057-bc94-eaacbc5c4897/">Building Knowledge Graphs with LLMs</a>
+                  <span class="when">Neo4j GraphAcademy · 2025 · 九门 Neo4j 课程之一</span>
+                </li>
+              </ul>
+            </details>
           </div>
         </div>
       </section>
@@ -579,11 +574,11 @@
             </div>
           </div>
           <dl class="facts">
-            <div>
+            <div class="wide-only">
               <dt>所在地</dt>
               <dd>韩国大田</dd>
             </div>
-            <div>
+            <div class="wide-only">
               <dt>求职意向</dt>
               <dd>韩国、德国及欧洲其他国家（之后迁居）、远程</dd>
             </div>

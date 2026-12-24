@@ -71,7 +71,7 @@
 
         <dl class="stats">
           <div class="stat">
-            <dt>Suchgenauigkeit im 3.000-Teile-Test eines staatlichen F&amp;E-Programms. Das Projekt wurde genehmigt.</dt>
+            <dt>Suchgenauigkeit im 3.000-Teile-Test eines staatlichen F&amp;E-Programms. <span class="wide-only">Das Projekt wurde genehmigt.</span></dt>
             <dd>95&nbsp;%+</dd>
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/accuracy.html --></dd>
           </div>
@@ -81,7 +81,7 @@
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/catalog.html --></dd>
           </div>
           <div class="stat">
-            <dt>Fehler der Solarprognose. Die Korea Power Exchange zahlte Prämien nur bei einem Fehler von höchstens 8&nbsp;%, und der geringere Fehler brachte dem Unternehmen Einnahmen.</dt>
+            <dt>Fehler der Solarprognose. <span class="wide-only">Die Korea Power Exchange zahlte Prämien nur bei einem Fehler von höchstens 8&nbsp;%, und der geringere Fehler brachte dem Unternehmen Einnahmen.</span></dt>
             <dd>9&nbsp;% → 7&nbsp;%</dd>
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/forecast.html --></dd>
           </div>
@@ -98,9 +98,9 @@
           <p class="eyebrow">Ausgewählte Projekte</p>
           <h2 id="work-title">KI in Produktion: vom Problem bis zum überwachten System</h2>
           <p>
-            Vier Projekte, die zeigen, wie ich arbeite. Jede Fallstudie beschreibt das Problem, was ich gebaut habe, wie
-            ich es gemessen habe und was sich dadurch geändert hat. Die Seiten enthalten weder Code noch vertrauliche
-            Daten von Arbeitgebern.
+            Vier Projekte, die zeigen, wie ich arbeite. <span class="wide-only">Jede Fallstudie beschreibt das Problem,
+            was ich gebaut habe, wie ich es gemessen habe und was sich dadurch geändert hat. Die Seiten enthalten weder
+            Code noch vertrauliche Daten von Arbeitgebern.</span>
           </p>
         </div>
 
@@ -113,8 +113,8 @@
             </div>
             <h3><a href="/de/work/semantic-search/">Semantische KI-Suche für Autoteile</a></h3>
             <p>
-              Käufer tippen eine einfache Beschreibung in ihrer eigenen Sprache ein, und die Suche findet das genau
-              passende Teil für genau ihr Auto. Dafür habe ich Vektorsuche, Entitätserkennung und ein LLM kombiniert,
+              <span class="wide-only">Käufer tippen eine einfache Beschreibung in ihrer eigenen Sprache ein, und die Suche findet das genau
+              passende Teil für genau ihr Auto.</span> Dafür habe ich Vektorsuche, Entitätserkennung und ein LLM kombiniert,
               das die Anfrage bereinigt, und eine automatisierte Testsuite für die Genauigkeit gebaut.
             </p>
             <p class="result">
@@ -138,11 +138,10 @@
               <span class="mono">G-Man Auto Parts · 2026</span>
             </div>
             <h3><a href="/de/work/aws-data-pipeline/">Serverlose Datenpipeline auf AWS</a></h3>
-            <p>
+            <p class="wide-only">
               Für Preisanalysen brauchte das Unternehmen jeden Tag neue Inserate zu Gebrauchtteilen vom Markt. Ich habe
-              eine ereignisgesteuerte Pipeline gebaut<span class="wide-only">: Nach Zeitplan holen sich Lambda-Worker
-              Aufträge aus einer SQS-Queue und speichern die Inserate in PostgreSQL, und CloudWatch schlägt Alarm, wenn
-              etwas fehlschlägt</span>.
+              eine ereignisgesteuerte Pipeline gebaut: Nach Zeitplan holen sich Lambda-Worker Aufträge aus einer
+              SQS-Queue und speichern die Inserate in PostgreSQL, und CloudWatch schlägt Alarm, wenn etwas fehlschlägt.
             </p>
             <p class="result">
               Im Test erreichte die Pipeline ihr Ziel von 5&nbsp;Mio. Inseraten pro Tag, auf der kleinsten
@@ -167,14 +166,14 @@
             <h3><a href="/de/work/solar-mlops/">Solarprognose und Anomalieerkennung im Produktivbetrieb</a></h3>
             <p>
               Ich habe das Team geleitet, das zwei Modelle in Produktion gebracht hat: Eines sagt vorher, wie viel Strom
-              ein Solarkraftwerk erzeugen wird, und eines meldet ungewöhnliche Messwerte in den Daten der Anlage.
-              <span class="wide-only">Beide lieferten ihre Ergebnisse an ein virtuelles Kraftwerk, eine Plattform, die
-              viele Anlagen gemeinsam wie eine einzige betreibt.</span>
+              ein Solarkraftwerk erzeugen wird, und eines meldet ungewöhnliche Messwerte in den Daten der Anlage. <span class="wide-only">Beide
+              lieferten ihre Ergebnisse an ein virtuelles Kraftwerk, eine Plattform, die viele Anlagen gemeinsam wie
+              eine einzige betreibt.</span>
             </p>
             <p class="result">
               Der Prognosefehler sank von 9&nbsp;% auf 7&nbsp;%, genug, um Strom an der Korea Power Exchange zu
-              verkaufen. Die Precision der Anomalieerkennung stieg um 35 Prozentpunkte, der Recall um 37. Ein Deployment
-              dauerte 15 Minuten statt 3 Stunden.
+              verkaufen. <span class="wide-only">Die Precision der Anomalieerkennung stieg um 35 Prozentpunkte, der
+              Recall um 37. Ein Deployment dauerte 15 Minuten statt 3 Stunden.</span>
             </p>
             <ul class="tags" aria-label="Technologien">
               <li>PyTorch</li>
@@ -195,13 +194,12 @@
             </div>
             <h3><a href="/de/work/catalog-agent/">LangGraph-Agent für Katalogdaten</a></h3>
             <p>
-              Das Datenteam lud Katalogdaten von Drittanbietern von Hand. Ich habe einen Agenten-Workflow gebaut, der
-              Marke, Modell, Baujahr und Region entgegennimmt, die passenden Teiledaten abruft, bereinigt und in den
-              Katalog schreibt.
-              <span class="wide-only">Jobs starten nach Zeitplan, lassen sich nach einem Fehler fortsetzen und enden mit
-              einem Bericht, den das Team prüfen kann.</span>
+              <span class="wide-only">Das Datenteam lud Katalogdaten von Drittanbietern von Hand.</span> Ich habe einen
+              Agenten-Workflow gebaut, der Marke, Modell, Baujahr und Region entgegennimmt, die passenden Teiledaten
+              abruft, bereinigt und in den Katalog schreibt. <span class="wide-only">Jobs starten nach Zeitplan, lassen
+              sich nach einem Fehler fortsetzen und enden mit einem Bericht, den das Team prüfen kann.</span>
             </p>
-            <p class="result">Ein funktionsfähiger Prototyp mit Demo-Oberfläche für das Datenteam. Bei meinem Ausscheiden war er nicht in Produktion.</p>
+            <p class="result wide-only">Ein funktionsfähiger Prototyp mit Demo-Oberfläche für das Datenteam. Bei meinem Ausscheiden war er nicht in Produktion.</p>
             <ul class="tags" aria-label="Technologien">
               <li>LangGraph</li>
               <li>OpenAI API</li>
@@ -212,39 +210,35 @@
           </article>
         </div>
 
-        <h3 class="subhead">Außerdem bei G-Man Auto Parts</h3>
-        <ul class="mini-list">
-          <li>
-            <details class="fold">
-              <summary><h4>Preisprognose für Gebrauchtteile</h4></summary>
+        <details class="fold fold-box">
+          <summary><h3 class="subhead">Außerdem bei G-Man Auto Parts</h3></summary>
+          <ul class="mini-list">
+            <li>
+              <h4>Preisprognose für Gebrauchtteile</h4>
               <p>
                 Ich habe an einem Modell geforscht, das den Preis eines Gebrauchtteils aus Wertverlust, Nachfrage und
                 aktuellen Marktsignalen ableitet. Auf einem kleinen Satz echter Preise war es zu rund 70–80&nbsp;% genau,
                 gemessen mit MAE und MAPE.
               </p>
-            </details>
-          </li>
-          <li>
-            <details class="fold">
-              <summary><h4>Zweisprachige Produktzusammenfassungen</h4></summary>
+            </li>
+            <li>
+              <h4>Zweisprachige Produktzusammenfassungen</h4>
               <p>
                 Ich habe eine LLM-Pipeline gebaut, die für jedes der rund 40.000 Produkte des Unternehmens eine englische
                 und eine koreanische Zusammenfassung schrieb, nach Regeln der Fachleute für Autoteile. Sie blieb ein Proof
                 of Concept.
               </p>
-            </details>
-          </li>
-          <li>
-            <details class="fold">
-              <summary><h4>Datenmigration im großen Stil</h4></summary>
+            </li>
+            <li>
+              <h4>Datenmigration im großen Stil</h4>
               <p>
                 Ich habe rund 40.000 firmeneigene Datensätze in eine neue Datenbank übertragen und über 2&nbsp;Mio.
                 Katalogdatensätze von Drittanbietern geladen. Duplikate wurden entfernt, und jeder Batch wurde atomar
                 geschrieben, sodass ein Fehler keine halb geschriebenen Daten hinterlassen konnte.
               </p>
-            </details>
-          </li>
-        </ul>
+            </li>
+          </ul>
+        </details>
       </section>
 
       <section class="section container" id="how-i-build" aria-labelledby="build-title">
@@ -254,8 +248,8 @@
           <p>
             Seit April 2026 schreibe ich die meiste Software, indem ich Coding-Agenten anleite: Claude Code und Codex.
             Die Agenten sind schnell. Die Regeln, Projektnotizen und Prüfungen, die ich um sie herum aufgebaut habe,
-            halten die Arbeit verlässlich. Eine App, die ich selbst nutze, und eine Physik-Engine, mit der alle
-            spielen können, zeigen das Ergebnis.
+            halten die Arbeit verlässlich. <span class="wide-only">Eine App, die ich selbst nutze, und eine
+            Physik-Engine, mit der alle spielen können, zeigen das Ergebnis.</span>
           </p>
         </div>
 
@@ -268,8 +262,8 @@
             </div>
             <h3><a href="/de/work/expense-tracker/">KI-Ausgabentracker mit Import von Kontoauszügen</a></h3>
             <p>
-              Die App liest den Excel-Kontoauszug meiner Bank auf meinem Handy. Code liest jeden Betrag und jedes Datum,
-              KI wählt jede Kategorie, und ich prüfe jede Zeile.
+              <span class="wide-only">Die App liest den Excel-Kontoauszug meiner Bank auf meinem Handy.</span> Code
+              liest jeden Betrag und jedes Datum, KI wählt jede Kategorie, und ich prüfe jede Zeile.
               <span class="wide-only">Dann bekommt meine Freundin eine Telegram-Nachricht mit dem Betrag, den sie mir
               schuldet.</span>
             </p>
@@ -296,7 +290,7 @@
               <span class="wide-only">Zahlen aus der Physik kann ich nicht beurteilen, deshalb nennt jeder Test das
               Ergebnis im echten Leben und die Studie dahinter.</span>
             </p>
-            <p class="result">Bei jeder Änderung läuft jeder Testschlag in 45 Varianten, bevor sie veröffentlicht wird.</p>
+            <p class="result wide-only">Bei jeder Änderung läuft jeder Testschlag in 45 Varianten, bevor sie veröffentlicht wird.</p>
             <ul class="tags" aria-label="Technologien">
               <li>Physics simulation</li>
               <li>WebAssembly</li>
@@ -307,14 +301,12 @@
           </article>
         </div>
 
-        <h3 class="subhead">Was hinter den Apps steckt</h3>
-        <div class="card-grid card-grid-3">
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">Privates Repo · 2026</span></span>
-                <h3>Gemeinsame Regeln für Coding-Agenten</h3>
-              </summary>
+        <details class="fold fold-box">
+          <summary><h3 class="subhead">Was hinter den Apps steckt</h3></summary>
+          <div class="card-grid card-grid-3">
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">Privates Repo · 2026</span></div>
+              <h3>Gemeinsame Regeln für Coding-Agenten</h3>
               <p>
                 Ich pflege ein zentrales Regelwerk mit Projektnotizen, und 19 Projekte laden es: 9 berufliche und 10
                 private. Claude Code und Codex lesen dieselben Standards und knüpfen an den Kontext früherer Sitzungen an.
@@ -325,15 +317,11 @@
                 lesen oder Produktionsdatenbanken anfassen. Eine Aufgabe gilt erst als erledigt, wenn ein echter
                 End-to-End-Test bestanden ist.
               </p>
-            </details>
-          </article>
+            </article>
 
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">Privates Repo · 2026</span></span>
-                <h3>Privates KI-Gateway</h3>
-              </summary>
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">Privates Repo · 2026</span></div>
+              <h3>Privates KI-Gateway</h3>
               <p>
                 Ein kleiner Dienst auf Basis von Claude, der allen meinen Apps einen einzigen KI-Endpunkt bietet. Er nimmt
                 Anfragen im OpenAI-Format an, sodass bestehende Clients unverändert funktionieren, und liefert Ausgaben,
@@ -344,15 +332,11 @@
                 die aufrufende App führt das Tool selbst mit ihren eigenen Daten aus und schickt nur das Ergebnis zurück.
                 Das Gateway speichert keine App-Daten.
               </p>
-            </details>
-          </article>
+            </article>
 
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">Android · 2026</span></span>
-                <h3>Android-Apps, komplett mit KI-Agenten gebaut</h3>
-              </summary>
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">Android · 2026</span></div>
+              <h3>Android-Apps, komplett mit KI-Agenten gebaut</h3>
               <p>
                 Neben dem Ausgabentracker Sorted haben die Agenten Notes und Life Simulator gebaut. Die Apps
                 aktualisieren sich selbst über signierte GitHub Releases.
@@ -361,16 +345,16 @@
                 <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
                 <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
               </ul>
-            </details>
-          </article>
+            </article>
 
-        </div>
+          </div>
 
-        <p class="note">
-          Zu meiner früheren ML-Arbeit gehören Bildklassifikatoren, die diabetische Retinopathie einstufen, gebaut in
-          Freelance-Aufträgen, und Reinforcement-Learning-Experimente für Solarprognosen. Mehr davon steht auf
-          <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>.
-        </p>
+          <p class="note">
+            Zu meiner früheren ML-Arbeit gehören Bildklassifikatoren, die diabetische Retinopathie einstufen, gebaut in
+            Freelance-Aufträgen, und Reinforcement-Learning-Experimente für Solarprognosen. Mehr davon steht auf
+            <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>.
+          </p>
+        </details>
       </section>
 
       <section class="section container" id="experience" aria-labelledby="experience-title">
@@ -381,99 +365,95 @@
 
         <ol class="timeline">
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">März 2025 – Juli 2026</span>
-              Südkorea (remote)
-            </p>
-            <div class="role-body">
-              <h3>AI/ML Engineer</h3>
-              <p class="org"><strong>G-Man Auto Parts</strong> · E-Commerce für gebrauchte Autoteile</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">März 2025 – Juli 2026</span>
+                  Südkorea (remote)
+                </span>
+                <h3>AI/ML Engineer</h3>
+                <span class="org"><strong>G-Man Auto Parts</strong> · E-&#8288;Commerce für gebrauchte Autoteile</span>
+              </summary>
               <ul class="bullets">
                 <li>
                   Ich war allein für KI/ML zuständig. Ich habe die KI-Suche und die Datenpipelines konzipiert und
                   betrieben und die AWS-Infrastruktur übernommen, als ein erfahrenes Teammitglied das Unternehmen
-                  verließ. Außerdem habe ich Backend-Funktionen in Django und Frontend-Funktionen wie die
-                  Registrierungs- und Anmeldeseiten des Onlineshops gebaut.
+                  verließ. <span class="more">Außerdem habe ich Backend-Funktionen in Django und Frontend-Funktionen wie die
+                  Registrierungs- und Anmeldeseiten des Onlineshops gebaut.</span>
                 </li>
                 <li>
                   Entwickelte eine KI-Suche für über 2&nbsp;Mio. Autoteile mit Weaviate, spaCy und der OpenAI API. Die
                   Suche erreichte im 3.000-Teile-Test eines staatlichen F&amp;E-Programms mindestens 95&nbsp;%, und das
                   Programm genehmigte das Projekt.
                 </li>
+                <li>
+                  Baute eine serverlose Datenpipeline auf AWS mit Lambda, SQS, EventBridge und PostgreSQL. Im Test
+                  erreichte sie ihr Ziel von 5&nbsp;Mio. Inseraten pro Tag, bevor die Ratenbegrenzung der Quelle sie auf
+                  rund 5.000 pro Tag drosselte. Fehlversuche wiederholte sie von selbst, und bei Störungen schlug sie
+                  Alarm.
+                </li>
+                <li>
+                  Härtete die Dienste nach einem Code-Review durch ein erfahrenes Teammitglied, mit Zeitlimits für
+                  Abfragen, URL-Allowlists und sicheren Datenbank-Schreibvorgängen, und teilte eine Django-Datei mit
+                  6.000 Zeilen in kleine Module auf.
+                </li>
+                <li>
+                  Arbeitete mit technischen PMs zusammen, erklärte dem CEO, dem COO und dem Data-Labeling-Team
+                  Ergebnisse und Trade-offs und betreute informell ein Junior-Teammitglied.
+                </li>
               </ul>
-              <details class="fold fold-more">
-                <summary>Mehr zu dieser Position</summary>
-                <ul class="bullets">
-                  <li>
-                    Baute eine serverlose Datenpipeline auf AWS mit Lambda, SQS, EventBridge und PostgreSQL. Im Test
-                    erreichte sie ihr Ziel von 5&nbsp;Mio. Inseraten pro Tag, bevor die Ratenbegrenzung der Quelle sie auf
-                    rund 5.000 pro Tag drosselte. Fehlversuche wiederholte sie von selbst, und bei Störungen schlug sie
-                    Alarm.
-                  </li>
-                  <li>
-                    Härtete die Dienste nach einem Code-Review durch ein erfahrenes Teammitglied, mit Zeitlimits für
-                    Abfragen, URL-Allowlists und sicheren Datenbank-Schreibvorgängen, und teilte eine Django-Datei mit
-                    6.000 Zeilen in kleine Module auf.
-                  </li>
-                  <li>
-                    Arbeitete mit technischen PMs zusammen, erklärte dem CEO, dem COO und dem Data-Labeling-Team
-                    Ergebnisse und Trade-offs und betreute informell ein Junior-Teammitglied.
-                  </li>
-                </ul>
-              </details>
-            </div>
+            </details>
           </li>
 
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">Nov. 2024 – Feb. 2025</span>
-              Remote
-            </p>
-            <div class="role-body">
-              <h3>ML Engineer &amp; Data Scientist (freiberuflich)</h3>
-              <p class="org"><strong>Upwork</strong> · medizinische Bildanalyse</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">Nov. 2024 – Feb. 2025</span>
+                  Remote
+                </span>
+                <h3>ML Engineer &amp; Data Scientist (freiberuflich)</h3>
+                <span class="org"><strong>Upwork</strong> · medizinische Bildanalyse</span>
+              </summary>
               <ul class="bullets">
                 <li>
                   Entwickelte Modelle in PyTorch auf Basis von ResNet50, die den Schweregrad diabetischer Retinopathie
-                  anhand von Netzhautbildern einstufen. Das erste Projekt erreichte rund 70&nbsp;% Genauigkeit und das
-                  zweite rund 80&nbsp;%, durch Vorverarbeitung, Data Augmentation und Transfer Learning.
+                  anhand von Netzhautbildern einstufen. <span class="more">Das erste Projekt erreichte rund 70&nbsp;% Genauigkeit und das
+                  zweite rund 80&nbsp;%, durch Vorverarbeitung, Data Augmentation und Transfer Learning.</span>
                 </li>
               </ul>
-            </div>
+            </details>
           </li>
 
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">März 2024 – Nov. 2024</span>
-              Naju, Südkorea
-            </p>
-            <div class="role-body">
-              <h3>AI Team Lead</h3>
-              <p class="org"><strong>Recs Innovation</strong> · erneuerbare Energien</p>
-              <p class="progression">Zweimal befördert: Data Science Intern → AI Engineer → AI Team Lead</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">März 2024 – Nov. 2024</span>
+                  Naju, Südkorea
+                </span>
+                <h3>AI Team Lead</h3>
+                <span class="org"><strong>Recs Innovation</strong> · erneuerbare Energien</span>
+                <span class="progression">Zweimal befördert: Data Science Intern → AI Engineer → AI Team Lead</span>
+              </summary>
               <ul class="bullets">
                 <li>
                   Leitete die ML-, Backend- und Frontend-Teams, die zwei Modelle in Produktion brachten: eine Prognose
                   der Erzeugung jedes Solarkraftwerks und eine Anomalieerkennung, die ungewöhnliche Messwerte in den
-                  Anlagendaten meldet. FastAPI-Dienste verbanden beide mit einer Plattform für virtuelle Kraftwerke.
+                  Anlagendaten meldet. <span class="more">FastAPI-Dienste verbanden beide mit einer Plattform für virtuelle Kraftwerke.</span>
                 </li>
                 <li>
                   Automatisierte Deployment und Monitoring mit Docker, GitHub Actions, Prometheus und Grafana. Ein
                   Deployment dauerte 15 Minuten statt 3 Stunden, und der manuelle Betriebsaufwand sank um 80&nbsp;%,
                   rund 48.000&nbsp;$ pro Jahr.
                 </li>
+                <li>
+                  Senkte den Prognosefehler von 9&nbsp;% auf 7&nbsp;%, sodass das Unternehmen den Strom der Anlagen an
+                  der Korea Power Exchange verkaufen konnte. Verbesserte die Precision der Anomalieerkennung um rund 35
+                  Prozentpunkte und den Recall um rund 37.
+                </li>
               </ul>
-              <details class="fold fold-more">
-                <summary>Mehr zu dieser Position</summary>
-                <ul class="bullets">
-                  <li>
-                    Senkte den Prognosefehler von 9&nbsp;% auf 7&nbsp;%, sodass das Unternehmen den Strom der Anlagen an
-                    der Korea Power Exchange verkaufen konnte. Verbesserte die Precision der Anomalieerkennung um rund 35
-                    Prozentpunkte und den Recall um rund 37.
-                  </li>
-                </ul>
-              </details>
-            </div>
+            </details>
           </li>
         </ol>
       </section>
@@ -484,54 +464,61 @@
           <h2 id="skills-title">Womit ich arbeite</h2>
         </div>
 
-        <dl class="skills">
-          <div class="skill-row">
-            <dt>LLM &amp; Suche</dt>
-            <dd>
-              RAG, Vektorsuche (Weaviate), LangGraph, LangChain, OpenAI-, Claude- und Gemini-APIs, Prompt Engineering,
-              LLM-Re-Ranking, Neo4j und Knowledge Graphs
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>Machine Learning</dt>
-            <dd>
-              PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy (NER), Zeitreihenprognosen, Anomalieerkennung,
-              Computer Vision
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>Evaluation</dt>
-            <dd>
-              accuracy@k, Precision / Recall / F1, Konfusionsmatrizen, Kreuzvalidierung, MAE / MAPE, reproduzierbare
-              Testdatensätze, Fehleranalyse
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>Backend &amp; Daten</dt>
-            <dd>Python, Django REST Framework, FastAPI, Celery, PostgreSQL, REST-APIs, Datenmigration, Playwright</dd>
-          </div>
-          <div class="skill-row">
-            <dt>Cloud &amp; MLOps</dt>
-            <dd>
-              AWS (Lambda, SQS, EventBridge, RDS, S3, CloudWatch, ECR), Docker, GitHub Actions, Prometheus, Grafana, MLflow
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>KI-gestützte Entwicklung</dt>
-            <dd>Claude Code, Codex CLI, Cursor, Regel- und Kontextdateien für Agenten (AGENTS.md, CLAUDE.md)</dd>
-          </div>
-          <div class="skill-row">
-            <dt>Außerdem</dt>
-            <dd>Frontend-Funktionen und API-Integration, Chrome-Erweiterungen</dd>
-          </div>
-        </dl>
+        <div class="skill-list">
+          <dl class="skills">
+            <div class="skill-row">
+              <dt>LLM &amp; Suche</dt>
+              <dd>
+                RAG, Vektorsuche (Weaviate), LangGraph, LangChain, OpenAI-, Claude- und Gemini-APIs, Prompt Engineering,
+                LLM-Re-Ranking, Neo4j und Knowledge Graphs
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Machine Learning</dt>
+              <dd>
+                PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy (NER), Zeitreihenprognosen, Anomalieerkennung,
+                Computer Vision
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Cloud &amp; MLOps</dt>
+              <dd>
+                AWS (Lambda, SQS, EventBridge, RDS, S3, CloudWatch, ECR), Docker, GitHub Actions, Prometheus, Grafana, MLflow
+              </dd>
+            </div>
+          </dl>
+          <details class="fold fold-box fold-more">
+            <summary><span>Weitere Kenntnisse</span></summary>
+            <dl class="skills">
+              <div class="skill-row">
+                <dt>Evaluation</dt>
+                <dd>
+                  accuracy@k, Precision / Recall / F1, Konfusionsmatrizen, Kreuzvalidierung, MAE / MAPE, reproduzierbare
+                  Testdatensätze, Fehleranalyse
+                </dd>
+              </div>
+              <div class="skill-row">
+                <dt>Backend &amp; Daten</dt>
+                <dd>Python, Django REST Framework, FastAPI, Celery, PostgreSQL, REST-APIs, Datenmigration, Playwright</dd>
+              </div>
+              <div class="skill-row">
+                <dt>KI-gestützte Entwicklung</dt>
+                <dd>Claude Code, Codex CLI, Cursor, Regel- und Kontextdateien für Agenten (AGENTS.md, CLAUDE.md)</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Außerdem</dt>
+                <dd>Frontend-Funktionen und API-Integration, Chrome-Erweiterungen</dd>
+              </div>
+            </dl>
+          </details>
+        </div>
       </section>
 
       <section class="section container" id="education" aria-labelledby="education-title">
         <div class="section-head">
           <p class="eyebrow">Ausbildung &amp; Nachweise</p>
           <h2 id="education-title">Studium, Auszeichnungen und Zertifikate</h2>
-          <p>
+          <p class="wide-only">
             Die kleinen Bilder sind Scans der Abschluss- und Preisurkunden, das Geburtsdatum ist abgedeckt. Öffnen Sie
             einen Scan, um ihn in voller Größe zu sehen.
           </p>
@@ -553,86 +540,92 @@
                 </div>
               </li>
             </ul>
-            <h3 class="subhead">Community</h3>
-            <ul class="cred-list">
-              <li>
-                <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
-                <span class="who">
-                  Ich habe in Daejeon ein Meetup für Menschen aus Tech, KI und Daten mitgegründet, bei dem man sich auf
-                  Englisch austauschen kann, und organisiere es mit. Spätere Treffen bekamen einen Bildschirm für Code- und KI-Agenten-Demos.
-                </span>
-                <span class="when">Seit Januar 2026</span>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3 class="subhead">Community</h3></summary>
+              <ul class="cred-list">
+                <li>
+                  <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
+                  <span class="who">
+                    Ich habe in Daejeon ein Meetup für Menschen aus Tech, KI und Daten mitgegründet, bei dem man sich auf
+                    Englisch austauschen kann, und organisiere es mit. Spätere Treffen bekamen einen Bildschirm für Code- und KI-Agenten-Demos.
+                  </span>
+                  <span class="when">Seit Januar 2026</span>
+                </li>
+              </ul>
+            </details>
           </div>
 
           <div class="cred-awards">
-            <h3>Auszeichnungen</h3>
-            <ul class="cred-list">
-              <li class="has-scans">
-                <div>
-                  <span class="what">Academic Excellence Award und Commendation Award</span>
-                  <span class="who">Bei der Abschlussfeier verliehen für Studienleistungen, Verhalten und Einsatz für die Universität</span>
-                  <span class="when">Woosong University · Aug.&nbsp;2024</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/academic-excellence-award.jpg"><img src="/certificates/academic-excellence-award-thumb.jpg" alt="Urkunde zum Academic Excellence Award" width="400" height="566" loading="lazy" decoding="async" /></a>
-                  <a href="/certificates/commendation-award.jpg"><img src="/certificates/commendation-award-thumb.jpg" alt="Urkunde zum Commendation Award" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Excellence Award, Software-Centered University Competition</span>
-                  <span class="who">Teamprojekt: Geruchsprognose für Wasseraufbereitungsanlagen aus Zeitreihendaten</span>
-                  <span class="when">Woosong University · Dez.&nbsp;2023</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/software-competition-award.jpg"><img src="/certificates/software-competition-award-thumb.jpg" alt="Urkunde zum Excellence Award" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Practical Application Award, LINC 3.0 Smart City Challenge</span>
-                  <span class="who">Dasselbe Projekt, in einem Kooperationsprogramm von Hochschulen und Wirtschaft in Daejeon</span>
-                  <span class="when">Dez.&nbsp;2023</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/linc-3-award.jpg"><img src="/certificates/linc-3-award-thumb.jpg" alt="Urkunde zum Practical Application Award" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Einzug ins Finale, Silicon Valley Business Plan Competition</span>
-                  <span class="who">Leitete ein fünfköpfiges Team mit einem KI-MVP zum Sprachenlernen</span>
-                  <span class="when">Berkeley AMENA Center &amp; Silicon Valley Business Forum · Mai&nbsp;2023</span>
-                </div>
-                <div class="scans">
-                  <a class="landscape" href="/certificates/business-plan-finalist.jpg"><img src="/certificates/business-plan-finalist-thumb.jpg" alt="Urkunde zum Einzug ins Finale der Business Plan Competition" width="400" height="283" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3>Auszeichnungen</h3></summary>
+              <ul class="cred-list">
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Academic Excellence Award und Commendation Award</span>
+                    <span class="who">Bei der Abschlussfeier verliehen für Studienleistungen, Verhalten und Einsatz für die Universität</span>
+                    <span class="when">Woosong University · Aug.&nbsp;2024</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/academic-excellence-award.jpg"><img src="/certificates/academic-excellence-award-thumb.jpg" alt="Urkunde zum Academic Excellence Award" width="400" height="566" loading="lazy" decoding="async" /></a>
+                    <a href="/certificates/commendation-award.jpg"><img src="/certificates/commendation-award-thumb.jpg" alt="Urkunde zum Commendation Award" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Excellence Award, Software-Centered University Competition</span>
+                    <span class="who">Teamprojekt: Geruchsprognose für Wasseraufbereitungsanlagen aus Zeitreihendaten</span>
+                    <span class="when">Woosong University · Dez.&nbsp;2023</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/software-competition-award.jpg"><img src="/certificates/software-competition-award-thumb.jpg" alt="Urkunde zum Excellence Award" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Practical Application Award, LINC 3.0 Smart City Challenge</span>
+                    <span class="who">Dasselbe Projekt, in einem Kooperationsprogramm von Hochschulen und Wirtschaft in Daejeon</span>
+                    <span class="when">Dez.&nbsp;2023</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/linc-3-award.jpg"><img src="/certificates/linc-3-award-thumb.jpg" alt="Urkunde zum Practical Application Award" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Einzug ins Finale, Silicon Valley Business Plan Competition</span>
+                    <span class="who">Leitete ein fünfköpfiges Team mit einem KI-MVP zum Sprachenlernen</span>
+                    <span class="when">Berkeley AMENA Center &amp; Silicon Valley Business Forum · Mai&nbsp;2023</span>
+                  </div>
+                  <div class="scans">
+                    <a class="landscape" href="/certificates/business-plan-finalist.jpg"><img src="/certificates/business-plan-finalist-thumb.jpg" alt="Urkunde zum Einzug ins Finale der Business Plan Competition" width="400" height="283" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+              </ul>
+            </details>
           </div>
 
           <div>
-            <h3>Zertifikate</h3>
-            <ul class="cred-list">
-              <li>
-                <a class="what" href="https://www.coursera.org/account/accomplishments/records/RYY8XQWFGMQ6">Machine Learning in Production</a>
-                <span class="when">DeepLearning.AI · 2024</span>
-              </li>
-              <li>
-                <a class="what" href="https://www.coursera.org/account/accomplishments/specialization/VSSWBDDGNX4Y">Mathematics for ML and Data Science</a>
-                <span class="when">DeepLearning.AI · 2024</span>
-              </li>
-              <li>
-                <a class="what" href="https://www.credly.com/badges/aaa7f165-1c9a-4a0e-9419-b61f184309d4">Deep Learning Specialization</a>
-                <span class="when">DeepLearning.AI · 2023</span>
-              </li>
-              <li>
-                <a class="what" href="https://graphacademy.neo4j.com/c/d1e50896-ac48-4057-bc94-eaacbc5c4897/">Building Knowledge Graphs with LLMs</a>
-                <span class="when">Neo4j GraphAcademy · 2025 · einer von neun Neo4j-Kursen</span>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3>Zertifikate</h3></summary>
+              <ul class="cred-list">
+                <li>
+                  <a class="what" href="https://www.coursera.org/account/accomplishments/records/RYY8XQWFGMQ6">Machine Learning in Production</a>
+                  <span class="when">DeepLearning.AI · 2024</span>
+                </li>
+                <li>
+                  <a class="what" href="https://www.coursera.org/account/accomplishments/specialization/VSSWBDDGNX4Y">Mathematics for ML and Data Science</a>
+                  <span class="when">DeepLearning.AI · 2024</span>
+                </li>
+                <li>
+                  <a class="what" href="https://www.credly.com/badges/aaa7f165-1c9a-4a0e-9419-b61f184309d4">Deep Learning Specialization</a>
+                  <span class="when">DeepLearning.AI · 2023</span>
+                </li>
+                <li>
+                  <a class="what" href="https://graphacademy.neo4j.com/c/d1e50896-ac48-4057-bc94-eaacbc5c4897/">Building Knowledge Graphs with LLMs</a>
+                  <span class="when">Neo4j GraphAcademy · 2025 · einer von neun Neo4j-Kursen</span>
+                </li>
+              </ul>
+            </details>
           </div>
         </div>
       </section>
@@ -653,11 +646,11 @@
             </div>
           </div>
           <dl class="facts">
-            <div>
+            <div class="wide-only">
               <dt>Standort</dt>
               <dd>Daejeon, Südkorea</dd>
             </div>
-            <div>
+            <div class="wide-only">
               <dt>Offen für</dt>
               <dd>Stellen in Südkorea, Deutschland und im übrigen Europa (später mit Umzug), remote</dd>
             </div>

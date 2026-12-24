@@ -1222,9 +1222,6 @@ strong {
 }
 
 .role-item {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 8px 32px;
   padding-block: 28px;
   border-top: 1px solid var(--border);
 }
@@ -1233,7 +1230,19 @@ strong {
   border-bottom: 1px solid var(--border);
 }
 
+.role-when,
+.role-item .org,
+.progression {
+  display: block;
+  text-wrap: pretty;
+}
+
+.role-item :is(h3, .org, .progression, .bullets) {
+  max-width: var(--reading);
+}
+
 .role-when {
+  margin-bottom: 8px;
   color: var(--text-3);
   line-height: 1.5;
 }
@@ -1244,20 +1253,16 @@ strong {
   font-size: 0.875rem;
 }
 
-.role-body {
-  max-width: var(--reading);
-}
-
-.role-body h3 {
+.role-item h3 {
   font-size: 1.1875rem;
 }
 
-.role-body .org {
+.role-item .org {
   margin-top: 2px;
   color: var(--text-2);
 }
 
-.role-body .org strong {
+.role-item .org strong {
   color: var(--text);
 }
 
@@ -1277,9 +1282,7 @@ strong {
   color: var(--text-2);
 }
 
-/* The points in a fold carry on the list above it. */
-.bullets li + li,
-.fold > .bullets {
+.bullets li + li {
   margin-top: 6px;
 }
 
@@ -1287,9 +1290,24 @@ strong {
   color: var(--text-3);
 }
 
-@media (max-width: 720px) {
-  .role-item {
-    grid-template-columns: 1fr;
+/* On wide screens, when and where on the left, and the job on the right. The fold around them has no
+   box of its own there, so each part is placed in the columns of the list item. */
+@supports selector(::details-content) {
+  @media (width > 720px) {
+    .role-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      column-gap: 32px;
+    }
+
+    .role-when {
+      grid-row: 1 / span 4;
+      margin-bottom: 0;
+    }
+
+    .role-item :is(h3, .org, .progression, .bullets) {
+      grid-column: 2;
+    }
   }
 }
 
@@ -1308,6 +1326,26 @@ strong {
   gap: 8px 32px;
   padding-block: 18px;
   border-bottom: 1px solid var(--border);
+}
+
+/* Two lists, so that phones can fold the second one. Wide screens and print read them as one, with
+   "Cloud & MLOps", the last group of the first list, after the first two of the second. */
+@supports selector(::details-content) {
+  @media print, (width > 600px) {
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-list .skills {
+      display: contents;
+    }
+
+    .skill-row:nth-child(n + 3) {
+      order: 1;
+    }
+  }
 }
 
 .skill-row dt {

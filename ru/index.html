@@ -71,7 +71,7 @@
 
         <dl class="stats">
           <div class="stat">
-            <dt>Точность поиска на тесте из 3000 деталей в рамках государственной R&amp;D-программы. Проект одобрен.</dt>
+            <dt>Точность поиска на тесте из 3000 деталей в рамках государственной R&amp;D-программы. <span class="wide-only">Проект одобрен.</span></dt>
             <dd>95%+</dd>
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/accuracy.html --></dd>
           </div>
@@ -81,7 +81,7 @@
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/catalog.html --></dd>
           </div>
           <div class="stat">
-            <dt>Ошибка прогноза солнечной генерации. Биржа Korea Power Exchange платила премии только при ошибке не выше 8%, и снижение ошибки принесло компании доход.</dt>
+            <dt>Ошибка прогноза солнечной генерации. <span class="wide-only">Биржа Korea Power Exchange платила премии только при ошибке не выше 8%, и снижение ошибки принесло компании доход.</span></dt>
             <dd>9% → 7%</dd>
             <dd class="stat-viz" aria-hidden="true"><!-- include: partials/stats/forecast.html --></dd>
           </div>
@@ -98,8 +98,9 @@
           <p class="eyebrow">Избранные проекты</p>
           <h2 id="work-title">ИИ в продакшене: от задачи до системы под мониторингом</h2>
           <p>
-            Четыре проекта, которые показывают, как я работаю. В каждом кейсе я рассказываю о задаче, о том, что сделал,
-            как измерял результат и что это изменило. На этих страницах нет кода работодателей и закрытых данных.
+            Четыре проекта, которые показывают, как я работаю. <span class="wide-only">В каждом кейсе я рассказываю о
+            задаче, о том, что сделал, как измерял результат и что это изменило. На этих страницах нет кода
+            работодателей и закрытых данных.</span>
           </p>
         </div>
 
@@ -112,8 +113,8 @@
             </div>
             <h3><a href="/ru/work/semantic-search/">Семантический ИИ-поиск автозапчастей</a></h3>
             <p>
-              Покупатель описывает деталь обычными словами на своём языке, а поиск находит ту самую деталь для его
-              конкретного автомобиля. Я объединил векторный поиск, распознавание сущностей и LLM, которая очищает
+              <span class="wide-only">Покупатель описывает деталь обычными словами на своём языке, а поиск находит ту самую деталь для его
+              конкретного автомобиля.</span> Я объединил векторный поиск, распознавание сущностей и LLM, которая очищает
               запрос, и сделал автоматические тесты точности.
             </p>
             <p class="result">
@@ -137,11 +138,10 @@
               <span class="mono">G-Man Auto Parts · 2026</span>
             </div>
             <h3><a href="/ru/work/aws-data-pipeline/">Бессерверный пайплайн данных на AWS</a></h3>
-            <p>
+            <p class="wide-only">
               Для исследования цен нужен был ежедневный поток объявлений о б/&#8288;у запчастях с рынка. Я построил
-              событийно-ориентированный пайплайн<span class="wide-only">: по расписанию воркеры на Lambda берут задания
-              из очереди SQS и сохраняют объявления в PostgreSQL, а CloudWatch присылает алерт, когда что-то
-              ломается</span>.
+              событийно-ориентированный пайплайн: по расписанию воркеры на Lambda берут задания из очереди SQS и
+              сохраняют объявления в PostgreSQL, а CloudWatch присылает алерт, когда что-то ломается.
             </p>
             <p class="result">
               На тестах пайплайн вышел на целевые 5&nbsp;млн объявлений в день, причём на самом маленьком инстансе базы
@@ -166,14 +166,13 @@
             <h3><a href="/ru/work/solar-mlops/">Прогноз солнечной генерации и обнаружение аномалий в продакшене</a></h3>
             <p>
               Я руководил командой, которая вывела в продакшен две модели: одна прогнозирует, сколько энергии выработает
-              солнечная электростанция, а другая отмечает необычные показания в данных станции.
-              <span class="wide-only">Результаты обеих поступали в виртуальную электростанцию (VPP) — платформу, которая
-              управляет многими станциями как одной.</span>
+              солнечная электростанция, а другая отмечает необычные показания в данных станции. <span class="wide-only">Результаты обеих
+              поступали в виртуальную электростанцию (VPP) — платформу, которая управляет многими станциями как одной.</span>
             </p>
             <p class="result">
               Ошибка прогноза снизилась с 9% до 7% — этого хватило, чтобы продавать энергию на бирже Korea Power
-              Exchange. Precision детектора аномалий вырос на 35 процентных пунктов, recall — на 37. Деплой стал
-              занимать 15 минут вместо 3 часов.
+              Exchange. <span class="wide-only">Precision детектора аномалий вырос на 35 процентных пунктов, recall — на
+              37. Деплой стал занимать 15 минут вместо 3 часов.</span>
             </p>
             <ul class="tags" aria-label="Технологии">
               <li>PyTorch</li>
@@ -194,13 +193,12 @@
             </div>
             <h3><a href="/ru/work/catalog-agent/">LangGraph-агент для данных каталога</a></h3>
             <p>
-              Дата-команда загружала данные стороннего каталога вручную. Я создал агентный процесс, который принимает
-              марку, модель, год и регион, загружает подходящие данные о запчастях, очищает их и записывает в каталог.
-             
-              <span class="wide-only">Задачи запускаются по расписанию, продолжаются после сбоя и завершаются отчётом,
-              который может проверить команда.</span>
+              <span class="wide-only">Дата-команда загружала данные стороннего каталога вручную.</span> Я создал
+              агентный процесс, который принимает марку, модель, год и регион, загружает подходящие данные о запчастях,
+              очищает их и записывает в каталог. <span class="wide-only">Задачи запускаются по расписанию, продолжаются
+              после сбоя и завершаются отчётом, который может проверить команда.</span>
             </p>
-            <p class="result">Рабочий прототип с демо-интерфейсом для дата-команды. Когда я уходил из компании, он ещё не был в продакшене.</p>
+            <p class="result wide-only">Рабочий прототип с демо-интерфейсом для дата-команды. Когда я уходил из компании, он ещё не был в продакшене.</p>
             <ul class="tags" aria-label="Технологии">
               <li>LangGraph</li>
               <li>OpenAI API</li>
@@ -211,39 +209,35 @@
           </article>
         </div>
 
-        <h3 class="subhead">Также в G-Man Auto Parts</h3>
-        <ul class="mini-list">
-          <li>
-            <details class="fold">
-              <summary><h4>Прогноз цен на б/&#8288;у запчасти</h4></summary>
+        <details class="fold fold-box">
+          <summary><h3 class="subhead">Также в G-Man Auto Parts</h3></summary>
+          <ul class="mini-list">
+            <li>
+              <h4>Прогноз цен на б/&#8288;у запчасти</h4>
               <p>
                 Я исследовал модель, которая оценивает цену б/&#8288;у запчасти по обесцениванию, спросу и рыночным
                 сигналам в реальном времени. На небольшом наборе реальных цен её точность составила около 70–80% по
                 метрикам MAE и MAPE.
               </p>
-            </details>
-          </li>
-          <li>
-            <details class="fold">
-              <summary><h4>Двуязычные описания товаров</h4></summary>
+            </li>
+            <li>
+              <h4>Двуязычные описания товаров</h4>
               <p>
                 Я сделал LLM-пайплайн, который написал краткое описание на английском и на корейском для каждого из
                 ~40&nbsp;тыс. товаров компании по правилам от экспертов по запчастям. Он остался прототипом для проверки
                 концепции (proof of concept).
               </p>
-            </details>
-          </li>
-          <li>
-            <details class="fold">
-              <summary><h4>Масштабная миграция данных</h4></summary>
+            </li>
+            <li>
+              <h4>Масштабная миграция данных</h4>
               <p>
                 Я перенёс ~40&nbsp;тыс. записей компании в новую базу данных и загрузил более 2&nbsp;млн записей
                 стороннего каталога. Дубликаты удалялись, а каждый пакет записывался атомарно, поэтому сбой не мог
                 оставить данные записанными наполовину.
               </p>
-            </details>
-          </li>
-        </ul>
+            </li>
+          </ul>
+        </details>
       </section>
 
       <section class="section container" id="how-i-build" aria-labelledby="build-title">
@@ -251,10 +245,10 @@
           <p class="eyebrow">Как я работаю</p>
           <h2 id="build-title">ИИ-нативная разработка с защитными механизмами</h2>
           <p>
-            С апреля 2026 года я пишу большую часть ПО, направляя кодинг-агентов — Claude Code и Codex. Агенты
-            работают быстро. А правила, заметки по проектам и проверки, которыми я их окружил, делают работу надёжной.
-            Результат показывают приложение, которым я пользуюсь сам, и физический движок, в который может поиграть
-            любой.
+            С апреля 2026 года я пишу большую часть ПО, направляя кодинг-агентов — Claude Code и Codex. Агенты работают
+            быстро. А правила, заметки по проектам и проверки, которыми я их окружил, делают работу надёжной.
+            <span class="wide-only">Результат показывают приложение, которым я пользуюсь сам, и физический движок, в
+            который может поиграть любой.</span>
           </p>
         </div>
 
@@ -267,9 +261,9 @@
             </div>
             <h3><a href="/ru/work/expense-tracker/">ИИ-трекер расходов с импортом банковских выписок</a></h3>
             <p>
-              Приложение читает Excel-выписку моего банка прямо на телефоне. Каждую сумму и дату считывает код,
-              категорию выбирает ИИ, а каждую строку проверяю я.
-              <span class="wide-only">Затем моя девушка получает в Telegram сообщение о том, сколько она должна.</span>
+              <span class="wide-only">Приложение читает Excel-выписку моего банка прямо на телефоне.</span> Каждую сумму
+              и дату считывает код, категорию выбирает ИИ, а каждую строку проверяю я. <span class="wide-only">Затем моя
+              девушка получает в Telegram сообщение о том, сколько она должна.</span>
             </p>
             <p class="result">По моей оценке, приложение экономит мне от 40 до 100 часов в год.</p>
             <ul class="tags" aria-label="Технологии">
@@ -294,7 +288,7 @@
               <span class="wide-only">Я не могу проверить физику по числам, поэтому каждый тест называет реальный исход
               и исследование, откуда он взят.</span>
             </p>
-            <p class="result">Перед публикацией любого изменения каждый тестовый удар повторяется в 45 вариантах.</p>
+            <p class="result wide-only">Перед публикацией любого изменения каждый тестовый удар повторяется в 45 вариантах.</p>
             <ul class="tags" aria-label="Технологии">
               <li>Physics simulation</li>
               <li>WebAssembly</li>
@@ -305,14 +299,12 @@
           </article>
         </div>
 
-        <h3 class="subhead">Что стоит за приложениями</h3>
-        <div class="card-grid card-grid-3">
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">Закрытый репозиторий · 2026</span></span>
-                <h3>Общие правила для кодинг-агентов</h3>
-              </summary>
+        <details class="fold fold-box">
+          <summary><h3 class="subhead">Что стоит за приложениями</h3></summary>
+          <div class="card-grid card-grid-3">
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">Закрытый репозиторий · 2026</span></div>
+              <h3>Общие правила для кодинг-агентов</h3>
               <p>
                 Я веду единый набор правил и заметок по проектам, и его загружают 19 проектов: 9 рабочих и 10 личных.
                 Claude Code и Codex читают одни и те же стандарты и подхватывают контекст прошлых сессий. Агент, который
@@ -323,15 +315,11 @@
                 и не трогать продакшен-базы данных. Задача считается выполненной, только когда пройдена реальная сквозная
                 (end-to-end) проверка.
               </p>
-            </details>
-          </article>
+            </article>
 
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">Закрытый репозиторий · 2026</span></span>
-                <h3>Приватный ИИ-шлюз</h3>
-              </summary>
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">Закрытый репозиторий · 2026</span></div>
+              <h3>Приватный ИИ-шлюз</h3>
               <p>
                 Небольшой сервис на базе Claude, который даёт всем моим приложениям единую точку доступа к ИИ. Он
                 принимает запросы в формате OpenAI, поэтому существующие клиенты работают без изменений, и возвращает
@@ -342,15 +330,11 @@
                 запускает вызывающее приложение на своих данных и возвращает только результат. Шлюз не хранит данные
                 приложений.
               </p>
-            </details>
-          </article>
+            </article>
 
-          <article class="card card-plain">
-            <details class="fold">
-              <summary>
-                <span class="card-meta"><span class="mono">Android · 2026</span></span>
-                <h3>Android-приложения, полностью созданные с помощью ИИ-агентов</h3>
-              </summary>
+            <article class="card card-plain">
+              <div class="card-meta"><span class="mono">Android · 2026</span></div>
+              <h3>Android-приложения, полностью созданные с помощью ИИ-агентов</h3>
               <p>
                 Помимо трекера расходов Sorted, агенты создали Notes и Life Simulator. Приложения обновляются сами
                 из подписанных GitHub Releases.
@@ -359,17 +343,17 @@
                 <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
                 <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
               </ul>
-            </details>
-          </article>
+            </article>
 
-        </div>
+          </div>
 
-        <p class="note">
-          К более ранним ML-работам относятся классификаторы снимков, которые определяют степень диабетической
-          ретинопатии (я делал их для клиентов на фрилансе), и эксперименты с обучением с подкреплением для прогноза
-          солнечной генерации. Больше работ выложено на
-          <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>.
-        </p>
+          <p class="note">
+            К более ранним ML-работам относятся классификаторы снимков, которые определяют степень диабетической
+            ретинопатии (я делал их для клиентов на фрилансе), и эксперименты с обучением с подкреплением для прогноза
+            солнечной генерации. Больше работ выложено на
+            <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>.
+          </p>
+        </details>
       </section>
 
       <section class="section container" id="experience" aria-labelledby="experience-title">
@@ -380,98 +364,94 @@
 
         <ol class="timeline">
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">Март 2025 – июль 2026</span>
-              Южная Корея (удалённо)
-            </p>
-            <div class="role-body">
-              <h3>AI/ML Engineer</h3>
-              <p class="org"><strong>G-Man Auto Parts</strong> · онлайн-продажа б/&#8288;у автозапчастей</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">Март 2025 – июль 2026</span>
+                  Южная Корея (удалённо)
+                </span>
+                <h3>AI/ML Engineer</h3>
+                <span class="org"><strong>G-Man Auto Parts</strong> · онлайн-продажа б/&#8288;у автозапчастей</span>
+              </summary>
               <ul class="bullets">
                 <li>
                   Я был единственным AI/ML-инженером в компании. Я спроектировал и сопровождал ИИ-поиск и пайплайны
-                  данных, а когда старший инженер ушёл, принял на себя инфраструктуру AWS. Кроме того, я разрабатывал
+                  данных, а когда старший инженер ушёл, принял на себя инфраструктуру AWS. <span class="more">Кроме того, я разрабатывал
                   функции бэкенда на Django и функции фронтенда интернет-магазина, например страницы
-                  регистрации и входа.
+                  регистрации и входа.</span>
                 </li>
                 <li>
                   Создал ИИ-поиск по более чем 2&nbsp;млн автозапчастей на Weaviate, spaCy и OpenAI API. Он показал
                   точность 95%+ на тесте из 3000 деталей в рамках государственной R&amp;D-программы, и программа
                   одобрила проект.
                 </li>
+                <li>
+                  Построил бессерверный пайплайн данных на AWS из Lambda, SQS, EventBridge и PostgreSQL. На тестах он
+                  вышел на целевые 5&nbsp;млн объявлений в день, а затем лимиты запросов у источника держали его на
+                  уровне около 5000 в день. Он сам повторял неудавшиеся попытки и присылал алерты, когда что-то
+                  ломалось.
+                </li>
+                <li>
+                  После код-ревью старших коллег укрепил сервисы: добавил таймауты запросов, списки разрешённых URL и
+                  безопасную запись в базу данных, а Django-файл на 6000 строк разбил на небольшие модули.
+                </li>
+                <li>
+                  Работал с техническими PM, объяснял результаты и компромиссы CEO, COO и команде разметки данных, а
+                  также неформально наставлял junior-коллегу.
+                </li>
               </ul>
-              <details class="fold fold-more">
-                <summary>Подробнее об этой работе</summary>
-                <ul class="bullets">
-                  <li>
-                    Построил бессерверный пайплайн данных на AWS из Lambda, SQS, EventBridge и PostgreSQL. На тестах он
-                    вышел на целевые 5&nbsp;млн объявлений в день, а затем лимиты запросов у источника держали его на
-                    уровне около 5000 в день. Он сам повторял неудавшиеся попытки и присылал алерты, когда что-то
-                    ломалось.
-                  </li>
-                  <li>
-                    После код-ревью старших коллег укрепил сервисы: добавил таймауты запросов, списки разрешённых URL и
-                    безопасную запись в базу данных, а Django-файл на 6000 строк разбил на небольшие модули.
-                  </li>
-                  <li>
-                    Работал с техническими PM, объяснял результаты и компромиссы CEO, COO и команде разметки данных, а
-                    также неформально наставлял junior-коллегу.
-                  </li>
-                </ul>
-              </details>
-            </div>
+            </details>
           </li>
 
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">Нояб. 2024 – февр. 2025</span>
-              Удалённо
-            </p>
-            <div class="role-body">
-              <h3>ML Engineer &amp; Data Scientist (фриланс)</h3>
-              <p class="org"><strong>Upwork</strong> · анализ медицинских изображений</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">Нояб. 2024 – февр. 2025</span>
+                  Удалённо
+                </span>
+                <h3>ML Engineer &amp; Data Scientist (фриланс)</h3>
+                <span class="org"><strong>Upwork</strong> · анализ медицинских изображений</span>
+              </summary>
               <ul class="bullets">
                 <li>
                   Разработал на PyTorch модели на основе ResNet50, которые определяют степень тяжести диабетической
-                  ретинопатии по снимкам сетчатки. В первом проекте точность составила около 70%, во втором — около 80%,
-                  благодаря предобработке, аугментации данных и трансферному обучению.
+                  ретинопатии по снимкам сетчатки. <span class="more">В первом проекте точность составила около 70%, во втором — около 80%,
+                  благодаря предобработке, аугментации данных и трансферному обучению.</span>
                 </li>
               </ul>
-            </div>
+            </details>
           </li>
 
           <li class="role-item">
-            <p class="role-when">
-              <span class="mono">Март 2024 – нояб. 2024</span>
-              Наджу, Южная Корея
-            </p>
-            <div class="role-body">
-              <h3>AI Team Lead</h3>
-              <p class="org"><strong>Recs Innovation</strong> · возобновляемая энергетика</p>
-              <p class="progression">Дважды повышен: Data Science Intern → AI Engineer → AI Team Lead</p>
+            <details class="fold">
+              <summary>
+                <span class="role-when">
+                  <span class="mono">Март 2024 – нояб. 2024</span>
+                  Наджу, Южная Корея
+                </span>
+                <h3>AI Team Lead</h3>
+                <span class="org"><strong>Recs Innovation</strong> · возобновляемая энергетика</span>
+                <span class="progression">Дважды повышен: Data Science Intern → AI Engineer → AI Team Lead</span>
+              </summary>
               <ul class="bullets">
                 <li>
                   Руководил ML-, бэкенд- и фронтенд-командами, которые вывели в продакшен две модели: прогноз выработки
-                  каждой солнечной электростанции и детектор необычных показаний в данных станций. Сервисы на FastAPI
-                  подключали обе модели к платформе виртуальной электростанции (VPP).
+                  каждой солнечной электростанции и детектор необычных показаний в данных станций. <span class="more">Сервисы на FastAPI
+                  подключали обе модели к платформе виртуальной электростанции (VPP).</span>
                 </li>
                 <li>
                   Автоматизировал деплой и мониторинг с помощью Docker, GitHub Actions, Prometheus и Grafana. Деплой
                   стал занимать 15 минут вместо 3 часов, а ручной операционной работы стало на 80% меньше — это около
                   $48&nbsp;тыс. в год.
                 </li>
+                <li>
+                  Снизил ошибку прогноза с 9% до 7%, что позволило компании продавать энергию электростанций на бирже
+                  Korea Power Exchange. Повысил precision детектора аномалий примерно на 35 процентных пунктов, а recall
+                  — примерно на 37.
+                </li>
               </ul>
-              <details class="fold fold-more">
-                <summary>Подробнее об этой работе</summary>
-                <ul class="bullets">
-                  <li>
-                    Снизил ошибку прогноза с 9% до 7%, что позволило компании продавать энергию электростанций на бирже
-                    Korea Power Exchange. Повысил precision детектора аномалий примерно на 35 процентных пунктов, а recall
-                    — примерно на 37.
-                  </li>
-                </ul>
-              </details>
-            </div>
+            </details>
           </li>
         </ol>
       </section>
@@ -482,54 +462,61 @@
           <h2 id="skills-title">С чем я работаю</h2>
         </div>
 
-        <dl class="skills">
-          <div class="skill-row">
-            <dt>LLM и поиск</dt>
-            <dd>
-              RAG, векторный поиск (Weaviate), LangGraph, LangChain, API OpenAI, Claude и Gemini, промпт-инжиниринг,
-              LLM-переранжирование, Neo4j и графы знаний
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>Машинное обучение</dt>
-            <dd>
-              PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy (NER), прогнозирование временных рядов, обнаружение
-              аномалий, компьютерное зрение
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>Оценка моделей</dt>
-            <dd>
-              accuracy@k, precision / recall / F1, матрицы ошибок, кросс-валидация, MAE / MAPE, воспроизводимые тестовые
-              наборы, анализ ошибок
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>Бэкенд и данные</dt>
-            <dd>Python, Django REST Framework, FastAPI, Celery, PostgreSQL, REST API, миграция данных, Playwright</dd>
-          </div>
-          <div class="skill-row">
-            <dt>Облако и MLOps</dt>
-            <dd>
-              AWS (Lambda, SQS, EventBridge, RDS, S3, CloudWatch, ECR), Docker, GitHub Actions, Prometheus, Grafana, MLflow
-            </dd>
-          </div>
-          <div class="skill-row">
-            <dt>Разработка с ИИ</dt>
-            <dd>Claude Code, Codex CLI, Cursor, файлы правил и контекста для агентов (AGENTS.md, CLAUDE.md)</dd>
-          </div>
-          <div class="skill-row">
-            <dt>Также</dt>
-            <dd>Функции фронтенда и интеграция с API, расширения для Chrome</dd>
-          </div>
-        </dl>
+        <div class="skill-list">
+          <dl class="skills">
+            <div class="skill-row">
+              <dt>LLM и поиск</dt>
+              <dd>
+                RAG, векторный поиск (Weaviate), LangGraph, LangChain, API OpenAI, Claude и Gemini, промпт-инжиниринг,
+                LLM-переранжирование, Neo4j и графы знаний
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Машинное обучение</dt>
+              <dd>
+                PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy (NER), прогнозирование временных рядов, обнаружение
+                аномалий, компьютерное зрение
+              </dd>
+            </div>
+            <div class="skill-row">
+              <dt>Облако и MLOps</dt>
+              <dd>
+                AWS (Lambda, SQS, EventBridge, RDS, S3, CloudWatch, ECR), Docker, GitHub Actions, Prometheus, Grafana, MLflow
+              </dd>
+            </div>
+          </dl>
+          <details class="fold fold-box fold-more">
+            <summary><span>Другие навыки</span></summary>
+            <dl class="skills">
+              <div class="skill-row">
+                <dt>Оценка моделей</dt>
+                <dd>
+                  accuracy@k, precision / recall / F1, матрицы ошибок, кросс-валидация, MAE / MAPE, воспроизводимые тестовые
+                  наборы, анализ ошибок
+                </dd>
+              </div>
+              <div class="skill-row">
+                <dt>Бэкенд и данные</dt>
+                <dd>Python, Django REST Framework, FastAPI, Celery, PostgreSQL, REST API, миграция данных, Playwright</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Разработка с ИИ</dt>
+                <dd>Claude Code, Codex CLI, Cursor, файлы правил и контекста для агентов (AGENTS.md, CLAUDE.md)</dd>
+              </div>
+              <div class="skill-row">
+                <dt>Также</dt>
+                <dd>Функции фронтенда и интеграция с API, расширения для Chrome</dd>
+              </div>
+            </dl>
+          </details>
+        </div>
       </section>
 
       <section class="section container" id="education" aria-labelledby="education-title">
         <div class="section-head">
           <p class="eyebrow">Образование и достижения</p>
           <h2 id="education-title">Образование, награды и сертификаты</h2>
-          <p>
+          <p class="wide-only">
             Маленькие изображения — это сканы дипломов и наградных грамот, дата рождения скрыта. Откройте скан, чтобы
             увидеть его в полном размере.
           </p>
@@ -551,86 +538,92 @@
                 </div>
               </li>
             </ul>
-            <h3 class="subhead">Сообщество</h3>
-            <ul class="cred-list">
-              <li>
-                <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
-                <span class="who">
-                  Я сооснователь и соорганизатор митапа в Тэджоне для людей из сферы технологий, ИИ и данных, где можно общаться на
-                  английском. Позже на встречах появился экран для демонстрации кода и ИИ-агентов.
-                </span>
-                <span class="when">С января 2026 года</span>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3 class="subhead">Сообщество</h3></summary>
+              <ul class="cred-list">
+                <li>
+                  <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
+                  <span class="who">
+                    Я сооснователь и соорганизатор митапа в Тэджоне для людей из сферы технологий, ИИ и данных, где можно общаться на
+                    английском. Позже на встречах появился экран для демонстрации кода и ИИ-агентов.
+                  </span>
+                  <span class="when">С января 2026 года</span>
+                </li>
+              </ul>
+            </details>
           </div>
 
           <div class="cred-awards">
-            <h3>Награды</h3>
-            <ul class="cred-list">
-              <li class="has-scans">
-                <div>
-                  <span class="what">Academic Excellence Award и Commendation Award</span>
-                  <span class="who">Вручены при выпуске за учёбу, поведение и вклад в жизнь университета</span>
-                  <span class="when">Woosong University · август&nbsp;2024</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/academic-excellence-award.jpg"><img src="/certificates/academic-excellence-award-thumb.jpg" alt="Грамота Academic Excellence Award" width="400" height="566" loading="lazy" decoding="async" /></a>
-                  <a href="/certificates/commendation-award.jpg"><img src="/certificates/commendation-award-thumb.jpg" alt="Грамота Commendation Award" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Excellence Award, Software-Centered University Competition</span>
-                  <span class="who">Командный проект: прогнозирование запахов на водоочистных сооружениях по временным рядам</span>
-                  <span class="when">Woosong University · декабрь&nbsp;2023</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/software-competition-award.jpg"><img src="/certificates/software-competition-award-thumb.jpg" alt="Грамота Excellence Award" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Practical Application Award, LINC 3.0 Smart City Challenge</span>
-                  <span class="who">Тот же проект в программе сотрудничества университетов и бизнеса в Тэджоне</span>
-                  <span class="when">Декабрь&nbsp;2023</span>
-                </div>
-                <div class="scans">
-                  <a href="/certificates/linc-3-award.jpg"><img src="/certificates/linc-3-award-thumb.jpg" alt="Грамота Practical Application Award" width="400" height="566" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-              <li class="has-scans">
-                <div>
-                  <span class="what">Финалист, Silicon Valley Business Plan Competition</span>
-                  <span class="who">Руководил командой из пяти человек с MVP для изучения языков на базе ИИ</span>
-                  <span class="when">Berkeley AMENA Center &amp; Silicon Valley Business Forum · май&nbsp;2023</span>
-                </div>
-                <div class="scans">
-                  <a class="landscape" href="/certificates/business-plan-finalist.jpg"><img src="/certificates/business-plan-finalist-thumb.jpg" alt="Сертификат финалиста Business Plan Competition" width="400" height="283" loading="lazy" decoding="async" /></a>
-                </div>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3>Награды</h3></summary>
+              <ul class="cred-list">
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Academic Excellence Award и Commendation Award</span>
+                    <span class="who">Вручены при выпуске за учёбу, поведение и вклад в жизнь университета</span>
+                    <span class="when">Woosong University · август&nbsp;2024</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/academic-excellence-award.jpg"><img src="/certificates/academic-excellence-award-thumb.jpg" alt="Грамота Academic Excellence Award" width="400" height="566" loading="lazy" decoding="async" /></a>
+                    <a href="/certificates/commendation-award.jpg"><img src="/certificates/commendation-award-thumb.jpg" alt="Грамота Commendation Award" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Excellence Award, Software-Centered University Competition</span>
+                    <span class="who">Командный проект: прогнозирование запахов на водоочистных сооружениях по временным рядам</span>
+                    <span class="when">Woosong University · декабрь&nbsp;2023</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/software-competition-award.jpg"><img src="/certificates/software-competition-award-thumb.jpg" alt="Грамота Excellence Award" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Practical Application Award, LINC 3.0 Smart City Challenge</span>
+                    <span class="who">Тот же проект в программе сотрудничества университетов и бизнеса в Тэджоне</span>
+                    <span class="when">Декабрь&nbsp;2023</span>
+                  </div>
+                  <div class="scans">
+                    <a href="/certificates/linc-3-award.jpg"><img src="/certificates/linc-3-award-thumb.jpg" alt="Грамота Practical Application Award" width="400" height="566" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+                <li class="has-scans">
+                  <div>
+                    <span class="what">Финалист, Silicon Valley Business Plan Competition</span>
+                    <span class="who">Руководил командой из пяти человек с MVP для изучения языков на базе ИИ</span>
+                    <span class="when">Berkeley AMENA Center &amp; Silicon Valley Business Forum · май&nbsp;2023</span>
+                  </div>
+                  <div class="scans">
+                    <a class="landscape" href="/certificates/business-plan-finalist.jpg"><img src="/certificates/business-plan-finalist-thumb.jpg" alt="Сертификат финалиста Business Plan Competition" width="400" height="283" loading="lazy" decoding="async" /></a>
+                  </div>
+                </li>
+              </ul>
+            </details>
           </div>
 
           <div>
-            <h3>Сертификаты</h3>
-            <ul class="cred-list">
-              <li>
-                <a class="what" href="https://www.coursera.org/account/accomplishments/records/RYY8XQWFGMQ6">Machine Learning in Production</a>
-                <span class="when">DeepLearning.AI · 2024</span>
-              </li>
-              <li>
-                <a class="what" href="https://www.coursera.org/account/accomplishments/specialization/VSSWBDDGNX4Y">Mathematics for ML and Data Science</a>
-                <span class="when">DeepLearning.AI · 2024</span>
-              </li>
-              <li>
-                <a class="what" href="https://www.credly.com/badges/aaa7f165-1c9a-4a0e-9419-b61f184309d4">Deep Learning Specialization</a>
-                <span class="when">DeepLearning.AI · 2023</span>
-              </li>
-              <li>
-                <a class="what" href="https://graphacademy.neo4j.com/c/d1e50896-ac48-4057-bc94-eaacbc5c4897/">Building Knowledge Graphs with LLMs</a>
-                <span class="when">Neo4j GraphAcademy · 2025 · один из девяти курсов Neo4j</span>
-              </li>
-            </ul>
+            <details class="fold">
+              <summary><h3>Сертификаты</h3></summary>
+              <ul class="cred-list">
+                <li>
+                  <a class="what" href="https://www.coursera.org/account/accomplishments/records/RYY8XQWFGMQ6">Machine Learning in Production</a>
+                  <span class="when">DeepLearning.AI · 2024</span>
+                </li>
+                <li>
+                  <a class="what" href="https://www.coursera.org/account/accomplishments/specialization/VSSWBDDGNX4Y">Mathematics for ML and Data Science</a>
+                  <span class="when">DeepLearning.AI · 2024</span>
+                </li>
+                <li>
+                  <a class="what" href="https://www.credly.com/badges/aaa7f165-1c9a-4a0e-9419-b61f184309d4">Deep Learning Specialization</a>
+                  <span class="when">DeepLearning.AI · 2023</span>
+                </li>
+                <li>
+                  <a class="what" href="https://graphacademy.neo4j.com/c/d1e50896-ac48-4057-bc94-eaacbc5c4897/">Building Knowledge Graphs with LLMs</a>
+                  <span class="when">Neo4j GraphAcademy · 2025 · один из девяти курсов Neo4j</span>
+                </li>
+              </ul>
+            </details>
           </div>
         </div>
       </section>
@@ -651,11 +644,11 @@
             </div>
           </div>
           <dl class="facts">
-            <div>
+            <div class="wide-only">
               <dt>Локация</dt>
               <dd>Тэджон, Южная Корея</dd>
             </div>
-            <div>
+            <div class="wide-only">
               <dt>Рассматриваю</dt>
               <dd>позиции в Южной Корее, позже в Германии и других странах Европы с переездом, удалённую работу</dd>
             </div>

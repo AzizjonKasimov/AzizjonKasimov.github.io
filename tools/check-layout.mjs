@@ -15,7 +15,9 @@
 // - the header stays on one row: the menu does not wrap to a second line.
 // Then, on one phone screen with the folds closed, as a visitor first sees the page, that it is
 // comfortable to read (src/phone.css says why):
-// - the homepage is not too long to scroll through, and a project's card fits on one screen;
+// - the homepage is short enough to scroll through, and a project's card is small;
+// - it is clear where things end: neighbouring sections have different backgrounds, a card has an
+//   edge on every side and space to the next one, and a case study's parts have a line between them;
 // - no text is tiny, and no paragraph is squeezed into a narrow column.
 // These are checked with reduced motion, so every chart and drawing is in its final place. Then
 // every page is scrolled from top to bottom with motion on, at a phone and a desktop width:
@@ -43,12 +45,10 @@ const maxWidth = 1440
 // Common screens: small and large phones, tablets, laptops, and desktops.
 const deviceWidths = [320, 360, 375, 390, 412, 430, 600, 768, 820, 1024, 1280, 1440]
 // A phone in the hand: a Galaxy S25 Ultra's 384px, and the height Chrome leaves for the page while
-// its address bar shows. The homepage was 18 to 23 of these screens long, by language, before it had
-// its own phone layout (December 2026) and is 14 to 17 since; its limit leaves room for about one
-// more project. A card may be 700px tall: scrolling hides the address bar, which leaves 735px under
-// the site's header.
+// its address bar shows. As one column of the desktop page, the homepage was 18 to 23 of these screens
+// long, by language. Since December 2026 it is 8 to 9, and visitors who only skim reach the end.
 const phoneScreen = { width: 384, height: 740 }
-const phoneLimits = { homeScreens: 18, cardHeight: 700, smallestText: 13, smallestLabel: 12, paragraphWidth: 0.8 }
+const phoneLimits = { homeScreens: 10, cardHeight: 480, cardGap: 12, smallestText: 13, smallestLabel: 12, paragraphWidth: 0.8 }
 const testFonts = `:root, :root:lang(ko) {
   --font-sans: Arial, "Liberation Sans", sans-serif !important;
   --font-mono: "Courier New", "Liberation Mono", monospace !important;
@@ -234,7 +234,28 @@ function findReadingProblems({ screen, limits, isHome }) {
   }
   for (const card of document.querySelectorAll('.card-link')) {
     const height = Math.round(card.getBoundingClientRect().height)
-    if (height > limits.cardHeight) problems.push(`the card ${start(card.querySelector('h3'))} is ${height}px tall, so it does not fit on one screen (${limits.cardHeight}px)`)
+    if (height > limits.cardHeight) problems.push(`the card ${start(card.querySelector('h3'))} is ${height}px tall, more than ${limits.cardHeight}px: leave detail to its case study (.wide-only)`)
+  }
+  // Where things end. A section of the homepage has another background than the one above it.
+  const shows = (color) => !/[,/] 0\)$/.test(color)
+  const sections = [...document.querySelectorAll('main > section')]
+  for (const [i, section] of sections.entries()) {
+    const [above, own] = [sections[i - 1] ?? document.body, section].map((el) => getComputedStyle(el).backgroundColor)
+    if (i && above === own) problems.push(`the section ${start(section.querySelector('h1, h2'))} has the same background as the one above it, so nothing shows where it starts`)
+  }
+  // A card has an edge on every side, and space to the next one.
+  for (const card of document.querySelectorAll('.stats, .card-link, .fold-box, .role-item, .section > .skills, .cred-grid, .contact-box')) {
+    const style = getComputedStyle(card)
+    const bare = ['Top', 'Right', 'Bottom', 'Left'].filter((side) => !parseFloat(style[`border${side}Width`]) || !shows(style[`border${side}Color`]))
+    if (bare.length) problems.push(`the card ${start(card)} has no edge (${bare.join(', ').toLowerCase()})`)
+    const next = card.nextElementSibling
+    const gap = next ? next.getBoundingClientRect().top - card.getBoundingClientRect().bottom : Infinity
+    if (gap < limits.cardGap) problems.push(`the card ${start(card)} is only ${Math.round(gap)}px above the next one, needs ${limits.cardGap}px`)
+  }
+  // Each part of a case study starts under a line across the page.
+  for (const heading of document.querySelectorAll('.prose > h2')) {
+    const style = getComputedStyle(heading)
+    if (heading.previousElementSibling && (!parseFloat(style.borderTopWidth) || !shows(style.borderTopColor))) problems.push(`nothing separates the part ${start(heading)} from the one above it`)
   }
   // Text in a drawing (SVG) scales with it, and chart bars hide their numbers here (font-size: 0).
   const sizes = new Map()

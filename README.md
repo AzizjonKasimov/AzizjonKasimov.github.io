@@ -120,28 +120,33 @@ shows the same drawing.
 
 ### Phones
 
-Up to 600px wide, the pages are laid out to be read on a phone (`src/phone.css`), not as the desktop
+Up to 600px wide, the pages are laid out to be skimmed on a phone (`src/phone.css`), not as the desktop
 page in one column, which made the homepage 18 to 23 phone screens long. Nothing in that file
 applies to wider screens or to print.
 
-- **One left edge.** Cards and lists lose their boxes, so text gets the full width, about 42
-  characters a line. Boxes stay for the headline numbers, a result, figures, and the contact details.
-- **A project's card fits on one screen.** Where its text is long, the detail of how the project works
-  is in `<span class="wide-only">`, which phones leave out. What is left must still say what was
-  built, and the case study must say what is left out.
+- **The homepage is short, and says everything once.** A visitor who never taps anything still gets the
+  whole story: each project's card shows its title, a sentence or two, and its tools, and each job what the
+  work was. The rest of a card's text is in `class="wide-only"`, which phones leave out. What is left must
+  make sense on its own, and the case study, or another part of the page, must say what is left out.
+- **It is clear where things end.** A section is a band of its own color across the screen; a project,
+  a job, or a list is a card with an edge; and rows in a card have a line between them. In a case
+  study, each part starts under a band across the screen.
 - **Folds.** Detail that is not needed to skim the page is in a `<details class="fold">` with its
   heading in the `<summary>`: a tap on a phone opens it, and wider screens and print always show it,
   as if the fold were not there (a small script in `partials/head.html` marks it open for screen
-  readers). When the summary is only a label ("More about this role"), it is a
-  `fold fold-more`, and only phones show the label. The homepage folds the smaller projects, the
-  cards under "Behind the apps", and each role's points after the first two: what the work was, and a
-  result.
-- **Text sizes.** Text to read is 16 or 17px, labels and notes are 13px or more, and labels in a
+  readers). When the summary is only a label ("More skills"), it is a `fold fold-more`, and only phones
+  show the label. A closed row shows how many things it holds, which the browser counts.
+  - A group of smaller things is a card of its own (`fold-box`): the smaller projects, the cards under
+    "Behind the apps", and the last four groups of skills. Closed, it names what it holds.
+  - A job is a fold too. Closed, it shows the start of its first point, and `class="more"` marks the rest
+    of that point.
+  - The community, the awards, and the certificates are rows under the degree.
+- **Text sizes.** Text to read is 16px or more, labels and notes are 13px or more, and labels in a
   figure 12px or more.
 
-The layout check below fails when the homepage gets longer than 18 phone screens, a card no longer
-fits on one, text gets smaller than that, or a paragraph is squeezed into a narrow column. When it
-does, fold detail away or leave it to a case study.
+The layout check below fails when the homepage or a card gets long again, two neighbouring sections
+look the same, a card has no edge or no space around it, text gets smaller than that, or a paragraph
+is squeezed into a narrow column.
 
 ### Motion
 
@@ -185,8 +190,8 @@ every width breakpoint in `src/styles.css`. It fails when:
   of a box with a border or a tint, or runs under a dot or line drawn beside it;
 - the header does not fit on one row.
 
-On one phone screen (384×740, with the folds closed), it also fails when the page is tiring to read
-there (Phones, above).
+On one phone screen (384×740, with the folds closed), it also fails when the page is too long, its parts
+are hard to tell apart, or it is tiring to read there (Phones, above).
 
 It measures these with reduced motion, so every chart and drawing is in its final place. Then it
 scrolls through every page with motion on, at 375px and 1280px, and fails when the page scrolls
@@ -268,10 +273,10 @@ sentence you change.
 1. Copy an existing `work/<slug>/index.html` into a new folder and replace the content.
 2. Add the page to `pages` in `site.mjs`.
 3. Add a card to the Selected work section in `index.html` (or, for a personal project, to the How
-   I build section), with long detail about how it works in `<span class="wide-only">` (Phones,
-   above), and update the previous/next links at the bottom of the neighboring case
-   studies. The links run in one loop: the four work case studies, then Sorted (the expense
-   tracker) and the body physics engine.
+   I build section). Leave a sentence or two for phones and put the rest in `class="wide-only"`
+   (Phones, above). Update the previous/next links at the bottom of the neighboring case studies.
+   The links run in one loop: the four work case studies, then Sorted (the expense tracker) and the
+   body physics engine.
 4. Make the same changes in every language folder, then run `npm run check`.
 
 ### Hidden case study
