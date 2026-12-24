@@ -54,11 +54,6 @@
     font-size: 0.8125rem;
   }
 
-  /* 4.5:1 or better on its soft green, for reading outdoors (src/figures.css). */
-  .badge-prod {
-    color: var(--ok-ink);
-  }
-
   /* What a phone leaves out, because the page or the case study says it in another place. */
   .wide-only {
     display: none;

@@ -547,9 +547,10 @@ strong {
   background: currentColor;
 }
 
+/* The darker green keeps 4.5:1 or better on the soft one (src/figures.css). */
 .badge-prod {
   background: var(--ok-soft);
-  color: var(--ok);
+  color: var(--ok-ink);
 }
 
 .badge-proto {
