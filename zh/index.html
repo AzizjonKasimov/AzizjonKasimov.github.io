@@ -39,7 +39,7 @@
               我构建在生产环境中运行的 AI 系统：LLM 与向量搜索、AWS 数据管道和 MLOps。
             </p>
             <p class="sub">
-              我有 2 年以上构建和运维 AI/ML 系统的经验。最近，我是一家二手汽车零部件网店唯一的 AI/ML 工程师。在此之前，我在一家可再生能源公司带领 AI 团队。
+              我有 2 年以上构建和运维 AI/ML 系统的经验。我先在一家可再生能源公司带领 AI 团队，之后在一家二手汽车零部件网店担任唯一的 AI/ML 工程师，直到 2026&nbsp;年&nbsp;7&nbsp;月。现在，我正在自己的浏览器游戏里教一个 AI 打拳击。
             </p>
             <p class="availability">
               现居韩国大田，优先在韩国寻找 AI/ML 工程师职位。也考虑德国及欧洲其他国家（包括瑞士和丹麦）的职位，以及远程职位。
@@ -216,7 +216,7 @@
           <p class="eyebrow">工作方式</p>
           <h2 id="build-title">AI 原生开发，辅以护栏</h2>
           <p>
-            自 2026&nbsp;年&nbsp;4&nbsp;月起，我的大部分软件都是通过指挥编程智能体 Claude Code 和 Codex 来编写的。智能体速度很快。我为它们设定的规则、项目笔记和检查保证了工作的可靠性。<span class="wide-only">我自己在用的一款应用，以及一个任何人都能试玩的物理引擎，展示了这种方式的成果。</span>
+            自 2026&nbsp;年&nbsp;4&nbsp;月起，我的大部分软件都是通过指挥编程智能体 Claude Code 和 Codex 来编写的。智能体速度很快。我为它们设定的规则、项目笔记和检查保证了工作的可靠性。<span class="wide-only">我自己在用的一款应用，以及一款任何人都能玩的拳击游戏，展示了这种方式的成果。</span>
           </p>
         </div>
 
@@ -224,7 +224,7 @@
           <article class="card card-link">
             <div class="card-art" aria-hidden="true"><!-- include: partials/art/expense-tracker.svg --></div>
             <div class="card-meta">
-              <span class="badge badge-prod">日常使用中</span>
+              <span class="badge badge-prod">持续使用中</span>
               <span class="mono">个人项目 · 2026</span>
             </div>
             <h3><a href="/zh/work/expense-tracker/">可导入银行流水的 AI 记账应用</a></h3>
@@ -245,18 +245,21 @@
           <article class="card card-link">
             <div class="card-art" aria-hidden="true"><!-- include: partials/art/body-physics.svg --></div>
             <div class="card-meta">
-              <span class="badge badge-proto">原型</span>
+              <span class="badge badge-proto">可试玩原型</span>
               <span class="mono">个人项目 · 代码公开 · 2026</span>
             </div>
-            <h3><a href="/zh/work/body-physics/">对照损伤研究检验的人体物理引擎</a></h3>
+            <h3><a href="/zh/work/body-physics/">学会拳击的 AI，运行在我自己的物理引擎上</a></h3>
             <p>
-              在浏览器中，皮肤、肌肉和骨骼会通过真实的物理模拟，对每一次击打做出反应。<span class="wide-only">我无法判断物理数值是否合理，所以每项测试都写明现实中的结果和所依据的研究。</span>
+              您可以直接在浏览器中和电脑打拳击。两名拳手的肌肉都由同一个 AI 控制，而这个 AI 主要是靠练习学会拳击的。<span class="wide-only">它在我的笔记本电脑上练习，同时打 2000 多场比赛。游戏里没有预先录制的动画。</span>
             </p>
-            <p class="result wide-only">每次改动上线前，每个挥击测试都会以 45 种略有不同的方式重放。</p>
+            <p class="result wide-only">
+              每个新版本都要打同样的 100 场测试赛。第二个版本中，有 91 场出现拳手摔倒；现在已降到 20 场以下。
+            </p>
             <ul class="tags" aria-label="技术栈">
-              <li>Physics simulation</li>
+              <li>Reinforcement learning</li>
+              <li>PyTorch</li>
+              <li>MuJoCo</li>
               <li>WebAssembly</li>
-              <li>Test automation</li>
               <li>Claude Code</li>
             </ul>
             <span class="card-cta" aria-hidden="true">阅读案例 <span>→</span></span>
@@ -270,11 +273,11 @@
               <div class="card-meta"><span class="mono">私有仓库 · 2026</span></div>
               <h3>编程智能体的共享规则</h3>
               <p>
-                我维护着一套集中管理的规则和项目笔记，有 19 个项目在加载它：9 个公司项目和 10 个个人项目。Claude Code 和 Codex
-                读取同一套标准，并接续之前会话的上下文。无法加载规则的智能体必须停下来询问。
+                我维护着一套集中管理的规则和项目笔记，我的所有项目都会加载它。Claude Code 和 Codex
+                读取同一套标准，并接续之前会话的上下文。无法加载规则的智能体必须停下来告诉我。
               </p>
               <p>
-                这些规则要求智能体保持小范围改动、更新文档，并且绝不读取密钥或触碰生产数据库。只有通过一次真实的端到端检查，任务才算完成。
+                我经常同时运行多个智能体，这些规则能防止它们覆盖彼此的工作成果。智能体必须保持小范围改动、更新文档，并且绝不读取密钥或修改生产数据库。对运行中的系统所做的改动，只有通过一次真实的端到端检查才算完成。
               </p>
             </article>
 
@@ -282,7 +285,7 @@
               <div class="card-meta"><span class="mono">私有仓库 · 2026</span></div>
               <h3>私有 AI 网关</h3>
               <p>
-                一个由 Claude 驱动的小型服务，为我的所有应用提供同一个 AI 接口。它接受 OpenAI 风格的请求，因此现有客户端无需修改即可使用；它返回的输出符合 JSON Schema。
+                一个由 Claude 驱动的小型服务，为我的应用提供同一个 AI 接口。它接受 OpenAI 风格的请求，因此大多数现有客户端无需修改即可使用。如果应用在请求中附上 JSON Schema，返回的输出就会与之相符。
               </p>
               <p>
                 它还能运行智能体循环：模型决定调用哪个工具，但工具由调用方应用在自己的数据上运行，只把结果发回。网关不会存储应用数据。
@@ -293,8 +296,9 @@
               <div class="card-meta"><span class="mono">Android · 2026</span></div>
               <h3>完全由 AI 智能体构建的 Android 应用</h3>
               <p>
-                除了记账应用 Sorted，智能体还构建了 Notes 和 Life Simulator。这些应用通过已签名的 GitHub Releases 自动更新。
+                除了记账应用 Sorted，智能体还构建了 Notes 和一款小型文字游戏 Life Simulator。在 Notes 里，我输入或说出一件事，AI 助手就会把它整理进我的笔记。它的每一处更改，我都可以撤销。
               </p>
+              <p>这些应用通过已签名的 GitHub Releases 获取更新。</p>
               <ul class="card-links">
                 <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
                 <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
@@ -304,7 +308,7 @@
           </div>
 
           <p class="note">
-            早期的机器学习工作包括为自由职业客户构建的糖尿病视网膜病变分级图像分类器，以及用于光伏发电预测的强化学习实验。更多内容见 <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>。
+            早期的机器学习工作包括为自由职业客户构建的糖尿病视网膜病变分级图像分类器，以及用于光伏发电预测的强化学习实验。我还发布了开源工具 <a href="https://github.com/AzizjonKasimov/public-mirror">public-mirror</a>：它为私有仓库生成一份公开副本，只要其中还有疑似私密的内容，就会停下来。更多内容见 <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>。
           </p>
         </details>
       </section>
@@ -409,7 +413,7 @@
             <div class="skill-row">
               <dt>机器学习</dt>
               <dd>
-                PyTorch、TensorFlow、scikit-learn、Hugging Face、spaCy（NER）、时间序列预测、异常检测、计算机视觉
+                PyTorch、TensorFlow、scikit-learn、Hugging Face、spaCy（NER）、时间序列预测、异常检测、计算机视觉、强化学习
               </dd>
             </div>
             <div class="skill-row">
@@ -476,9 +480,16 @@
                 <li>
                   <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
                   <span class="who">
-                    我是大田一个面向科技、AI 和数据从业者的英语友好型聚会的联合发起人和联合组织者。后来的活动增加了一块屏幕，用于演示代码和 AI 智能体。
+                    我是大田一个面向科技、AI 和数据从业者的英语友好型聚会的联合发起人和联合组织者。2026&nbsp;年，我们举办了 18 次聚会。如今，每次聚会都以社区成员的简短分享开场。12&nbsp;月，我也做了一次分享，讲的是我的拳击游戏。
                   </span>
                   <span class="when">2026&nbsp;年&nbsp;1&nbsp;月起</span>
+                </li>
+                <li>
+                  <a class="what" href="https://seoul.aitinkerers.org/">AI Tinkerers Seoul</a>
+                  <span class="who">
+                    我是这个全球社区首尔分会的联合组织者。在这个社区里，用 AI 做开发的人会互相展示能实际运行的代码。11&nbsp;月，分会在 AWS 首尔办公室举办了演示之夜，由我牵头负责宣传。
+                  </span>
+                  <span class="when">2026&nbsp;年秋季起</span>
                 </li>
               </ul>
             </details>

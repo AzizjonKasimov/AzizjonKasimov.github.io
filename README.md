@@ -12,8 +12,8 @@ by GitHub Actions. The site is in English, Korean, German, Russian, Uzbek, and C
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Homepage: photo, headline metrics with small charts, selected work, how I build (with the Sorted app and the body physics engine), experience, skills, credentials, contact |
-| `work/<slug>/index.html` | Case-study pages: work projects (`semantic-search`, `aws-data-pipeline`, `solar-mlops`, `catalog-agent`) and personal projects (`expense-tracker`, `body-physics`). `network-app` is kept but not built (below) |
+| `index.html` | Homepage: photo, headline metrics with small charts, selected work, how I build (with the Sorted app and the boxing AI), experience, skills, credentials, contact |
+| `work/<slug>/index.html` | Case-study pages: work projects (`semantic-search`, `aws-data-pipeline`, `solar-mlops`, `catalog-agent`) and personal projects (`expense-tracker`, `body-physics`: the boxing AI and the physics engine under it). `network-app` is kept but not built (below) |
 | `ko/`, `de/`, `ru/`, `uz/`, `zh/` | The same pages in Korean, German, Russian, Uzbek, and Chinese; each new language gets its own folder |
 | `404.html` | Not-found page (English only); GitHub Pages serves it for unknown URLs |
 | `partials/` | Shared `<head>` tags, header (with the language menu), and footer, plus the diagram icons (`icons/`), the work-card drawings (`art/`), the hero stats' drawings (`stats/`), and the case-study figure drawings (`figures/`), inlined into pages at build time |
@@ -23,7 +23,7 @@ by GitHub Actions. The site is in English, Korean, German, Russian, Uzbek, and C
 | `src/figures.css` | The case-study figures that show how a system works (imported by `styles.css`) |
 | `src/motion.css` | The animations of the photo, charts, drawings, diagrams, and figures (imported by `styles.css`) |
 | `public/` | Files copied as-is: favicon, social preview image, touch icon, the homepage photo (`images/`), certificate scans (`certificates/`), case-study screenshots (`screenshots/`), `robots.txt` |
-| `tools/` | The translation, language-redirect, and layout checks, the web image script, the sources and render script for the social preview image and touch icon, and the scripts that draw five of the figures (`figures/`) |
+| `tools/` | The translation, language-redirect, and layout checks, the web image script, the script that retakes the Sorted app's screenshots, the sources and render script for the social preview image and touch icon, and the scripts that draw five of the figures and the boxing AI's card (`figures/`) |
 | `vite.config.mjs` | The build: one entry per page and language, the partial-include plugin, and the generated `sitemap.xml` |
 
 ## Development
@@ -82,14 +82,15 @@ shows the same drawing.
   next one shows at the edge. The solar case study
   shows seven screenshots of the Recs Innovation systems, with the plant's name, its location, and
   its sales figures covered. Phone screenshots go in a `.shots shots-phone` gallery, three to a row
-  (a strip on phones), each shown whole; take them from a test phone or emulator with made-up data
-  (the Sorted app's demo mode, or made-up people in Network App), never from real data. Crop the
-  status bar off first (the top 110 px of a 1080×2400 screen), so every phone screenshot is
-  1080×2290, the shape the gallery expects. The body physics screenshots come from that game's own
-  capture mode (`tools\capture.ps1` in its repo): the body before any blow, and one bruise from
-  a moderate sledgehammer swing, right after the blow and once it has developed (17 simulated
-  minutes later, with `--frames`). Captures keep the window's alpha channel, so make every pixel
-  opaque before running `web-images.ps1`, which would otherwise darken the see-through parts.
+  (a strip on phones), each shown whole. They show made-up data only, never real data, and are
+  1080×2290, the shape the gallery expects: `node tools/demo-screenshots.mjs <folder>` takes the
+  Sorted app's three from its public web demo in about 20 seconds, and a picture of a real phone or
+  an emulator needs its status bar cropped off first (the top 110 px of a 1080×2400 screen). The
+  boxing AI's pictures come from the capture modes of the game and of the physics engine under it
+  (`--capture`, described in both repos): a punch landing, the body beside its see-through view, and
+  one bruise from a moderate sledgehammer swing, right after the blow and once it has developed (17
+  simulated minutes later). Captures keep the window's alpha channel, so make every pixel opaque
+  before running `web-images.ps1`, which would otherwise darken the see-through parts.
 - **Videos:** a `.video-card` links to the video on YouTube instead of embedding it, so the page
   loads nothing from YouTube.
 - **Figures:** a `<figure class="viz ...">` shows how part of a system works, as a short story that
@@ -113,10 +114,11 @@ shows the same drawing.
   partway and resumes from its last checkpoint, Network App one agent turn as a sequence diagram
   (the phone, the gateway, and Claude, with each tool call checked twice), the solar page one
   threshold for the whole day against one for each hour, Sorted how an order email is matched to its
-  charge, and the body physics page one test swing run 45 times. These five drawings are written by
-  Python scripts in `tools/figures/` (standard library only), which draw the desktop and phone
-  versions with the same timing: change a script and run it (`python tools/figures/swing-sweep.py`)
-  rather than editing its SVGs by hand.
+  charge, and the boxing AI's page one test swing run 45 times, with the test's real results. These
+  five drawings are written by Python scripts in `tools/figures/` (standard library only), which draw
+  the desktop and phone versions with the same timing: change a script and run it
+  (`python tools/figures/swing-sweep.py`) rather than editing its SVGs by hand. The drawing on the
+  boxing AI's card is written the same way, by `node tools/figures/boxing-card.mjs`.
 
 ### Phones
 
@@ -276,7 +278,7 @@ sentence you change.
    I build section). Leave a sentence or two for phones and put the rest in `class="wide-only"`
    (Phones, above). Update the previous/next links at the bottom of the neighboring case studies.
    The links run in one loop: the four work case studies, then Sorted (the expense tracker) and the
-   body physics engine.
+   boxing AI.
 4. Make the same changes in every language folder, then run `npm run check`.
 
 ### Hidden case study

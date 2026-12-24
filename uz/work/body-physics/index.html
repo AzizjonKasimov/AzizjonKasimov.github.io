@@ -2,17 +2,17 @@
 <html lang="uz">
   <head>
     <!-- include: partials/head.html -->
-    <title>Jarohat tadqiqotlari bilan tekshirilgan tana fizikasi dvigateli — Azizjon Kasimov</title>
+    <title>Oʻz fizika dvigatelimda boks tushishni oʻrgangan AI — Azizjon Kasimov</title>
     <meta
       name="description"
-      content="Loyiha tavsifi: teri, mushak va suyak har bir zarbaga javob beradigan 2D fizika dvigateli. Uni brauzerda oʻynash mumkin. Dvigatelni kod yozuvchi AI agentlari yozgan, har bir test esa real natijani va unga asos boʻlgan tadqiqotni koʻrsatadi."
+      content="Loyiha tavsifi: brauzerda oʻynaladigan boks oʻyini. Ikkala bokschining mushaklarini bitta AI boshqaradi, u asosan mashq qilib, bir vaqtning oʻzida 2000 dan ortiq jangda oʻrgangan. Oʻyin fizikasi jarohat tadqiqotlari bilan tekshirilgan."
     />
     <link rel="canonical" href="https://azizjonkasimov.github.io/uz/work/body-physics/" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Jarohat tadqiqotlari bilan tekshirilgan tana fizikasi dvigateli — loyiha tavsifi" />
+    <meta property="og:title" content="Oʻz fizika dvigatelimda boks tushishni oʻrgangan AI — loyiha tavsifi" />
     <meta
       property="og:description"
-      content="Fizikaga oid raqamlarni baholay olmayman. Shuning uchun har bir test real natijani va uning manbasini koʻrsatadi, men esa rasmlarni baholayman. Dvigatelni kod yozuvchi AI agentlari yozgan."
+      content="Brauzerdagi oʻyinda ikkala bokschini bitta AI boshqaradi. U asosan mashq qilib oʻrgangan, har bir yangi versiyasi esa bir xil 100 ta sinov jangini oʻtkazadi. Dasturni kod yozuvchi AI agentlari yozgan."
     />
     <meta property="og:url" content="https://azizjonkasimov.github.io/uz/work/body-physics/" />
   </head>
@@ -24,32 +24,32 @@
         <header class="case-hero container">
           <a class="back-link" href="/uz/#how-i-build">← Ish uslubim</a>
           <div class="card-meta">
-            <span class="badge badge-proto">Prototip</span>
+            <span class="badge badge-proto">Oʻynasa boʻladigan prototip</span>
             <span class="mono">Shaxsiy loyiha · kod ommaga ochiq · 2026</span>
           </div>
-          <h1>Jarohat tadqiqotlari bilan tekshirilgan tana fizikasi dvigateli</h1>
+          <h1>Oʻz fizika dvigatelimda boks tushishni oʻrgangan AI</h1>
           <p class="lead">
-            Tana zarbaga oldindan tayyorlangan animatsiyalar bilan emas, real fizika asosida javob beradigan
-            oʻyinchoq yaratmoqchi edim. Ilgari hech qachon oʻyin yaratmagan edim, shuning uchun dvigatelni kod
-            yozuvchi AI agentlarini boshqarib yaratdim. Teri, mushak va suyak har bir zarbaga javob beradi, buni esa
-            har kim brauzerda sinab koʻrishi mumkin.
+            Tana zarbaga oldindan tayyorlangan animatsiyalar bilan emas, real fizika asosida javob beradigan kichik
+            oʻyin yaratmoqchi edim. Ilgari hech qachon oʻyin yaratmagan edim, shuning uchun fizika dvigatelini kod
+            yozuvchi AI agentlarini boshqarib yaratdim. Vaqt oʻtib, u har kim brauzerda oʻynay oladigan boks oʻyiniga
+            aylandi. Ikkala bokschining mushaklarini bitta AI boshqaradi, u asosan mashq qilib oʻrgangan.
           </p>
           <dl class="glance">
             <div>
               <dt>Mening rolim</dt>
-              <dd>Maqsadlarni belgiladim va natijalarni baholadim. Kodni mening qoidalarim va tekshiruvlarim asosida kod yozuvchi agentlar yozdi, 2026-yil oktyabrdan beri esa Claude Code yozadi.</dd>
+              <dd>Maqsadlarni belgiladim, AI nima uchun ball olishini hal qildim va har bir versiyani oʻynab koʻrib baholadim. Kod yozuvchi agentlar (2026-yil oktyabrdan beri Claude Code) mening qoidalarim va tekshiruvlarim asosida kod yozdi va AI modelini oʻqitdi.</dd>
             </div>
             <div>
               <dt>Holat</dt>
-              <dd>Oʻynasa boʻladigan prototip. Brauzer versiyasi 2026-yil oktyabrdan beri ishlab turibdi, kod esa GitHub platformasida ochiq.</dd>
+              <dd>Oʻynasa boʻladigan prototip, 2026-yil oktyabrdan beri brauzerda ishlab turibdi. Kod GitHub platformasida ochiq.</dd>
             </div>
             <div>
               <dt>Texnologiyalar</dt>
-              <dd>Windows va brauzer (WebAssembly) uchun yagona kod bazasi, GitHub Pages, Claude Code</dd>
+              <dd>AI modelini oʻqitish uchun PyTorch va MuJoCo Warp, Windows va brauzer (WebAssembly) uchun yagona kod bazasi, GitHub Pages, Claude Code</dd>
             </div>
             <div>
               <dt>Koʻlam</dt>
-              <dd>Oldindan belgilangan 27 ta sinov zarbasi, har biri jarohat tadqiqotlari bilan tekshiriladi</dd>
+              <dd>AI modeli uch haftada taxminan 300 marta oʻqitildi, hammasi oʻz noutbukimda</dd>
             </div>
           </dl>
         </header>
@@ -71,13 +71,156 @@
               ishlamasdi, suyaklar esa oldindan belgilangan andozalar boʻyicha sinardi.
             </p>
             <p>
-              Iyun oxirida agentlar butun dvigatelni qaytadan yozdi. 2026-yil oktyabrda uning brauzer versiyasi paydo
-              boʻldi, tana esa oddiy manekenga aylandi.
+              Iyun oxirida agentlar butun dvigatelni qaytadan yozdi. 2026-yil oktyabrda u brauzerda ishga tushdi, men
+              esa jarohatlar real hayotdagiga mos boʻlishini soʻradim. Sekin itarish faqat koʻkarish qoldirishi, kuchli
+              zarba esa suyakni taxminan chop etilgan tadqiqotlardagidek tez-tez sindirishi kerak.
             </p>
             <p>
-              Keyin jarohatlar real hayotdagiga mos boʻlishini soʻradim. Sekin itarish faqat koʻkarish qoldirishi,
-              kuchli zarba esa suyakni taxminan chop etilgan tadqiqotlardagidek tez-tez sindirishi kerak.
+              Noyabrda u raundlar, hakam sanogʻi va kompyuter raqibi bor boks oʻyiniga aylandi. Jang oʻyini yaratish
+              yoʻlida eng kichik qadam boks edi, chunki bokschilarga qurol kerak emas.
             </p>
+            <p>
+              Dastlab bokschilarning harakatlari kodda qoʻlda yozilgan edi, ularni tomosha qilish men uchun azob edi.
+              Dekabrda buning oʻrniga harakatlarni oʻrganishni AI modeliga topshirdim.
+            </p>
+            <ul class="shots">
+              <li>
+                <a class="shot" href="/screenshots/boxing-game.jpg">
+                  <img
+                    src="/screenshots/boxing-game-thumb.jpg"
+                    srcset="/screenshots/boxing-game-thumb.jpg 480w, /screenshots/boxing-game-medium.jpg 960w, /screenshots/boxing-game.jpg 1600w"
+                    sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
+                    alt=""
+                    width="480"
+                    height="270"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="shot-caption">Boks oʻyini. Koʻk bokschiga qachon qadam tashlash va zarba berishni oʻyinchi, qizil bokschiga esa kompyuter raqib aytadi. Ikkala tanani ham AI harakatlantiradi.</span>
+                </a>
+              </li>
+            </ul>
+
+            <h2>AI boks tushishni qanday oʻrgandi</h2>
+            <p>
+              AI harakatlarni oʻzi tanlamaydi. Ularni oʻyinchi tugmalar bilan tanlaydi, ikkinchi bokschi uchun esa
+              kompyuter raqib oddiy qoidalar asosida tanlaydi. AI bu harakatlarni yiqilmasdan bajarishi kerak.
+            </p>
+            <p>
+              AI — soniyasiga 30 marta ishlaydigan bitta neyron tarmoq. U har safar ikkala tananing holatini va bosilgan
+              tugmani oʻqiydi hamda oʻz bokschisining har bir boʻgʻimiga qayerga harakatlanish kerakligini aytadi. Qolganini
+              simulyatsiya qilingan mushaklar bajaradi. Tarmoqda taxminan 240&nbsp;ming parametr bor, yaʼni u telefonda ham
+              ishlay oladigan darajada kichik.
+            </p>
+            <p>
+              U mustahkamlash orqali oʻqitish (reinforcement learning) yordamida, PPO nomli usul bilan oʻrganadi: turli
+              harakatlarni sinab koʻradi va ish berganlari uchun ball oladi. Boshga berilgan kuchli zarba ball keltiradi,
+              yiqilish esa ballni kamaytiradi. Ikkala bokschini bitta AI boshqaradi, shuning uchun u har ikkisining
+              xatolaridan oʻrganadi.
+            </p>
+            <p>
+              Dastlab u oʻyinimning ichida bir vaqtda 24 ta jangda mashq qilardi, bu esa sekin edi. Shuning uchun mashqlarni
+              MuJoCo dasturiga koʻchirdim. Bu — robototexnika tadqiqotlarida ishlatiladigan tezkor fizika simulyatori,
+              agentlar unda bokschining nusxasini yaratdi. U yerda AI noutbukimning videokartasida bir vaqtda 2048 ta jangda
+              mashq qiladi. Endi u bir daqiqada avvalgi bir soatdagidan koʻproq mashq qiladi.
+            </p>
+            <p>
+              Ikki koʻnikmani faqat sinab koʻrib topish juda qiyin edi: toʻgʻri zarba berish va yerdan turish. Shuning uchun
+              agentlar yaxshi zarbani ishlab chiqdi va faqat yerdan turishni biladigan ikkinchi AI modelini oʻqitdi. Birinchi
+              AI ikkalasiga taqlid qilib oʻrgandi, keyin esa ularni toʻliq janglarda mashq qildi.
+            </p>
+
+            <h3>Har bir versiya uchun bir xil 100 ta jang</h3>
+            <p>
+              Yangi versiya bir ishda yaxshiroq, boshqasida esa yomonroq boʻlib qolishi mumkin. Shuning uchun har bir versiya
+              bir xil 100 ta sinov jangini oʻtkazadi. Bu janglarda skript bir xil tugmalarni bir xil paytda bosadi.
+            </p>
+            <figure class="chart" aria-labelledby="chart-versions">
+              <figcaption id="chart-versions" class="chart-title">Ishga tushirilgan toʻrtta versiya bir xil 100 ta sinov jangida</figcaption>
+              <div class="chart-pair">
+                <div>
+                  <p class="chart-sub">Bokschi nokautga uchramasdan yiqilgan janglar</p>
+                  <div class="bars">
+                    <div class="bar-row">
+                      <span class="bar-label">4-dek.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 6"></span></span>
+                      <span class="bar-value">6</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">8-dek.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 91"></span></span>
+                      <span class="bar-value">91</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">14-dek.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 11"></span></span>
+                      <span class="bar-value">11</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">21-dek.</span>
+                      <span class="bar-track"><span class="bar bar-accent" style="--v: 8"></span></span>
+                      <span class="bar-value">8</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <p class="chart-sub">Boshga tekkan zarbalarning oʻrtacha tezligi</p>
+                  <div class="bars">
+                    <div class="bar-row">
+                      <span class="bar-label">4-dek.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 56"></span></span>
+                      <span class="bar-value">5,6 m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">8-dek.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 85"></span></span>
+                      <span class="bar-value">8,5 m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">14-dek.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 52"></span></span>
+                      <span class="bar-value">5,2 m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">21-dek.</span>
+                      <span class="bar-track"><span class="bar bar-accent" style="--v: 64"></span></span>
+                      <span class="bar-value">6,4 m/s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+            <p>
+              Ikkinchi versiyaning zarbalari ancha tezlashdi, lekin deyarli har bir jangda bokschi yiqilardi. Shunga
+              qaramay, u ishga tushirildi: oʻyinchi qoʻlda yozilgan harakatlarni yoki shu versiyani tanlay olardi. Uchinchisi
+              MuJoCo simulyatorida mashq qildi va yana oyoqda yaxshi turadigan boʻldi, lekin zarbalari sekin edi.
+              Toʻrtinchisi taxminan uchinchisichalik tez-tez yiqiladi, lekin zarbaga yelkasi va belining kuchini ham qoʻshadi,
+              shuning uchun bitta kuchli zarba raqibini yiqitishi mumkin. Bugun oʻyinda shu versiya ishlaydi.
+            </p>
+            <p>
+              Bokschilar hali ham juda koʻp yiqiladi. Bu son oʻyindagi har bir oʻzgarish bilan oʻzgarib turadi: soʻnggi
+              tekshiruvlarda 100 ta jangning 8–17 tasida bokschi yiqildi. Zarbadan yiqilish ham shu hisobga kiradi, nokaut
+              esa kirmaydi.
+            </p>
+
+            <h3>Toʻrtinchi versiya yoʻlidagi ikki muammo</h3>
+            <ul>
+              <li>
+                <strong>Oʻyinda mashqdagidan koʻproq yiqilish.</strong> Xuddi shu AI oʻyinimda MuJoCo simulyatoridagi
+                mashqlariga qaraganda ancha koʻp yiqilardi. Oʻynab koʻrganimda bokschilar bir oyoqda oldinga sirpanib
+                ketardi. Men AI modelidan emas, fizika dvigatelidan gumon qildim. Agentlar bir xil janglarni ikkala
+                simulyatorda oʻtkazdi va sababini topdi: qoʻlda yozilgan harakatlardan qolgan eski kod hali ham
+                bokschilarning oyoqlarini itarib turgan ekan. Bu kod oʻchirib qoʻyilgach, AI modelini qayta oʻqitmasdan ham
+                yiqilishlar taxminan uch baravar kamaydi.
+              </li>
+              <li>
+                <strong>Ball berish qoidasidagi boʻshliq.</strong> AI aniq zarba berish oʻrniga tirsagini soniyasiga 15
+                marta silkitardi. U ball berish qoidasida boʻshliq topgan, deb gumon qildim, yozib olingan harakatlari esa
+                buni tasdiqladi: raqibga tezroq yetib borgan zarba koʻproq ball keltirardi, shuning uchun shunchaki tez
+                tegib qoʻyish ham foydali edi. Agentlar bu qoidani oʻzgartirdi va AI modeliga toʻgʻri zarbani koʻrsatdi.
+                Shundan keyin uning zarbalari boshga ikki baravardan ham koʻp tegadigan boʻldi.
+              </li>
+            </ul>
 
             <h2>Oʻzgarish qanday tekshiriladi</h2>
             <figure class="flow" aria-labelledby="flow-caption">
@@ -100,7 +243,7 @@
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/list-checks.svg --></span>
                   <span class="step-name">Testlarni qayta oʻtkazish</span>
-                  <span class="step-desc">Har bir sinov zarbasi 45 marta bajariladi, har safar moʻljal va suyaklar mustahkamligi biroz oʻzgaradi.</span>
+                  <span class="step-desc">Har bir sinov zarbasi 45 marta bajariladi, har safar moʻljal va suyaklar mustahkamligi biroz oʻzgaradi. Bokschilar ham 100 ta sinov jangini oʻtkazadi.</span>
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/book.svg --></span>
@@ -109,51 +252,34 @@
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/image.svg --></span>
-                  <span class="step-name">Rasmlarni baholayman</span>
-                  <span class="step-desc">Agent menga haqiqiy ilovadan olingan skrinshotlarni koʻrsatadi. Shundan keyin oʻzgarish saytga joylanadi.</span>
+                  <span class="step-name">Videolarni baholayman</span>
+                  <span class="step-desc">Agent menga haqiqiy oʻyindan olingan rasm va videolarni koʻrsatadi. Shundan keyin oʻzgarish saytga joylanadi.</span>
                 </li>
               </ol>
               <ul class="sidecars">
                 <li><strong>Brauzer va kompyuter</strong>Brauzer Windows ilovasi bilan aynan bir xil natija berishi shart</li>
-                <li><strong>Haqiqiy oʻlchamlar</strong>Tana — boʻyi 1,75&nbsp;m boʻlgan katta yoshli odam, bolgʻa va beysbol tayogʻining ogʻirligi esa haqiqiy</li>
+                <li><strong>Haqiqiy oʻlchamlar</strong>Har bir bokschi — boʻyi 1,75&nbsp;m boʻlgan katta yoshli odam, bolgʻa va beysbol tayogʻining ogʻirligi esa haqiqiy</li>
                 <li><strong>Tovush</strong>Har bir zarba va sinish tovushi fizikada nima yuz berganidan yaratiladi, yozib olingan tovushlar ishlatilmaydi</li>
               </ul>
               <figcaption id="flow-caption">
-                Bitta oʻzgarishning yoʻli: shikoyatimdan to saytga joylanguncha. Agentlar uchun yozilgan qoidalar har bir
-                tekshiruvdan oʻtishni talab qiladi.
+                Bitta oʻzgarishning yoʻli: shikoyatimdan to saytga joylanguncha. Avval qaysi tekshiruvlardan oʻtish
+                kerakligini agentlarga yozma qoidalar aytadi.
               </figcaption>
             </figure>
-            <ul class="shots">
-              <li>
-                <a class="shot" href="/screenshots/body-physics-app.jpg">
-                  <img
-                    src="/screenshots/body-physics-app-thumb.jpg"
-                    srcset="/screenshots/body-physics-app-thumb.jpg 480w, /screenshots/body-physics-app-medium.jpg 960w, /screenshots/body-physics-app.jpg 1280w"
-                    sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
-                    alt=""
-                    width="480"
-                    height="270"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="shot-caption">Oʻyin: qoʻlda katta bolgʻa, boshqaruv tugmalari esa ekranning pastida</span>
-                </a>
-              </li>
-            </ul>
             <ul class="shots">
               <li>
                 <a class="shot" href="/screenshots/body-physics-layers.jpg">
                   <img
                     src="/screenshots/body-physics-layers-thumb.jpg"
-                    srcset="/screenshots/body-physics-layers-thumb.jpg 480w, /screenshots/body-physics-layers-medium.jpg 960w, /screenshots/body-physics-layers.jpg 998w"
+                    srcset="/screenshots/body-physics-layers-thumb.jpg 480w, /screenshots/body-physics-layers-medium.jpg 960w, /screenshots/body-physics-layers.jpg 1124w"
                     sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
                     alt=""
                     width="480"
-                    height="385"
+                    height="384"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="shot-caption">Tana oʻyinchilar koʻradigan holatda va faqat tekshirish uchun ishlatiladigan shaffof koʻrinishda: mushak toʻri va uning ostidagi suyaklar</span>
+                  <span class="shot-caption">Tana oʻyinchilar koʻradigan holatda va faqat tekshirish uchun ishlatiladigan shaffof koʻrinishda: teri ostidagi mushaklar va suyaklar koʻrinib turadi</span>
                 </a>
               </li>
             </ul>
@@ -162,32 +288,35 @@
                 <a class="shot" href="/screenshots/body-physics-bruise.jpg">
                   <img
                     src="/screenshots/body-physics-bruise-thumb.jpg"
-                    srcset="/screenshots/body-physics-bruise-thumb.jpg 480w, /screenshots/body-physics-bruise-medium.jpg 960w, /screenshots/body-physics-bruise.jpg 1048w"
+                    srcset="/screenshots/body-physics-bruise-thumb.jpg 480w, /screenshots/body-physics-bruise-medium.jpg 960w, /screenshots/body-physics-bruise.jpg 1044w"
                     sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
                     alt=""
                     width="480"
-                    height="339"
+                    height="294"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="shot-caption">Qoʻlning yuqori qismiga katta bolgʻa bilan oʻrtacha kuchli zarba berilgach, teri darhol qizaradi (chapda). 17&nbsp;daqiqadan soʻng koʻkarish haqiqiy koʻkarish kabi toʻliq paydo boʻladi (oʻngda). Suyak sinmadi.</span>
+                  <span class="shot-caption">Gavdaning orqa tomoniga katta bolgʻa bilan oʻrtacha kuchli zarba berilgach, teri darhol qizaradi (chapda). Simulyatsiyada 17&nbsp;daqiqa oʻtgach, koʻkarish toʻliq paydo boʻladi (oʻngda). Suyak sinmadi.</span>
                 </a>
               </li>
             </ul>
 
             <h2>Sinab koʻring</h2>
             <p>
-              Oʻyin brauzerda, jumladan telefonda ham ishlaydi, hech narsa oʻrnatish kerak emas. Unda simulyatsiya
-              qilingan jarohatlar va qon ham koʻrsatiladi.
+              Oʻyin brauzerda, jumladan telefonda ham ishlaydi, hech narsa oʻrnatish kerak emas. Kompyuterga yoki
+              doʻstingizga qarshi boks tushishingiz mumkin. Doʻstingiz bilan bitta klaviaturada, geympadlar bilan yoki
+              ikkita telefonda oʻynaysiz. Sinov maydonchasida esa katta bolgʻa, beysbol tayogʻi va pichoqni bitta bokschida
+              sinab koʻrasiz. Ikkalasida ham simulyatsiya qilingan jarohatlar, jumladan qon koʻrsatiladi.
             </p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/">Brauzeringizda oʻynang</a>
+              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/fight/">Boks oʻyinini oʻynang</a>
+              <a class="btn" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/">Sinov maydonchasini oching</a>
             </div>
-            <a class="video-card" href="https://www.youtube.com/watch?v=YSuN8D9t4ZI">
+            <a class="video-card" href="https://www.youtube.com/watch?v=A0crxeqfIg4">
               <span class="video-play" aria-hidden="true"><!-- include: partials/icons/play.svg --></span>
               <span class="video-text">
-                <strong>YouTube platformasida yangilanish haqidagi 4 daqiqalik videoni tomosha qiling</strong>
-                <span>2026-yil oktyabrdagi versiya: katta bolgʻa avval qoʻlni koʻkartiradi, keyin uni sindiradi.</span>
+                <strong>YouTube platformasida 42 soniyalik videoni tomosha qiling</strong>
+                <span>AI yerdan turishni qanday oʻrgangani haqida.</span>
               </span>
             </a>
 
@@ -195,14 +324,16 @@
             <ul>
               <li>
                 <strong>Testlar real natijalarni aytadi.</strong> Men shifokor ham, fizik ham emasman, shuning uchun
-                raqamning oʻzi menga kam narsa aytadi. Har bir test haqiqiy odam bilan nima sodir boʻlishini va bu qaysi
-                tadqiqotdan olinganini koʻrsatadi. Masalan, sekin itarish hech qachon suyakni sindirmaydi, pichoq esa hech
-                qachon qoʻl yoki oyoq suyagini sindirmaydi.
+                raqamning oʻzi menga kam narsa aytadi. Har bir jarohat testi haqiqiy odam bilan nima sodir boʻlishini va
+                bu qaysi tadqiqotdan olinganini koʻrsatadi. Masalan, sekin itarish hech qachon suyakni sindirmaydi, pichoq
+                esa hech qachon qoʻl yoki oyoq suyagini sindirmaydi.
               </li>
               <li>
                 <strong>Haqiqiy zarbalar har xil boʻladi.</strong> Har bir sinov zarbasi 45 marta bajariladi: moʻljal
-                biroz suriladi, suyaklar esa zaifroq yoki mustahkamroq qilinadi. Hayotda “baʼzan” uchraydigan jarohat
-                hamma urinishlarda emas, faqat ayrimlarida yuz berishi kerak.
+                biroz suriladi, suyaklar esa zaifroq yoki mustahkamroq qilinadi. Tadqiqotlarda koʻpincha aniq foiz
+                boʻlmaydi, shuning uchun har bir tekshiruv bitta soʻzga tayanadi: hech qachon, kamdan-kam, baʼzan, odatda
+                yoki har doim. Hayotda “baʼzan” uchraydigan jarohat hamma urinishlarda emas, faqat ayrimlarida yuz berishi
+                kerak.
               </li>
             </ul>
             <figure class="viz viz-wide sweep" aria-labelledby="sweep-title">
@@ -225,18 +356,23 @@
               </div>
               <div class="viz-side">
                 <ol class="viz-steps">
-                  <li><strong>Koʻp moʻljal.</strong> Zarba qayta-qayta bajariladi, moʻljal esa qoʻl boʻylab va unga koʻndalang biroz suriladi. Har bir kvadrat bitta urinish.</li>
-                  <li><strong>Zaifroq va mustahkamroq suyaklar.</strong> Xuddi shu moʻljallar suyaklar biroz zaifroq va biroz mustahkamroq boʻlganda ham bajariladi, chunki odamlarning suyaklari har xil. Jami 45 ta urinish boʻladi.</li>
-                  <li><strong>Sanash, keyin solishtirish.</strong> Tadqiqotga koʻra, bu zarba suyakni baʼzan sindiradi. Demak, suyak 45 ta urinishning ayrimlarida sinishi kerak, lekin hammasida emas. Bu yerda u 16 tasida sindi, shuning uchun test oʻtdi.</li>
+                  <li><strong>Koʻplab kichik siljishlar.</strong> Zarba qayta-qayta bajariladi, har safar u oʻz yoʻli boʻylab va yon tomonlarga biroz suriladi. Har bir kvadrat bitta urinish.</li>
+                  <li><strong>Zaifroq va mustahkamroq suyaklar.</strong> Xuddi shu zarbalar suyaklar biroz zaifroq va biroz mustahkamroq boʻlganda ham bajariladi, chunki odamlarning suyaklari har xil. Jami 45 ta urinish boʻladi.</li>
+                  <li><strong>Sanash, keyin solishtirish.</strong> Tadqiqotga koʻra, bu zarba suyakni baʼzan sindiradi. Demak, suyak 45 ta urinishning ayrimlarida sinishi kerak, lekin hammasida emas. Bu yerda u 9 tasida sindi, shuning uchun test oʻtdi.</li>
                 </ol>
-                <p class="viz-note">Shartli tasvir: 45 ta urinish haqiqiy testlardagidek tuzilgan, ammo natijalar toʻqima.</p>
+                <p class="viz-note">Bitta testning 2026-yil dekabrdagi haqiqiy natijalari: koʻtarilgan bilakka katta bolgʻa bilan soniyasiga taxminan 3 metr tezlikda zarba berilgan.</p>
               </div>
             </figure>
             <ul>
               <li>
-                <strong>Raqamlar emas, rasmlar.</strong> Ilova skrinshotlar va kadrlar ketma-ketligini oʻzi saqlay
-                oladi. Koʻrinishdagi har bir oʻzgarishni shular orqali baholayman, testlar sezmagan muammo esa yangi
-                testga aylanadi.
+                <strong>Kompyuter halol oʻynaydi.</strong> Kompyuter raqib faqat oʻyinchi ham koʻra oladigan narsani biladi,
+                oʻyinchi qaysi tugmani bosganini esa hech qachon bilmaydi. U ham odam kabi biroz kechikib javob qaytaradi.
+                Zarba shunchalik tezki, unga hech kim ulgurib javob qaytara olmaydi. Shuning uchun kompyuter zarbadan oldin
+                tashlanadigan qadamni kuzatib turadi.
+              </li>
+              <li>
+                <strong>Raqamlar emas, videolar.</strong> Oʻyin oʻzi rasmga olib, video yoza oladi. Koʻrinishdagi
+                har bir oʻzgarishni shular orqali baholayman, testlar sezmagan muammo esa yangi testga aylanadi.
               </li>
               <li>
                 <strong>Brauzer kompyuterdagi ilova bilan bir xil ishlashi shart.</strong> Skript har bir testni Windows
@@ -245,33 +381,38 @@
                 matematik funksiya edi. Ular uni almashtirdi.
               </li>
               <li>
-                <strong>Avval boshqalardan oʻrganish, keyin oʻlchash.</strong> Pichoq kesiklarining ochilish usuli ochiq
-                kodli Rapier fizika dvigatelidan olingan. Qonning teri boʻylab oqib tushish usuli esa Overgrowth
-                oʻyinidan olingan. Butun simulyatsiyani Rapier dvigateliga oʻtkazib koʻrdim: u tezroq ishladi, lekin
-                kamroq testdan oʻtdi. Shuning uchun oʻz dvigatelimni saqlab qoldim.
+                <strong>Avval boshqalardan oʻrganish, keyin oʻlchash.</strong> Yirtilgan teri uchun qoʻllangan usul ochiq kodli
+                Rapier fizika dvigatelidan, teridagi qon uchun qoʻllangani esa Overgrowth oʻyinidan olingan. Butun simulyatsiyani
+                Rapier dvigateliga oʻtkazib koʻrdim: u tezroq ishladi, lekin kamroq testdan oʻtdi. Shuning uchun oʻz
+                dvigatelimni saqlab qoldim.
               </li>
             </ul>
 
             <h2>Holat</h2>
             <ul class="metric-grid">
-              <li><span class="num">27</span><span class="lbl">sinov zarbasi, har bir oʻzgarishdan keyin qayta bajariladi</span></li>
-              <li><span class="num">45</span><span class="lbl">urinish har bir zarba uchun, moʻljal va suyaklar har safar boshqacha</span></li>
+              <li><span class="num">100</span><span class="lbl">sinov jangi, har bir yangi versiya ishga tushirilishidan oldin ularni oʻtkazadi</span></li>
+              <li><span class="num">61/63</span><span class="lbl">tadqiqotlarga mos kelgan jarohat tekshiruvlari, 2026-yil dekabrda</span></li>
               <li><span class="num">60</span><span class="lbl">fizika qadami soniyasiga, sayt mehmonining oʻz qurilmasida</span></li>
             </ul>
             <p>
-              2026-yil oktyabr holatiga koʻra, deyarli har bir jarohat taxminan tadqiqotlarda aytilganidek tez-tez yuz
-              beradi. Test hisobotida dvigatel hali oʻta olmaydigan tekshiruvlar sanab oʻtilgan. Masalan, yelkaga
-              yuqoridan tushirilgan beysbol tayogʻi hech qachon oʻmrov suyagini sindirmaydi, holbuki real hayotda oʻmrov
-              suyagi odatda sinadi.
+              Test hisobotida dvigatel hali oʻta olmaydigan ikkita tekshiruv koʻrsatilgan. Ikkalasining sababi
+              bitta: bokschining qorni haddan tashqari ichga botadi. Shuning uchun qoringa tekkan kuchli musht koʻpincha
+              terini yirtib yuboradi, real hayotda esa faqat koʻkarish qolardi.
             </p>
             <p>
-              Kod, testlar va ular asoslangan tadqiqotlar
-              <a href="https://github.com/AzizjonKasimov/realistic-human-body-deformation-physics">GitHub</a> platformasida ochiq.
+              AI hali koʻp narsani oʻrganishi kerak. U qadam tashlay oladi, zarba bera oladi va yerdan tura oladi, lekin
+              zarbani toʻsishni ham, engashib undan qochishni ham bilmaydi. Zarba tugmalarini juda tez bosadigan oʻyinchi
+              esa har qanday raqibni yengadi.
+            </p>
+            <p>
+              Kod, testlar va ular asoslangan tadqiqotlar GitHub platformasida ochiq:
+              <a href="https://github.com/AzizjonKasimov/realistic-human-body-deformation-physics">fizika dvigateli</a> va
+              <a href="https://github.com/AzizjonKasimov/realistic-physics-fight">boks oʻyini</a>.
             </p>
 
             <p class="callout">
-              Bitta koʻkarishdan tashqari, bu sahifadagi rasmlar tanani hech qanday zarbadan oldingi holatda koʻrsatadi. Oʻyinning oʻzida esa
-              simulyatsiya qilingan jarohatlar va qon ham koʻrsatiladi.
+              Bitta koʻkarishdan tashqari, bu sahifadagi rasmlarda jarohat yoʻq. Oʻyinda va sinov maydonchasida esa
+              simulyatsiya qilingan jarohatlar, jumladan qon koʻrsatiladi.
             </p>
           </div>
 

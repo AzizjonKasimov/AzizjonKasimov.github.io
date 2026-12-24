@@ -791,6 +791,15 @@
     --bar-at: 600ms;
   }
 
+  /* With more than two rows, each one waits for the row above it. */
+  .motion .chart .bar-row:nth-child(3) {
+    --bar-at: 1000ms;
+  }
+
+  .motion .chart .bar-row:nth-child(4) {
+    --bar-at: 1400ms;
+  }
+
   /* A threshold line is there before the bars grow, so they are seen to cross it or stop short. */
   .motion .chart .bar-line {
     animation: fade-in 400ms ease 100ms backwards;

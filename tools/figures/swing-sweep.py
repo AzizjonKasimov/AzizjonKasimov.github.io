@@ -1,6 +1,7 @@
 # Writes partials/figures/swing-sweep.svg and -narrow.svg: one test swing run 45 ways, as the
-# engine's sweep runs it (5 aims along the limb x 3 across, for bones a little weaker, as tuned,
-# and a little stronger), with made-up results tallied against the study's "sometimes".
+# engine's sweep runs it (moved to 5 places along the swing's path x 3 across it, for bones a
+# little weaker, as tuned, and a little stronger), with the real results tallied against the
+# study's "sometimes".
 # The three blocks sit under three equal columns of HTML headings (.viz-heads), so their centres
 # are at 1/6, 3/6 and 5/6 of the width. The middle block (bones as tuned) plays first, then the
 # weaker and stronger blocks together, as the steps tell it.
@@ -13,18 +14,21 @@ def f(v):
     return f"{v:.2f}".rstrip("0").rstrip(".")
 
 
-COLS, ROWS = 5, 3  # aims along the limb, aims across it
+COLS, ROWS = 5, 3  # places along the swing's path, places across it
 WEAKER, TUNED, STRONGER = 0, 1, 2
+
+# The engine's own results for its scenario boxer_hammer_slowly_on_the_guard (a sledgehammer at about
+# 3 m/s on a boxer's raised forearms) in the sweep of its v0.30.2, 2026-12-24 (strike_sweep.csv,
+# bone_fractures > 0): one string for each row across the path, "x" where the bone broke.
+RESULTS = {
+    WEAKER: (".xx..", ".xxx.", "..xx."),
+    TUNED: (".....", ".x...", "..x.."),
+    STRONGER: (".....", ".....", "....."),
+}
 
 
 def broke(block, i, j):
-    """Made-up results: a blow near the middle breaks the bone more often, weaker bones more."""
-    d = abs(i - 2)
-    if block == WEAKER:
-        return d <= 1
-    if block == TUNED:
-        return (d <= 1 and j == 1) or d == 0
-    return d <= 1 and j == 1 and i != 3
+    return RESULTS[block][j][i] == "x"
 
 
 RUN0, RUN_STEP, PAUSE = 450, 45, 120  # first run, gap between runs, pause before step 2 (ms)

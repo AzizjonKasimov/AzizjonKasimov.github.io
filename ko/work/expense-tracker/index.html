@@ -5,14 +5,14 @@
     <title>은행 거래내역을 불러오는 AI 가계부 — Azizjon Kasimov</title>
     <meta
       name="description"
-      content="프로젝트 사례: 제가 매일 쓰는 Android 가계부 앱입니다. 코드가 은행 Excel 파일에서 금액과 날짜를 하나하나 읽고, AI가 카테고리를 고르며, 저장하기 전에 제가 모든 행을 확인합니다."
+      content="프로젝트 사례: 제 돈을 관리하는 데 쓰는 Android 가계부 앱입니다. 코드가 은행 Excel 파일에서 금액과 날짜를 하나하나 읽고, AI가 카테고리를 고르며, 저장하기 전에 제가 모든 행을 확인합니다."
     />
     <link rel="canonical" href="https://azizjonkasimov.github.io/ko/work/expense-tracker/" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="은행 거래내역을 불러오는 AI 가계부 — 프로젝트 사례" />
     <meta
       property="og:description"
-      content="숫자는 코드가 읽고, 카테고리는 AI가 고르며, 모든 행은 제가 확인합니다. 매일 쓰는 개인 앱이며, 데모 영상도 있습니다."
+      content="숫자는 코드가 읽고, 카테고리는 AI가 고르며, 모든 행은 제가 확인합니다. 꾸준히 쓰는 개인 앱이며, 누구나 브라우저에서 데모를 써 볼 수 있습니다."
     />
     <meta property="og:url" content="https://azizjonkasimov.github.io/ko/work/expense-tracker/" />
   </head>
@@ -24,7 +24,7 @@
         <header class="case-hero container">
           <a class="back-link" href="/ko/#how-i-build">← 개발 방식</a>
           <div class="card-meta">
-            <span class="badge badge-prod">매일 사용 중</span>
+            <span class="badge badge-prod">꾸준히 사용 중</span>
             <span class="mono">개인 프로젝트 · 2026</span>
           </div>
           <h1>은행 거래내역을 불러오는 AI 가계부</h1>
@@ -39,7 +39,7 @@
             </div>
             <div>
               <dt>상태</dt>
-              <dd>2026년 4월부터 매일 쓰고 있습니다. 코드는 비공개라서, 샘플 데이터로 찍은 데모 영상으로 작동 모습을 보여 드립니다.</dd>
+              <dd>2026년 4월부터 쓰고 있습니다. 코드는 비공개지만, 누구나 브라우저에서 데모를 써 볼 수 있습니다.</dd>
             </div>
             <div>
               <dt>기술 스택</dt>
@@ -47,7 +47,7 @@
             </div>
             <div>
               <dt>규모</dt>
-              <dd>2년 동안 쌓인 거래 약 1,000건입니다. 예전 앱에서 옮겨 온 기록도 포함됩니다.</dd>
+              <dd>2년 동안 쌓인 거래가 1,800건이 넘습니다. 예전 앱에서 옮겨 온 기록도 포함됩니다.</dd>
             </div>
           </dl>
         </header>
@@ -96,7 +96,7 @@
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/list-checks.svg --></span>
                   <span class="step-name">행마다 직접 확인</span>
-                  <span class="step-desc">누가 냈는지 I Pay Full, Half, She Pays 중 하나로 표시합니다. 어느 항목이든 고칠 수 있고, 행을 건너뛸 수도 있습니다.</span>
+                  <span class="step-desc">누가 냈는지 I Pay Full, Half, She Pays 중 하나로 표시합니다. 행을 고치거나 건너뛸 수도 있습니다.</span>
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/send.svg --></span>
@@ -141,19 +141,21 @@
                   <code lang="ko">2026-09-23 11:52 - 쿠팡(쿠페이)_KCP — A4 복사용지 500매 [Printing &amp; scanning] - 6,400 KRW (total: 12,800 KRW)</code>
                 </li>
               </ol>
-              <figcaption id="trace-caption">단계를 보여 주기 위해 앱의 샘플 데이터에서 가져온 가상의 행입니다.</figcaption>
+              <figcaption id="trace-caption">단계를 보여 주기 위해 만든 가상의 행입니다.</figcaption>
             </figure>
 
             <h2>설계 결정</h2>
             <ul>
               <li>
-                <strong>숫자는 코드가 다룹니다.</strong> 한번은 AI가 계좌 잔액을 수입으로 읽었습니다. 이제는 코드가 모든 금액과 날짜를
-                읽고, 금액의 부호가 그 행이 수입인지 지출인지를 정합니다. AI는 카테고리만 고르므로 합계를 바꿀 수 없습니다.
+                <strong>숫자는 코드가 다룹니다.</strong> 한번은 AI가 계좌 잔액을 수입으로 읽었습니다. 이제는 코드가 은행 파일의 모든
+                금액과 날짜를 읽고, 금액의 부호가 그 행이 수입인지 지출인지를 정합니다. AI는 카테고리만 고르므로 합계를 바꿀 수
+                없습니다.
               </li>
               <li>
                 <strong>더 좋은 프롬프트보다 더 좋은 입력이 낫습니다.</strong> 거래내역에서 Coupang 결제는 모두 거의 똑같아 보여서, 어떤
                 프롬프트로도 제대로 분류할 수 없었습니다. 결제마다 주문 메일을 짝지어 주자 AI가 실제 상품명을 알게 되었습니다. 영수증은
-                합계가 결제 금액과 같고, 메일이 결제 시각 기준 2시간 안에 도착했을 때만 인정됩니다.
+                합계가 결제 금액과 같고, 메일이 결제 시각 기준 2시간 안에 도착했을 때만 인정됩니다. AI는 제가 이체할 때 적은 “치과
+                치료” 같은 메모도 읽습니다.
               </li>
             </ul>
             <figure class="viz viz-wide receipts" aria-labelledby="receipts-title">
@@ -194,24 +196,32 @@
               </li>
               <li>
                 <strong>결정은 실제 데이터에서 나옵니다.</strong> 예전에는 환불이 수입으로 잡혔습니다. 제 거래내역에서는 Coupang 환불
-                17건 중 10건이 이전 결제 한 건과 정확히 일치했습니다. 그래서 이제 앱은 이런 환불을 해당 구매에서 스스로 빼고, 나머지는
-                제가 직접 맞추도록 남겨 둡니다.
+                17건 중 10건이 이전 결제 한 건과 정확히 일치했습니다. 그래서 이제 앱은 이런 환불을 해당 구매에서 스스로 뺍니다. 부분
+                환불은 그 가격의 상품이 적힌 영수증이 하나뿐일 때 해당 주문에서 뺍니다. 나머지는 제가 직접 맞춥니다.
               </li>
               <li>
-                <strong>기본값은 비공개입니다.</strong> 데이터는 휴대폰에 저장됩니다. 불러오기를 할 때는 거래내역 텍스트만 제 게이트웨이를
-                거쳐 AI로 갑니다. 백업은 비공개 GitHub 저장소로 가며, 비밀번호나 토큰은 절대 들어가지 않습니다.
+                <strong>기본값은 비공개입니다.</strong> 데이터는 휴대폰에 저장됩니다. 불러오기를 할 때는 거래내역 텍스트와 영수증에서
+                찾은 상품명만 제 게이트웨이를 거쳐 AI로 갑니다. 백업은 비공개 GitHub 저장소로 가며, 비밀번호나 토큰은 절대 들어가지
+                않습니다.
               </li>
             </ul>
 
-            <h2>작동하는 모습</h2>
+            <h2>직접 써 보기</h2>
+            <p>
+              데모는 휴대폰이나 컴퓨터의 브라우저에서 앱의 복사본을 실행합니다. 샘플 데이터만 보여 주고, AI의 답변은 미리 저장해 둔
+              것입니다. 그래서 데모에서 무엇을 하든 AI로 전송되지 않습니다.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/expenses-demo/">브라우저에서 데모 써 보기</a>
+            </div>
             <a class="video-card" href="https://www.youtube.com/watch?v=8pA2G70gYdI">
               <span class="video-play" aria-hidden="true"><!-- include: partials/icons/play.svg --></span>
               <span class="video-text">
                 <strong>YouTube에서 12분 데모 영상 보기</strong>
-                <span>영상은 샘플 데이터만 쓰는 데모 모드로 앱을 보여 줍니다.</span>
+                <span>제가 Android 앱을 샘플 데이터만 쓰는 데모 모드로 차근차근 보여 드립니다.</span>
               </span>
             </a>
-            <p class="shots-note">앱의 데모 모드에서 찍은 스크린샷입니다. 데모 모드는 샘플 데이터만 보여 줍니다.</p>
+            <p class="shots-note">데모에서 찍은 스크린샷입니다. 데모는 샘플 데이터만 보여 줍니다.</p>
             <ul class="shots shots-phone">
               <li>
                 <a class="shot" href="/screenshots/expenses-review.jpg">
@@ -263,14 +273,13 @@
             <h2>결과</h2>
             <ul class="metric-grid">
               <li><span class="num">40~100시간</span><span class="lbl">제가 추정한 연간 절약 시간</span></li>
-              <li><span class="num">약 1,000건</span><span class="lbl">2년 치 내역에 걸쳐 기록한 거래</span></li>
-              <li><span class="num">매일</span><span class="lbl">2026년 4월부터 사용 중</span></li>
+              <li><span class="num">1,800건 이상</span><span class="lbl">2년 치 내역에 걸쳐 기록한 거래</span></li>
+              <li><span class="num">5~10분</span><span class="lbl">불러오기 한 번에 걸리는 시간. 손으로 할 때는 30~60분이 걸렸습니다</span></li>
             </ul>
-            <p>예전에는 가계부를 한 번 정리하는 데 30~60분이 걸렸습니다. 이제는 불러오기 한 번에 5~10분이면 됩니다.</p>
             <p>카테고리별 지출을 보게 된 것도 돈을 아끼는 데 도움이 되었습니다.</p>
 
             <p class="callout">
-              앱의 코드는 비공개입니다. 영상과 스크린샷은 샘플 데이터로 돌아가는 데모 모드를 보여 줍니다.
+              앱의 코드는 비공개입니다. 데모, 영상, 스크린샷은 샘플 데이터만 보여 줍니다.
             </p>
           </div>
 
@@ -281,7 +290,7 @@
             </a>
             <a class="next" href="/ko/work/body-physics/">
               <span class="dir">다음 →</span>
-              <span class="ttl">부상 연구로 검증한 인체 물리 엔진</span>
+              <span class="ttl">제 물리 엔진에서 복싱하는 법을 배운 AI</span>
             </a>
           </nav>
 

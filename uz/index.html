@@ -40,9 +40,9 @@
               konveyerlari va MLOps.
             </p>
             <p class="sub">
-              2 yildan ortiq vaqtdan beri AI/ML tizimlarini yarataman va yuritaman. Soʻnggi ish joyimda, ishlatilgan
-              avtoehtiyot qismlar sotadigan onlayn doʻkonda, yagona AI/ML muhandisi edim. Undan oldin qayta tiklanuvchi
-              energetika kompaniyasida AI jamoasiga rahbarlik qilganman.
+              2 yildan ortiq vaqtdan beri AI/ML tizimlarini yarataman va yuritaman. Qayta tiklanuvchi energetika
+              kompaniyasida AI jamoasiga rahbarlik qildim, keyin 2026-yil iyulgacha ishlatilgan avtoehtiyot qismlar
+              onlayn doʻkonida yagona AI/ML muhandisi edim. Hozir oʻz brauzer oʻyinimda AI modeliga boks oʻrgatyapman.
             </p>
             <p class="availability">
               Daejeonda (Janubiy Koreya) yashayman va avvalo Janubiy Koreyada AI/ML muhandisi lavozimlarini izlayapman.
@@ -250,7 +250,7 @@
             2026-yil apreldan beri dasturlarning koʻp qismini Claude Code va Codex kod yozuvchi agentlarini boshqarib
             yozaman. Agentlar tez ishlaydi. Men ularning atrofiga qoʻygan qoidalar, loyiha qaydlari va tekshiruvlar esa
             ishni ishonchli qiladi. <span class="wide-only">Natijani oʻzim ishlatadigan ilova va har kim oʻynay oladigan
-            fizika dvigateli koʻrsatadi.</span>
+            boks oʻyini koʻrsatadi.</span>
           </p>
         </div>
 
@@ -258,7 +258,7 @@
           <article class="card card-link">
             <div class="card-art" aria-hidden="true"><!-- include: partials/art/expense-tracker.svg --></div>
             <div class="card-meta">
-              <span class="badge badge-prod">Kundalik foydalanishda</span>
+              <span class="badge badge-prod">Muntazam foydalanishda</span>
               <span class="mono">Shaxsiy loyiha · 2026</span>
             </div>
             <h3><a href="/uz/work/expense-tracker/">Bank koʻchirmasini import qiladigan AI xarajatlar ilovasi</a></h3>
@@ -282,20 +282,24 @@
           <article class="card card-link">
             <div class="card-art" aria-hidden="true"><!-- include: partials/art/body-physics.svg --></div>
             <div class="card-meta">
-              <span class="badge badge-proto">Prototip</span>
+              <span class="badge badge-proto">Oʻynasa boʻladigan prototip</span>
               <span class="mono">Shaxsiy loyiha · kod ommaga ochiq · 2026</span>
             </div>
-            <h3><a href="/uz/work/body-physics/">Jarohat tadqiqotlari bilan tekshirilgan tana fizikasi dvigateli</a></h3>
+            <h3><a href="/uz/work/body-physics/">Oʻz fizika dvigatelimda boks tushishni oʻrgangan AI</a></h3>
             <p>
-              Teri, mushak va suyak har bir zarbaga real fizika asosida javob beradi, hammasi brauzerning oʻzida
-              ishlaydi. <span class="wide-only">Fizikaga oid raqamlarni baholay olmayman, shuning uchun har bir test
-              real natijani va unga asos boʻlgan tadqiqotni koʻrsatadi.</span>
+              Brauzerning oʻzida kompyuterga qarshi boks tushasiz. Ikkala bokschining mushaklarini bitta AI boshqaradi, u
+              asosan mashq qilib oʻrgangan. <span class="wide-only">U noutbukimda bir vaqtning oʻzida 2000 dan ortiq jangda
+              mashq qilgan. Oʻyinda oldindan yozib olingan animatsiyalar yoʻq.</span>
             </p>
-            <p class="result wide-only">Har bir oʻzgarish saytga joylanishidan oldin barcha sinov zarbalari 45 xil variantda qayta bajariladi.</p>
+            <p class="result wide-only">
+              Har bir yangi versiya bir xil 100 ta sinov jangini oʻtkazadi. Ikkinchi versiyada ularning 91 tasida bokschi
+              yiqilib tushgan. Hozir bunday janglar 20 tadan kam.
+            </p>
             <ul class="tags" aria-label="Texnologiyalar">
-              <li>Physics simulation</li>
+              <li>Reinforcement learning</li>
+              <li>PyTorch</li>
+              <li>MuJoCo</li>
               <li>WebAssembly</li>
-              <li>Test automation</li>
               <li>Claude Code</li>
             </ul>
             <span class="card-cta" aria-hidden="true">Batafsil oʻqish <span>→</span></span>
@@ -309,14 +313,15 @@
               <div class="card-meta"><span class="mono">Yopiq repozitoriy · 2026</span></div>
               <h3>Kod yozuvchi agentlar uchun umumiy qoidalar</h3>
               <p>
-                Qoidalar va loyiha qaydlarining yagona markaziy toʻplamini yuritaman, uni 19 ta loyiha yuklaydi: 9 tasi
-                ishda, 10 tasi shaxsiy. Claude Code va Codex bir xil standartlarni oʻqiydi va avvalgi sessiyalar
-                kontekstini davom ettiradi. Qoidalarni yuklay olmagan agent toʻxtashi va soʻrashi shart.
+                Qoidalar va loyiha qaydlarining yagona markaziy toʻplamini yuritaman, uni barcha loyihalarim yuklaydi.
+                Claude Code va Codex bir xil standartlarni oʻqiydi va avvalgi sessiyalar kontekstini davom ettiradi.
+                Qoidalarni yuklay olmagan agent toʻxtashi va buni menga aytishi shart.
               </p>
               <p>
-                Qoidalar agentlarni oʻzgarishlarni kichik qilishga, hujjatlarni yangilashga hamda maxfiy kalitlarni hech
-                qachon oʻqimaslikka va ishchi (production) maʼlumotlar bazalariga tegmaslikka majbur qiladi. Vazifa faqat
-                real end-to-end tekshiruv oʻtgandan keyingina bajarilgan hisoblanadi.
+                Koʻpincha bir vaqtda bir nechta agentni ishlataman, qoidalar esa agentlar bir-birining ishini oʻchirib
+                yuborishiga yoʻl qoʻymaydi. Agentlar oʻzgarishlarni kichik qilishi, hujjatlarni yangilashi, maxfiy
+                kalitlarni hech qachon oʻqimasligi va ishchi (production) maʼlumotlar bazasini oʻzgartirmasligi shart.
+                Ishlab turgan tizimga kiritilgan oʻzgarish faqat real end-to-end tekshiruvdan keyingina tayyor hisoblanadi.
               </p>
             </article>
 
@@ -324,9 +329,9 @@
               <div class="card-meta"><span class="mono">Yopiq repozitoriy · 2026</span></div>
               <h3>Shaxsiy AI shlyuzi</h3>
               <p>
-                Claude asosida ishlaydigan kichik xizmat: u barcha ilovalarimga yagona AI kirish nuqtasini beradi. U
-                OpenAI uslubidagi soʻrovlarni qabul qiladi, shuning uchun mavjud mijoz dasturlar oʻzgarishsiz
-                ishlayveradi. Javobni esa JSON Schema formatiga mos qilib qaytaradi.
+                Claude asosida ishlaydigan kichik xizmat: u ilovalarimga yagona AI kirish nuqtasini beradi. U OpenAI
+                uslubidagi soʻrovlarni qabul qiladi, shuning uchun mavjud mijoz dasturlarning koʻpi oʻzgarishsiz
+                ishlayveradi. Ilova JSON Schema yuborsa, javob shu sxemaga mos boʻladi.
               </p>
               <p>
                 Shuningdek, u agent siklini ham yurita oladi: model qaysi vositani chaqirishni hal qiladi, vositani esa
@@ -339,9 +344,11 @@
               <div class="card-meta"><span class="mono">Android · 2026</span></div>
               <h3>Butunlay AI agentlari bilan yaratilgan Android ilovalar</h3>
               <p>
-                Sorted (xarajatlar ilovasi) bilan bir qatorda agentlar Notes va Life Simulator ilovalarini ham yaratdi.
-                Ilovalar imzolangan GitHub Releases orqali oʻzini oʻzi yangilaydi.
+                Sorted (xarajatlar ilovasi) bilan bir qatorda agentlar Notes ilovasini va Life Simulator nomli kichik
+                matnli oʻyinni ham yaratdi. Notes ilovasida biror narsa yozaman yoki aytaman, AI yordamchi esa uni
+                qaydlarimning kerakli joyiga yozib qoʻyadi. U qilgan har bir oʻzgarishni bekor qila olaman.
               </p>
+              <p>Ilovalar yangilanishlarni imzolangan GitHub Releases orqali oladi.</p>
               <ul class="card-links">
                 <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
                 <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
@@ -353,7 +360,10 @@
           <p class="note">
             Avvalgi ML ishlarim orasida frilans mijozlar uchun yaratilgan, diabetik retinopatiya darajasini aniqlaydigan
             tasvir tasniflagichlari va quyosh energiyasini bashorat qilish uchun reinforcement learning tajribalari bor.
-            Qolganlari
+            Shuningdek, ochiq kodli
+            <a href="https://github.com/AzizjonKasimov/public-mirror">public-mirror</a> vositasini eʼlon qildim: u yopiq
+            repozitoriyning ommaga ochiq nusxasini yaratadi va unda hali ham maxfiyga oʻxshagan biror narsa boʻlsa,
+            toʻxtaydi. Qolganlari
             <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a> sahifamda.
           </p>
         </details>
@@ -481,7 +491,7 @@
               <dt>Mashinaviy oʻqitish</dt>
               <dd>
                 PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy (NER), vaqt qatorlarini bashorat qilish, anomaliyalarni
-                aniqlash, kompyuter koʻrishi
+                aniqlash, kompyuter koʻrishi, reinforcement learning
               </dd>
             </div>
             <div class="skill-row">
@@ -551,10 +561,20 @@
                   <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
                   <span class="who">
                     Daejeonda texnologiya, AI va maʼlumotlar sohasidagi odamlar uchun ingliz tilida muloqot qilsa boʻladigan
-                    uchrashuvning (meetup) hammuassisi va tashkilotchilaridan biriman. Keyingi uchrashuvlarda kod va AI agentlarini namoyish qilish uchun ekran
-                    qoʻshildi.
+                    uchrashuvning (meetup) hammuassisi va tashkilotchilaridan biriman. 2026-yilda 18 ta uchrashuv oʻtkazdik.
+                    Endi har bir uchrashuv hamjamiyat aʼzolarining qisqa chiqishlari bilan boshlanadi. Dekabrda men boks
+                    oʻyinim haqida chiqish qildim.
                   </span>
                   <span class="when">2026-yil yanvardan beri</span>
+                </li>
+                <li>
+                  <a class="what" href="https://seoul.aitinkerers.org/">AI Tinkerers Seoul</a>
+                  <span class="who">
+                    Global hamjamiyatning Seul boʻlimi tashkilotchilaridan biriman. Unda AI asosida dasturlar yaratadigan
+                    odamlar bir-biriga ishlaydigan kodini koʻrsatadi. Boʻlimning noyabrda AWS kompaniyasining Seuldagi
+                    ofisida oʻtgan demo kechasini targʻib qilishga rahbarlik qildim.
+                  </span>
+                  <span class="when">2026-yil kuzidan beri</span>
                 </li>
               </ul>
             </details>

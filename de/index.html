@@ -39,9 +39,10 @@
               Ich entwickle KI-Systeme, die im Produktivbetrieb laufen: LLM- und Vektorsuche, Datenpipelines auf AWS und MLOps.
             </p>
             <p class="sub">
-              Seit mehr als 2 Jahren baue und betreibe ich KI/ML-Systeme. Zuletzt war ich bei einem Onlinehändler für
-              gebrauchte Autoteile allein für KI/ML zuständig. Davor habe ich das KI-Team eines Unternehmens für
-              erneuerbare Energien geleitet.
+              Seit mehr als 2 Jahren baue und betreibe ich KI/ML-Systeme. Ich habe das KI-Team eines Unternehmens für
+              erneuerbare Energien geleitet. Danach war ich bis Juli 2026 bei einem Onlinehändler für gebrauchte
+              Autoteile allein für KI/ML zuständig. Jetzt bringe ich einer KI in meinem
+              eigenen Browserspiel das Boxen bei.
             </p>
             <p class="availability">
               Ich lebe in Daejeon, Südkorea, und suche in erster Linie Stellen als AI/ML Engineer in Südkorea.
@@ -248,8 +249,8 @@
           <p>
             Seit April 2026 schreibe ich die meiste Software, indem ich Coding-Agenten anleite: Claude Code und Codex.
             Die Agenten sind schnell. Die Regeln, Projektnotizen und Prüfungen, die ich um sie herum aufgebaut habe,
-            halten die Arbeit verlässlich. <span class="wide-only">Eine App, die ich selbst nutze, und eine
-            Physik-Engine, mit der alle spielen können, zeigen das Ergebnis.</span>
+            halten die Arbeit verlässlich. <span class="wide-only">Eine App, die ich selbst nutze, und ein Boxspiel,
+            das alle spielen können, zeigen das Ergebnis.</span>
           </p>
         </div>
 
@@ -257,7 +258,7 @@
           <article class="card card-link">
             <div class="card-art" aria-hidden="true"><!-- include: partials/art/expense-tracker.svg --></div>
             <div class="card-meta">
-              <span class="badge badge-prod">Täglich im Einsatz</span>
+              <span class="badge badge-prod">Regelmäßig im Einsatz</span>
               <span class="mono">Eigenes Projekt · 2026</span>
             </div>
             <h3><a href="/de/work/expense-tracker/">KI-Ausgabentracker mit Import von Kontoauszügen</a></h3>
@@ -281,20 +282,24 @@
           <article class="card card-link">
             <div class="card-art" aria-hidden="true"><!-- include: partials/art/body-physics.svg --></div>
             <div class="card-meta">
-              <span class="badge badge-proto">Prototyp</span>
+              <span class="badge badge-proto">Spielbarer Prototyp</span>
               <span class="mono">Eigenes Projekt · öffentlicher Code · 2026</span>
             </div>
-            <h3><a href="/de/work/body-physics/">Eine Physik-Engine für den Körper, geprüft an Verletzungsstudien</a></h3>
+            <h3><a href="/de/work/body-physics/">Eine KI, die boxen gelernt hat, auf meiner eigenen Physik-Engine</a></h3>
             <p>
-              Haut, Muskeln und Knochen reagieren mit echter Physik auf jeden Schlag, direkt im Browser.
-              <span class="wide-only">Zahlen aus der Physik kann ich nicht beurteilen, deshalb nennt jeder Test das
-              Ergebnis im echten Leben und die Studie dahinter.</span>
+              Sie boxen im Browser gegen den Computer. Eine einzige KI steuert die Muskeln beider Boxer und hat vor allem
+              durch Üben gelernt. <span class="wide-only">Geübt hat sie in mehr als 2.000 Kämpfen gleichzeitig, auf
+              meinem Laptop. Aufgezeichnete Animationen gibt es nicht.</span>
             </p>
-            <p class="result wide-only">Bei jeder Änderung läuft jeder Testschlag in 45 Varianten, bevor sie veröffentlicht wird.</p>
+            <p class="result wide-only">
+              Jede neue Version bestreitet dieselben 100 Testkämpfe. Bei der zweiten Version fiel in 91 davon ein Boxer
+              um. Jetzt sind es weniger als 20.
+            </p>
             <ul class="tags" aria-label="Technologien">
-              <li>Physics simulation</li>
+              <li>Reinforcement learning</li>
+              <li>PyTorch</li>
+              <li>MuJoCo</li>
               <li>WebAssembly</li>
-              <li>Test automation</li>
               <li>Claude Code</li>
             </ul>
             <span class="card-cta" aria-hidden="true">Zur Fallstudie <span>→</span></span>
@@ -308,14 +313,15 @@
               <div class="card-meta"><span class="mono">Privates Repo · 2026</span></div>
               <h3>Gemeinsame Regeln für Coding-Agenten</h3>
               <p>
-                Ich pflege ein zentrales Regelwerk mit Projektnotizen, und 19 Projekte laden es: 9 berufliche und 10
-                private. Claude Code und Codex lesen dieselben Standards und knüpfen an den Kontext früherer Sitzungen an.
-                Ein Agent, der die Regeln nicht laden kann, muss anhalten und nachfragen.
+                Ich pflege ein zentrales Regelwerk mit Projektnotizen, und alle meine Projekte laden es. Claude Code und
+                Codex lesen dieselben Standards und knüpfen an den Kontext früherer Sitzungen an. Ein Agent, der die
+                Regeln nicht laden kann, muss anhalten und mir Bescheid geben.
               </p>
               <p>
-                Die Regeln sorgen dafür, dass Agenten Änderungen klein halten, die Dokumentation pflegen und nie Secrets
-                lesen oder Produktionsdatenbanken anfassen. Eine Aufgabe gilt erst als erledigt, wenn ein echter
-                End-to-End-Test bestanden ist.
+                Oft lasse ich mehrere Agenten gleichzeitig arbeiten, und die Regeln sorgen dafür, dass keiner die Arbeit
+                eines anderen überschreibt. Agenten müssen Änderungen klein halten und die Dokumentation pflegen. Sie
+                dürfen nie Secrets lesen oder eine Produktionsdatenbank ändern. Eine Änderung an einem laufenden System
+                gilt erst nach einem echten End-to-End-Test als erledigt.
               </p>
             </article>
 
@@ -323,9 +329,9 @@
               <div class="card-meta"><span class="mono">Privates Repo · 2026</span></div>
               <h3>Privates KI-Gateway</h3>
               <p>
-                Ein kleiner Dienst auf Basis von Claude, der allen meinen Apps einen einzigen KI-Endpunkt bietet. Er nimmt
-                Anfragen im OpenAI-Format an, sodass bestehende Clients unverändert funktionieren, und liefert Ausgaben,
-                die einem JSON Schema entsprechen.
+                Ein kleiner Dienst auf Basis von Claude, der meinen Apps einen einzigen KI-Endpunkt bietet. Er nimmt
+                Anfragen im OpenAI-Format an, sodass die meisten bestehenden Clients unverändert funktionieren. Wenn eine
+                App ein JSON Schema mitschickt, entspricht die Ausgabe diesem Schema.
               </p>
               <p>
                 Er kann auch eine Agentenschleife ausführen: Das Modell entscheidet, welches Tool aufgerufen wird, aber
@@ -338,9 +344,11 @@
               <div class="card-meta"><span class="mono">Android · 2026</span></div>
               <h3>Android-Apps, komplett mit KI-Agenten gebaut</h3>
               <p>
-                Neben dem Ausgabentracker Sorted haben die Agenten Notes und Life Simulator gebaut. Die Apps
-                aktualisieren sich selbst über signierte GitHub Releases.
+                Neben dem Ausgabentracker Sorted haben die Agenten Notes und Life Simulator gebaut, ein kleines
+                Textspiel. In Notes tippe oder spreche ich etwas ein, und ein KI-Assistent legt es in meinen Notizen ab.
+                Jede seiner Änderungen kann ich rückgängig machen.
               </p>
+              <p>Die Apps bekommen ihre Updates über signierte GitHub Releases.</p>
               <ul class="card-links">
                 <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
                 <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
@@ -351,7 +359,10 @@
 
           <p class="note">
             Zu meiner früheren ML-Arbeit gehören Bildklassifikatoren, die diabetische Retinopathie einstufen, gebaut in
-            Freelance-Aufträgen, und Reinforcement-Learning-Experimente für Solarprognosen. Mehr davon steht auf
+            Freelance-Aufträgen, und Reinforcement-Learning-Experimente für Solarprognosen. Außerdem habe ich
+            <a href="https://github.com/AzizjonKasimov/public-mirror">public-mirror</a> veröffentlicht, ein
+            Open-Source-Tool, das eine öffentliche Kopie eines privaten Repositorys erstellt und abbricht, wenn in der
+            Kopie noch etwas privat aussieht. Weitere Projekte finden Sie auf
             <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>.
           </p>
         </details>
@@ -477,7 +488,7 @@
               <dt>Machine Learning</dt>
               <dd>
                 PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy (NER), Zeitreihenprognosen, Anomalieerkennung,
-                Computer Vision
+                Computer Vision, Reinforcement Learning
               </dd>
             </div>
             <div class="skill-row">
@@ -547,9 +558,20 @@
                   <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
                   <span class="who">
                     Ich habe in Daejeon ein Meetup für Menschen aus Tech, KI und Daten mitgegründet, bei dem man sich auf
-                    Englisch austauschen kann, und organisiere es mit. Spätere Treffen bekamen einen Bildschirm für Code- und KI-Agenten-Demos.
+                    Englisch austauschen kann, und organisiere es mit. Im Jahr 2026 haben wir 18 Treffen veranstaltet.
+                    Inzwischen beginnt jedes Treffen mit Kurzvorträgen von Leuten aus der Community. Im Dezember habe ich
+                    selbst einen über mein Boxspiel gehalten.
                   </span>
                   <span class="when">Seit Januar 2026</span>
+                </li>
+                <li>
+                  <a class="what" href="https://seoul.aitinkerers.org/">AI Tinkerers Seoul</a>
+                  <span class="who">
+                    Ich organisiere den Seouler Ableger einer weltweiten Community mit. Dort zeigen sich Menschen, die mit
+                    KI entwickeln, gegenseitig funktionierenden Code. Ich habe die Werbung für den Demoabend geleitet, der
+                    im November im AWS-Büro in Seoul stattfand.
+                  </span>
+                  <span class="when">Seit Herbst 2026</span>
                 </li>
               </ul>
             </details>

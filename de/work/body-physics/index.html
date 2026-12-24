@@ -2,17 +2,17 @@
 <html lang="de">
   <head>
     <!-- include: partials/head.html -->
-    <title>Eine Physik-Engine für den Körper, geprüft an Verletzungsstudien – Azizjon Kasimov</title>
+    <title>Eine KI, die boxen gelernt hat, auf meiner eigenen Physik-Engine – Azizjon Kasimov</title>
     <meta
       name="description"
-      content="Fallstudie: eine 2D-Physik-Engine, in der Haut, Muskeln und Knochen auf jeden Schlag reagieren, spielbar im Browser. KI-Coding-Agenten haben sie geschrieben, und jeder Test nennt das Ergebnis im echten Leben und die Studie dahinter."
+      content="Fallstudie: ein Boxspiel im Browser, in dem eine einzige KI die Muskeln beider Boxer steuert. Sie hat vor allem durch Üben gelernt, in mehr als 2.000 Kämpfen gleichzeitig. Die Physik-Engine des Spiels ist anhand von Verletzungsstudien geprüft."
     />
     <link rel="canonical" href="https://azizjonkasimov.github.io/de/work/body-physics/" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="Eine Physik-Engine für den Körper, geprüft an Verletzungsstudien – Fallstudie" />
+    <meta property="og:title" content="Eine KI, die boxen gelernt hat, auf meiner eigenen Physik-Engine – Fallstudie" />
     <meta
       property="og:description"
-      content="Zahlen aus der Physik kann ich nicht beurteilen. Deshalb nennt jeder Test das Ergebnis im echten Leben und seine Quelle, und ich beurteile Bilder. KI-Coding-Agenten haben die Engine geschrieben."
+      content="Eine einzige KI steuert beide Boxer in einem Browserspiel. Sie hat vor allem durch Üben gelernt, und jede neue Version bestreitet dieselben 100 Testkämpfe. Den Code haben KI-Coding-Agenten geschrieben."
     />
     <meta property="og:url" content="https://azizjonkasimov.github.io/de/work/body-physics/" />
   </head>
@@ -24,32 +24,32 @@
         <header class="case-hero container">
           <a class="back-link" href="/de/#how-i-build">← Arbeitsweise</a>
           <div class="card-meta">
-            <span class="badge badge-proto">Prototyp</span>
+            <span class="badge badge-proto">Spielbarer Prototyp</span>
             <span class="mono">Eigenes Projekt · öffentlicher Code · 2026</span>
           </div>
-          <h1>Eine Physik-Engine für den Körper, geprüft an Verletzungsstudien</h1>
+          <h1>Eine KI, die boxen gelernt hat, auf meiner eigenen Physik-Engine</h1>
           <p class="lead">
-            Ich wollte ein Spielzeug, in dem ein Körper durch echte Physik auf einen Schlag reagiert, nicht durch
+            Ich wollte ein kleines Spiel, in dem ein Körper durch echte Physik auf einen Schlag reagiert, nicht durch
             vorgefertigte Animationen. Ich hatte noch nie ein Spiel entwickelt, also habe ich KI-Coding-Agenten
-            angeleitet, die Engine zu bauen. Haut, Muskeln und Knochen reagieren auf jeden Schlag, und alle können es
-            im Browser ausprobieren.
+            angeleitet, die Physik-Engine zu bauen. Daraus ist ein Boxspiel geworden, das alle im Browser spielen
+            können. Eine einzige KI, die vor allem durch Üben gelernt hat, steuert die Muskeln beider Boxer.
           </p>
           <dl class="glance">
             <div>
               <dt>Meine Rolle</dt>
-              <dd>Ich habe die Ziele gesetzt und die Ergebnisse beurteilt. Den Code haben Coding-Agenten nach meinen Regeln und mit meinen Prüfungen geschrieben. Seit Oktober 2026 ist das Claude Code.</dd>
+              <dd>Ich habe die Ziele gesetzt, festgelegt, wofür die KI Punkte bekommt, und jede Version beim Spielen beurteilt. Coding-Agenten (seit Oktober 2026 Claude Code) haben nach meinen Regeln und mit meinen Prüfungen den Code geschrieben und das Training durchgeführt.</dd>
             </div>
             <div>
               <dt>Status</dt>
-              <dd>Ein spielbarer Prototyp. Die Browserversion ist seit Oktober 2026 online, und der Code ist öffentlich auf GitHub.</dd>
+              <dd>Ein spielbarer Prototyp, seit Oktober 2026 als Browserversion online. Der Code ist öffentlich auf GitHub.</dd>
             </div>
             <div>
               <dt>Stack</dt>
-              <dd>Eine Codebasis für Windows und den Browser (WebAssembly), GitHub Pages, Claude Code</dd>
+              <dd>PyTorch und MuJoCo Warp für das Training der KI, eine Codebasis für Windows und den Browser (WebAssembly), GitHub Pages, Claude Code</dd>
             </div>
             <div>
               <dt>Größenordnung</dt>
-              <dd>27 vorprogrammierte Testschläge, jeweils an Verletzungsstudien geprüft</dd>
+              <dd>Rund 300 Trainingsläufe in drei Wochen, alle auf meinem Laptop</dd>
             </div>
           </dl>
         </header>
@@ -63,21 +63,163 @@
             </p>
             <p>Ich habe im Mai 2026 angefangen, nachdem ich gesehen hatte, wie viel besser Coding-Agenten geworden waren.</p>
 
-            <h2>Wie die Engine gewachsen ist</h2>
+            <h2>Wie das Projekt gewachsen ist</h2>
             <p>
               Die erste Version im Juni 2026 zeigte einen einfachen Körper in Pixelgrafik. Haut, Muskeln und Knochen
               konnten reißen und brechen, aber die Schichten arbeiteten noch nicht gut zusammen, und Knochen brachen nach
               festen Mustern.
             </p>
             <p>
-              Ende Juni schrieben die Agenten die ganze Engine neu. Im Oktober 2026 bekam sie eine Browserversion, und
-              aus dem Körper wurde eine schlichte Schaufensterpuppe.
-            </p>
-            <p>
-              Dann habe ich verlangt, dass die Verletzungen der Wirklichkeit entsprechen. Ein langsamer Stoß soll nur
-              einen Bluterguss hinterlassen, und ein harter Schlag soll einen Knochen etwa so oft brechen wie in
+              Ende Juni schrieben die Agenten die ganze Engine neu. Im Oktober 2026 ging die Browserversion online, und
+              ich verlangte, dass die Verletzungen der Wirklichkeit entsprechen. Ein langsamer Stoß soll nur einen
+              Bluterguss hinterlassen, und ein harter Schlag soll einen Knochen etwa so oft brechen wie in
               veröffentlichten Studien.
             </p>
+            <p>
+              Im November wurde daraus ein Boxspiel, mit Runden, Anzählen durch den Ringrichter und einem
+              Computergegner. Boxen war der kleinste Schritt hin zu einem Kampfspiel, weil Boxer keine Waffen brauchen.
+            </p>
+            <p>
+              Anfangs waren die Bewegungen der Boxer von Hand programmiert, und das Zusehen tat mir weh. Im Dezember
+              habe ich stattdessen eine KI die Bewegungen lernen lassen.
+            </p>
+            <ul class="shots">
+              <li>
+                <a class="shot" href="/screenshots/boxing-game.jpg">
+                  <img
+                    src="/screenshots/boxing-game-thumb.jpg"
+                    srcset="/screenshots/boxing-game-thumb.jpg 480w, /screenshots/boxing-game-medium.jpg 960w, /screenshots/boxing-game.jpg 1600w"
+                    sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
+                    alt=""
+                    width="480"
+                    height="270"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="shot-caption">Das Boxspiel. Wer spielt, bestimmt, wann der blaue Boxer einen Schritt macht und wann er schlägt. Beim roten bestimmt das der Computergegner. Beide Körper bewegt die KI.</span>
+                </a>
+              </li>
+            </ul>
+
+            <h2>Wie die KI boxen gelernt hat</h2>
+            <p>
+              Die KI sucht die Aktionen nicht selbst aus. Wer spielt, wählt sie mit den Tasten, und für den anderen Boxer
+              wählt sie der Computergegner nach einfachen Regeln. Die KI muss sie ausführen, ohne hinzufallen.
+            </p>
+            <p>
+              Sie ist ein einziges neuronales Netz, das 30-mal pro Sekunde rechnet. Jedes Mal erfasst es beide Körper und
+              die gedrückte Taste und sagt jedem Gelenk seines Boxers, wohin es sich bewegen soll. Den Rest erledigen
+              simulierte Muskeln. Das Netz hat rund 240.000 Parameter und ist damit klein genug, um auf einem Handy zu
+              laufen.
+            </p>
+            <p>
+              Sie lernt durch Reinforcement Learning (bestärkendes Lernen), mit einem Verfahren namens PPO: Sie probiert
+              Bewegungen aus und bekommt Punkte für das, was funktioniert. Ein harter Schlag zum Kopf bringt Punkte, ein
+              Sturz kostet Punkte. Dieselbe KI steuert beide Boxer, deshalb lernt sie aus den Fehlern von beiden.
+            </p>
+            <p>
+              Anfangs übte sie in meinem Spiel, in 24 Kämpfen gleichzeitig, und das war langsam. Deshalb habe ich das
+              Üben nach MuJoCo verlegt, einem schnellen Physiksimulator, der in der Robotikforschung verwendet wird. Die
+              Agenten haben den Boxer dort nachgebaut. Jetzt übt die KI auf der Grafikkarte meines Laptops in 2.048
+              Kämpfen gleichzeitig. Eine Minute bringt ihr mehr Übung als vorher eine Stunde.
+            </p>
+            <p>
+              Zwei Dinge waren zu schwierig, um sie allein durch Ausprobieren zu lernen: ein gerader Schlag und das
+              Aufstehen vom Boden. Also arbeiteten die Agenten einen guten Schlag aus und trainierten eine zweite KI,
+              die nur aufsteht. Die erste KI ahmte beides nach und übte es dann in ganzen Kämpfen.
+            </p>
+
+            <h3>Dieselben 100 Kämpfe für jede Version</h3>
+            <p>
+              Eine neue Version kann in einer Sache besser und in einer anderen schlechter werden. Deshalb bestreitet
+              jede dieselben 100 Testkämpfe, in denen ein Skript in denselben Momenten dieselben Tasten drückt.
+            </p>
+            <figure class="chart" aria-labelledby="chart-versions">
+              <figcaption id="chart-versions" class="chart-title">Die vier veröffentlichten Versionen in denselben 100 Testkämpfen</figcaption>
+              <div class="chart-pair">
+                <div>
+                  <p class="chart-sub">Kämpfe, in denen ein Boxer hinfiel, ohne k.&nbsp;o. zu gehen</p>
+                  <div class="bars">
+                    <div class="bar-row">
+                      <span class="bar-label">4.&nbsp;Dez.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 6"></span></span>
+                      <span class="bar-value">6</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">8.&nbsp;Dez.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 91"></span></span>
+                      <span class="bar-value">91</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">14.&nbsp;Dez.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 11"></span></span>
+                      <span class="bar-value">11</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">21.&nbsp;Dez.</span>
+                      <span class="bar-track"><span class="bar bar-accent" style="--v: 8"></span></span>
+                      <span class="bar-value">8</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <p class="chart-sub">Durchschnittliche Geschwindigkeit der Kopftreffer</p>
+                  <div class="bars">
+                    <div class="bar-row">
+                      <span class="bar-label">4.&nbsp;Dez.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 56"></span></span>
+                      <span class="bar-value">5,6&nbsp;m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">8.&nbsp;Dez.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 85"></span></span>
+                      <span class="bar-value">8,5&nbsp;m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">14.&nbsp;Dez.</span>
+                      <span class="bar-track"><span class="bar" style="--v: 52"></span></span>
+                      <span class="bar-value">5,2&nbsp;m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">21.&nbsp;Dez.</span>
+                      <span class="bar-track"><span class="bar bar-accent" style="--v: 64"></span></span>
+                      <span class="bar-value">6,4&nbsp;m/s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+            <p>
+              Die zweite Version schlug viel schneller zu, aber in fast jedem Kampf fiel ein Boxer hin. Veröffentlicht
+              wurde sie trotzdem, als Option neben den von Hand programmierten Bewegungen. Die dritte übte in MuJoCo und
+              stand wieder sicher, aber ihre Schläge waren langsam. Die vierte fällt etwa so oft hin wie die dritte, legt
+              aber Schulter und Hüfte in den Schlag, sodass ein einziger harter Treffer den anderen Boxer zu Boden
+              schicken kann. Diese Version läuft heute im Spiel.
+            </p>
+            <p>
+              Die Boxer fallen immer noch zu oft hin. Die Zahl schwankt mit jeder Änderung am Spiel: Bei den jüngsten
+              Prüfungen fiel in 8 bis 17 der 100 Kämpfe ein Boxer hin. Auch ein Boxer, der durch einen Schlag zu Boden
+              geht, zählt mit, außer bei einem K.&nbsp;o.
+            </p>
+
+            <h3>Zwei Probleme auf dem Weg zur vierten Version</h3>
+            <ul>
+              <li>
+                <strong>Mehr Stürze im Spiel als beim Üben.</strong> Dieselbe KI fiel in meinem Spiel viel öfter hin als
+                beim Üben in MuJoCo. Als ich spielte, rutschten die Boxer auf einem Bein nach vorn, und ich hatte die
+                Physik-Engine im Verdacht, nicht die KI. Die Agenten ließen dieselben Kämpfe in beiden Simulatoren laufen
+                und fanden die Ursache: Alter Code für die von Hand programmierten Bewegungen schob noch immer an den
+                Füßen der Boxer. Als dieser Code abgeschaltet war, sank die Zahl der Stürze auf etwa ein Drittel, ganz
+                ohne neues Training.
+              </li>
+              <li>
+                <strong>Ein Schlupfloch in den Punkteregeln.</strong> Die KI zuckte 15-mal pro Sekunde mit dem Ellbogen,
+                statt sauber zu schlagen. Ich vermutete, dass sie ein solches Schlupfloch gefunden hatte, und eine
+                Aufzeichnung ihrer Bewegungen zeigte es: Ein Schlag, der früher traf, brachte mehr Punkte, also lohnte
+                sich schon eine schnelle Berührung. Die Agenten änderten diese Regel und zeigten der KI einen geraden
+                Schlag. Danach traf sie den Kopf mehr als doppelt so oft.
+              </li>
+            </ul>
 
             <h2>So wird eine Änderung geprüft</h2>
             <figure class="flow" aria-labelledby="flow-caption">
@@ -100,7 +242,7 @@
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/list-checks.svg --></span>
                   <span class="step-name">Tests wiederholen</span>
-                  <span class="step-desc">Jeder vorprogrammierte Schlag läuft 45-mal. Trefferpunkt und Knochenfestigkeit ändern sich dabei ein wenig.</span>
+                  <span class="step-desc">Jeder vorprogrammierte Schlag läuft 45-mal. Trefferpunkt und Knochenfestigkeit ändern sich dabei ein wenig. Außerdem bestreiten die Boxer die 100 Testkämpfe.</span>
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/book.svg --></span>
@@ -109,51 +251,34 @@
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/image.svg --></span>
-                  <span class="step-name">Ich beurteile Bilder</span>
-                  <span class="step-desc">Der Agent zeigt mir Screenshots aus der echten App. Dann wird die Änderung veröffentlicht.</span>
+                  <span class="step-name">Ich beurteile Videos</span>
+                  <span class="step-desc">Der Agent zeigt mir Bilder und Videos aus dem echten Spiel. Dann wird die Änderung veröffentlicht.</span>
                 </li>
               </ol>
               <ul class="sidecars">
                 <li><strong>Browser und Desktop</strong>Der Browser muss genau dieselben Ergebnisse liefern wie die Windows-App</li>
-                <li><strong>Echte Maße</strong>Die Figur entspricht einem erwachsenen Menschen von 1,75&nbsp;m, und Hammer und Baseballschläger wiegen so viel wie echte</li>
+                <li><strong>Echte Maße</strong>Jeder Boxer entspricht einem erwachsenen Menschen von 1,75&nbsp;m, und Hammer und Baseballschläger wiegen so viel wie echte</li>
                 <li><strong>Geräusche</strong>Jeder dumpfe Schlag und jedes Knacken entsteht aus dem, was in der Simulation passiert ist, ganz ohne Aufnahmen</li>
               </ul>
               <figcaption id="flow-caption">
-                Eine Änderung, von meiner Beschwerde bis zur öffentlichen Website. Die schriftlichen Regeln der Agenten
-                verlangen, dass alle Prüfungen bestanden werden.
+                Eine Änderung, von meiner Beschwerde bis zur öffentlichen Website. Schriftliche Regeln sagen den Agenten,
+                welche Prüfungen vorher bestanden sein müssen.
               </figcaption>
             </figure>
-            <ul class="shots">
-              <li>
-                <a class="shot" href="/screenshots/body-physics-app.jpg">
-                  <img
-                    src="/screenshots/body-physics-app-thumb.jpg"
-                    srcset="/screenshots/body-physics-app-thumb.jpg 480w, /screenshots/body-physics-app-medium.jpg 960w, /screenshots/body-physics-app.jpg 1280w"
-                    sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
-                    alt=""
-                    width="480"
-                    height="270"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="shot-caption">Das Spiel, mit dem Vorschlaghammer in der Hand und den Bedienelementen am unteren Rand</span>
-                </a>
-              </li>
-            </ul>
             <ul class="shots">
               <li>
                 <a class="shot" href="/screenshots/body-physics-layers.jpg">
                   <img
                     src="/screenshots/body-physics-layers-thumb.jpg"
-                    srcset="/screenshots/body-physics-layers-thumb.jpg 480w, /screenshots/body-physics-layers-medium.jpg 960w, /screenshots/body-physics-layers.jpg 998w"
+                    srcset="/screenshots/body-physics-layers-thumb.jpg 480w, /screenshots/body-physics-layers-medium.jpg 960w, /screenshots/body-physics-layers.jpg 1124w"
                     sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
                     alt=""
                     width="480"
-                    height="385"
+                    height="384"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="shot-caption">Der Körper, wie er im Spiel zu sehen ist, und eine durchsichtige Ansicht nur zur Kontrolle: das Gitternetz der Muskeln und die Knochen darunter</span>
+                  <span class="shot-caption">Der Körper, wie er im Spiel zu sehen ist, und eine durchsichtige Ansicht nur zur Kontrolle, mit den Muskeln und den Knochen darunter</span>
                 </a>
               </li>
             </ul>
@@ -162,32 +287,35 @@
                 <a class="shot" href="/screenshots/body-physics-bruise.jpg">
                   <img
                     src="/screenshots/body-physics-bruise-thumb.jpg"
-                    srcset="/screenshots/body-physics-bruise-thumb.jpg 480w, /screenshots/body-physics-bruise-medium.jpg 960w, /screenshots/body-physics-bruise.jpg 1048w"
+                    srcset="/screenshots/body-physics-bruise-thumb.jpg 480w, /screenshots/body-physics-bruise-medium.jpg 960w, /screenshots/body-physics-bruise.jpg 1044w"
                     sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
                     alt=""
                     width="480"
-                    height="339"
+                    height="294"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="shot-caption">Nach einem mittelstarken Schlag mit dem Vorschlaghammer auf den Oberarm rötet sich die Haut sofort (links). 17&nbsp;Minuten später hat sich der Bluterguss voll entwickelt, so wie ein echter (rechts). Kein Knochen ist gebrochen.</span>
+                  <span class="shot-caption">Nach einem mittelstarken Schlag mit dem Vorschlaghammer auf den Rücken rötet sich die Haut sofort (links). Nach 17&nbsp;simulierten Minuten ist der Bluterguss voll entwickelt (rechts). Kein Knochen ist gebrochen.</span>
                 </a>
               </li>
             </ul>
 
             <h2>Selbst ausprobieren</h2>
             <p>
-              Das Spiel läuft im Browser, auch auf dem Handy, und Sie müssen nichts installieren. Es zeigt simulierte
-              Verletzungen, einschließlich Blut.
+              Das Spiel läuft im Browser, auch auf dem Handy, und Sie müssen nichts installieren. Sie können gegen den
+              Computer boxen oder zu zweit gegeneinander: an einer gemeinsamen Tastatur, mit Gamecontrollern oder mit
+              zwei Handys. In der Sandbox können Sie Vorschlaghammer, Baseballschläger und Messer an einem Boxer
+              ausprobieren. Spiel und Sandbox zeigen simulierte Verletzungen, einschließlich Blut.
             </p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/">Im Browser spielen</a>
+              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/fight/">Boxspiel starten</a>
+              <a class="btn" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/">Sandbox öffnen</a>
             </div>
-            <a class="video-card" href="https://www.youtube.com/watch?v=YSuN8D9t4ZI">
+            <a class="video-card" href="https://www.youtube.com/watch?v=A0crxeqfIg4">
               <span class="video-play" aria-hidden="true"><!-- include: partials/icons/play.svg --></span>
               <span class="video-text">
-                <strong>Das 4-minütige Update auf YouTube ansehen</strong>
-                <span>Die Version vom Oktober 2026: Ein Vorschlaghammer prellt erst den Arm und bricht ihn dann.</span>
+                <strong>Das 42-Sekunden-Video auf YouTube ansehen</strong>
+                <span>Wie die KI gelernt hat, vom Boden aufzustehen.</span>
               </span>
             </a>
 
@@ -195,14 +323,16 @@
             <ul>
               <li>
                 <strong>Tests nennen reale Folgen.</strong> Ich bin weder Arzt noch Physiker, deshalb sagt mir eine Zahl
-                allein wenig. Jeder Test nennt, was einem echten Menschen passiert, und die Studie, aus der das stammt.
-                Ein langsamer Stoß bricht zum Beispiel nie einen Knochen, und ein Messer bricht nie einen Arm- oder
-                Beinknochen.
+                allein wenig. Jeder Verletzungstest nennt, was einem echten Menschen passiert, und die Studie, aus der
+                das stammt. Ein langsamer Stoß bricht zum Beispiel nie einen Knochen, und ein Messer bricht nie einen
+                Arm- oder Beinknochen.
               </li>
               <li>
-                <strong>Echte Schläge fallen unterschiedlich aus.</strong> Jeder Testschlag läuft 45-mal. Dabei wandert
-                der Trefferpunkt ein wenig, und die Knochen sind mal schwächer, mal stärker. Eine Verletzung, die im
-                echten Leben „manchmal“ vorkommt, muss in einigen Durchläufen auftreten, nicht in allen.
+                <strong>Echte Schläge fallen unterschiedlich aus.</strong> Jeder vorprogrammierte Schlag läuft 45-mal.
+                Dabei wandert der Trefferpunkt ein wenig, und die Knochen sind mal schwächer, mal stärker. Studien nennen
+                nur selten eine genaue Häufigkeit, deshalb steht in jeder Prüfung ein Wort: nie, selten, manchmal,
+                meistens oder immer. Eine Verletzung, die im echten Leben „manchmal“ vorkommt, muss in einigen
+                Durchläufen auftreten, nicht in allen.
               </li>
             </ul>
             <figure class="viz viz-wide sweep" aria-labelledby="sweep-title">
@@ -225,18 +355,24 @@
               </div>
               <div class="viz-side">
                 <ol class="viz-steps">
-                  <li><strong>Viele Trefferpunkte.</strong> Der Schlag läuft wieder und wieder, und sein Trefferpunkt wandert ein wenig am Arm entlang und quer dazu. Jedes Quadrat ist ein Durchlauf.</li>
-                  <li><strong>Schwächere und stärkere Knochen.</strong> Dieselben Trefferpunkte laufen mit etwas schwächeren und etwas stärkeren Knochen, weil Menschen verschieden sind. So kommen 45 Durchläufe zusammen.</li>
-                  <li><strong>Zählen, dann vergleichen.</strong> Laut der Studie bricht dieser Schlag den Knochen manchmal. Also muss er in einigen der 45 Durchläufe brechen, aber nicht in allen. Hier brach er in 16, also besteht der Test.</li>
+                  <li><strong>Viele kleine Abweichungen.</strong> Der Schlag läuft wieder und wieder, jedes Mal ein wenig verschoben, entlang seiner Bahn und zu beiden Seiten. Jedes Quadrat ist ein Durchlauf.</li>
+                  <li><strong>Schwächere und stärkere Knochen.</strong> Dieselben Schläge laufen mit etwas schwächeren und etwas stärkeren Knochen, weil Menschen verschieden sind. So kommen 45 Durchläufe zusammen.</li>
+                  <li><strong>Zählen, dann vergleichen.</strong> Laut der Studie bricht dieser Schlag den Knochen manchmal. Also muss er in einigen der 45 Durchläufe brechen, aber nicht in allen. Hier brach er in 9, also ist der Test bestanden.</li>
                 </ol>
-                <p class="viz-note">Eine schematische Darstellung: Die 45 Durchläufe sind wie in den echten Tests aufgebaut, die Ergebnisse aber erfunden.</p>
+                <p class="viz-note">Die echten Ergebnisse eines Tests vom Dezember 2026: ein Vorschlaghammer, mit rund 3 Metern pro Sekunde gegen einen erhobenen Unterarm geschwungen.</p>
               </div>
             </figure>
             <ul>
               <li>
-                <strong>Bilder statt Zahlen.</strong> Die App kann selbstständig Screenshots und Bildfolgen speichern.
-                Anhand dieser Bilder beurteile ich jede sichtbare Änderung, und ein Problem, das die Tests übersehen,
-                wird zu einem neuen Test.
+                <strong>Der Computer spielt fair.</strong> Der Computergegner weiß nur, was man beim Spielen selbst sehen
+                kann. Welche Taste gedrückt wird, erfährt er nie. Und er reagiert mit kurzer Verzögerung, so wie ein
+                Mensch. Ein Schlag ist schneller, als irgendjemand reagieren kann. Deshalb achtet der Computer auf den
+                Schritt, der dem Schlag vorausgeht.
+              </li>
+              <li>
+                <strong>Videos statt Zahlen.</strong> Das Spiel kann selbstständig Bilder und Videos aufnehmen. Anhand
+                dieser Aufnahmen beurteile ich jede sichtbare Änderung, und ein Problem, das die Tests übersehen, wird zu
+                einem neuen Test.
               </li>
               <li>
                 <strong>Der Browser muss mit dem Desktop übereinstimmen.</strong> Ein Skript spielt jeden Test in der
@@ -245,32 +381,37 @@
                 Plattform anders rundet, und ersetzten sie.
               </li>
               <li>
-                <strong>Von anderen lernen, dann messen.</strong> Die Art, wie sich Messerschnitte öffnen, stammt aus
-                Rapier, einer Open-Source-Physik-Engine. Die Art, wie Blut an der Haut herabläuft, stammt aus dem Spiel
-                Overgrowth. Als ich die ganze Simulation testweise auf Rapier umgestellt habe, lief sie schneller, bestand
-                aber weniger Tests. Deshalb habe ich meine eigene Engine behalten.
+                <strong>Von anderen lernen, dann messen.</strong> Die Methode für gerissene Haut stammt aus Rapier, einer
+                Open-Source-Physik-Engine. Die Methode für Blut auf der Haut stammt aus dem Spiel Overgrowth. Als ich die
+                ganze Simulation testweise auf Rapier umgestellt habe, lief sie schneller, bestand aber weniger Tests.
+                Deshalb habe ich meine eigene Engine behalten.
               </li>
             </ul>
 
             <h2>Status</h2>
             <ul class="metric-grid">
-              <li><span class="num">27</span><span class="lbl">vorprogrammierte Testschläge, nach jeder Änderung wiederholt</span></li>
-              <li><span class="num">45</span><span class="lbl">Durchläufe pro Schlag, mit wechselndem Trefferpunkt und wechselnder Knochenfestigkeit</span></li>
+              <li><span class="num">100</span><span class="lbl">Testkämpfe, die jede neue Version vor der Veröffentlichung bestreitet</span></li>
+              <li><span class="num">61/63</span><span class="lbl">Verletzungsprüfungen, die mit der Forschung übereinstimmen, Stand Dezember 2026</span></li>
               <li><span class="num">60</span><span class="lbl">Physikschritte pro Sekunde, auf Ihrem eigenen Gerät</span></li>
             </ul>
             <p>
-              Stand Oktober 2026 tritt fast jede Verletzung etwa so oft auf, wie die Forschung angibt. Der Testbericht
-              nennt die Prüfungen, an denen die Engine noch scheitert. Ein Schlag mit dem Baseballschläger von oben auf
-              die Schulter bricht zum Beispiel nie das Schlüsselbein, obwohl das im echten Leben meist passiert.
+              Der Testbericht nennt die zwei Prüfungen, an denen die Engine noch scheitert. Beide liegen am Bauch des
+              Boxers, der zu stark nachgibt: Ein harter Faustschlag dorthin reißt oft die Haut auf, wo in Wirklichkeit
+              nur ein Bluterguss bliebe.
             </p>
             <p>
-              Der Code, die Tests und die Forschung dahinter sind öffentlich auf
-              <a href="https://github.com/AzizjonKasimov/realistic-human-body-deformation-physics">GitHub</a>.
+              Die KI muss noch viel lernen. Sie kann Schritte machen, schlagen und aufstehen, aber sie kann nicht blocken
+              und sich nicht ducken. Und wer sehr schnell auf die Schlagtasten drückt, besiegt jeden Gegner.
+            </p>
+            <p>
+              Der Code, die Tests und die Forschung dahinter sind öffentlich auf GitHub:
+              <a href="https://github.com/AzizjonKasimov/realistic-human-body-deformation-physics">die Physik-Engine</a> und
+              <a href="https://github.com/AzizjonKasimov/realistic-physics-fight">das Boxspiel</a>.
             </p>
 
             <p class="callout">
-              Bis auf einen Bluterguss zeigen die Bilder auf dieser Seite den Körper vor dem ersten Schlag. Das Spiel
-              selbst zeigt simulierte Verletzungen, einschließlich Blut.
+              Bis auf einen Bluterguss zeigen die Bilder auf dieser Seite keine Verletzungen. Das Spiel und die Sandbox
+              zeigen simulierte Verletzungen, einschließlich Blut.
             </p>
           </div>
 

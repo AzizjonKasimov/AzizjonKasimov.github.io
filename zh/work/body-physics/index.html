@@ -2,17 +2,17 @@
 <html lang="zh-CN">
   <head>
     <!-- include: partials/head.html -->
-    <title>对照损伤研究检验的人体物理引擎 — Azizjon Kasimov</title>
+    <title>学会拳击的 AI，运行在我自己的物理引擎上 — Azizjon Kasimov</title>
     <meta
       name="description"
-      content="项目案例：一个可以在浏览器中试玩的 2D 物理引擎，皮肤、肌肉和骨骼会对每一次击打做出反应。它由 AI 编程智能体编写，每项测试都写明现实中的结果和所依据的研究。"
+      content="项目案例：一款在浏览器中玩的拳击游戏，两名拳手的肌肉都由同一个 AI 控制。它主要靠练习学会了拳击，练习时有 2000 多场比赛同时进行。游戏的物理引擎对照损伤研究进行过检验。"
     />
     <link rel="canonical" href="https://azizjonkasimov.github.io/zh/work/body-physics/" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="对照损伤研究检验的人体物理引擎 — 项目案例" />
+    <meta property="og:title" content="学会拳击的 AI，运行在我自己的物理引擎上 — 项目案例" />
     <meta
       property="og:description"
-      content="我无法判断物理数值是否合理，所以每项测试都写明现实中的结果及其出处，我则看画面来评判。引擎由 AI 编程智能体编写。"
+      content="在一款浏览器游戏里，两名拳手都由同一个 AI 控制。它主要靠练习学会了拳击，每个新版本都要打同样的 100 场测试赛。代码由 AI 编程智能体编写。"
     />
     <meta property="og:url" content="https://azizjonkasimov.github.io/zh/work/body-physics/" />
   </head>
@@ -24,29 +24,29 @@
         <header class="case-hero container">
           <a class="back-link" href="/zh/#how-i-build">← 工作方式</a>
           <div class="card-meta">
-            <span class="badge badge-proto">原型</span>
+            <span class="badge badge-proto">可试玩原型</span>
             <span class="mono">个人项目 · 代码公开 · 2026</span>
           </div>
-          <h1>对照损伤研究检验的人体物理引擎</h1>
+          <h1>学会拳击的 AI，运行在我自己的物理引擎上</h1>
           <p class="lead">
-            我想要一个小玩具：身体受到击打时，靠真实的物理模拟做出反应，而不是播放预制的动画。我从没做过游戏，所以我指挥 AI 编程智能体来构建这个引擎。皮肤、肌肉和骨骼会对每一次击打做出反应，任何人都能在浏览器中试玩。
+            我想要一款小游戏：身体受到击打时，靠真实的物理模拟做出反应，而不是播放预制的动画。我从没做过游戏，所以我指挥 AI 编程智能体来构建这个物理引擎。如今，它已经发展成一款拳击游戏，任何人都能在浏览器中玩。两名拳手的肌肉都由同一个 AI 控制，而这个 AI 主要是靠练习学会拳击的。
           </p>
           <dl class="glance">
             <div>
               <dt>我的角色</dt>
-              <dd>我设定目标，并评判结果。代码由编程智能体编写，受我制定的规则和检查约束；自 2026&nbsp;年&nbsp;10&nbsp;月起，我用的是 Claude Code。</dd>
+              <dd>我设定目标，决定 AI 做什么能得分，并通过亲自试玩来评判每个版本。代码由编程智能体（2026&nbsp;年&nbsp;10&nbsp;月起是 Claude Code）编写，训练也由它们运行，都受我制定的规则和检查约束。</dd>
             </div>
             <div>
               <dt>状态</dt>
-              <dd>这是一个可以试玩的原型。浏览器版本于 2026&nbsp;年&nbsp;10&nbsp;月上线，代码已在 GitHub 上公开。</dd>
+              <dd>这是一个可以试玩的原型，2026&nbsp;年&nbsp;10&nbsp;月在浏览器中上线。代码已在 GitHub 上公开。</dd>
             </div>
             <div>
               <dt>技术栈</dt>
-              <dd>Windows 和浏览器（WebAssembly）共用的一套代码、GitHub Pages、Claude Code</dd>
+              <dd>用于训练 AI 的 PyTorch 和 MuJoCo Warp、Windows 和浏览器（WebAssembly）共用的一套代码、GitHub Pages、Claude Code</dd>
             </div>
             <div>
               <dt>规模</dt>
-              <dd>27 个由脚本执行的挥击测试，每个都对照损伤研究进行检验</dd>
+              <dd>三周内约 300 次训练，全部在我的笔记本电脑上完成</dd>
             </div>
           </dl>
         </header>
@@ -64,11 +64,124 @@
               第一个版本诞生于 2026&nbsp;年&nbsp;6&nbsp;月，画面中是一个简单的像素风人体。它的皮肤、肌肉和骨骼已经会撕裂和断裂，但各层之间还不能很好地配合，骨骼的断裂方式也是固定的。
             </p>
             <p>
-              6&nbsp;月底，智能体重写了整个引擎。2026&nbsp;年&nbsp;10&nbsp;月，引擎有了浏览器版本，人体也换成了一个造型简洁的假人。
+              6&nbsp;月底，编程智能体重写了整个引擎。2026&nbsp;年&nbsp;10&nbsp;月，引擎在浏览器中上线，我还要求损伤与现实相符。缓慢的推压只应造成瘀伤；用力挥击时，骨折的发生频率应与已发表的研究大致相同。
             </p>
             <p>
-              接着，我要求损伤与现实相符。缓慢的推压只应造成瘀伤；用力挥击时，骨折的发生频率应与已发表的研究大致相同。
+              11&nbsp;月，它变成了一款拳击游戏：比赛分回合进行，有裁判读秒，还有电脑对手。拳击是通往格斗游戏最小的一步，因为拳手不需要武器。
             </p>
+            <p>
+              起初，拳手的动作都是手工编写的，看得我很难受。12&nbsp;月，我改让 AI 自己学习这些动作。
+            </p>
+            <ul class="shots">
+              <li>
+                <a class="shot" href="/screenshots/boxing-game.jpg">
+                  <img
+                    src="/screenshots/boxing-game-thumb.jpg"
+                    srcset="/screenshots/boxing-game-thumb.jpg 480w, /screenshots/boxing-game-medium.jpg 960w, /screenshots/boxing-game.jpg 1600w"
+                    sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
+                    alt=""
+                    width="480"
+                    height="270"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="shot-caption">拳击游戏。玩家指挥蓝方拳手何时进退、何时出拳，电脑对手则指挥红方拳手。两名拳手的身体动作，都由 AI 完成。</span>
+                </a>
+              </li>
+            </ul>
+
+            <h2>AI 如何学会拳击</h2>
+            <p>
+              做什么动作，不由 AI 决定。玩家用按键来选；另一名拳手的动作，则由电脑对手按简单的规则来选。AI 的任务是把这些动作做出来，而且不能摔倒。
+            </p>
+            <p>
+              它是一个神经网络，每秒工作 30 次。每一次，它都会读取两名拳手的身体状态和按下的按键，再告诉自己控制的拳手，每个关节该往哪里动。剩下的就交给模拟的肌肉。这个网络约有 24 万个参数，小到在手机上也能运行。
+            </p>
+            <p>
+              它的学习方式是强化学习，具体方法叫 PPO：它尝试各种动作，有效的就能得分。重拳击中头部会加分，摔倒会扣分。两名拳手都由同一个 AI 控制，所以无论哪一方犯错，它都能从中学习。
+            </p>
+            <p>
+              起初，它在我的游戏里练习，每次同时打 24 场比赛，速度很慢。于是，我把练习搬到了 MuJoCo（一款用于机器人研究的高速物理模拟器），编程智能体在里面复刻了拳手。在那里，AI 用我笔记本电脑的显卡练习，同时打 2048 场比赛。现在，一分钟的练习量就超过了以前的一小时。
+            </p>
+            <p>
+              有两项技能，光靠它自己尝试很难摸索出来：打直拳，以及从地上站起来。于是，编程智能体算出了一套标准的出拳动作，又训练了第二个 AI，专门负责从地上站起来。第一个 AI 先模仿这两项技能，再到完整的比赛中练习。
+            </p>
+
+            <h3>每个版本都打同样的 100 场比赛</h3>
+            <p>
+              新版本可能在一方面进步，却在另一方面退步。所以每个版本都要打同样的 100 场测试赛，由脚本在相同的时刻按下相同的按键。
+            </p>
+            <figure class="chart" aria-labelledby="chart-versions">
+              <figcaption id="chart-versions" class="chart-title">四个上线版本在同样 100 场测试赛中的表现</figcaption>
+              <div class="chart-pair">
+                <div>
+                  <p class="chart-sub">有拳手未被 KO 却倒地的场数</p>
+                  <div class="bars">
+                    <div class="bar-row">
+                      <span class="bar-label">12&nbsp;月&nbsp;4&nbsp;日</span>
+                      <span class="bar-track"><span class="bar" style="--v: 6"></span></span>
+                      <span class="bar-value">6</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">12&nbsp;月&nbsp;8&nbsp;日</span>
+                      <span class="bar-track"><span class="bar" style="--v: 91"></span></span>
+                      <span class="bar-value">91</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">12&nbsp;月&nbsp;14&nbsp;日</span>
+                      <span class="bar-track"><span class="bar" style="--v: 11"></span></span>
+                      <span class="bar-value">11</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">12&nbsp;月&nbsp;21&nbsp;日</span>
+                      <span class="bar-track"><span class="bar bar-accent" style="--v: 8"></span></span>
+                      <span class="bar-value">8</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <p class="chart-sub">命中头部的平均拳速</p>
+                  <div class="bars">
+                    <div class="bar-row">
+                      <span class="bar-label">12&nbsp;月&nbsp;4&nbsp;日</span>
+                      <span class="bar-track"><span class="bar" style="--v: 56"></span></span>
+                      <span class="bar-value">5.6 米/秒</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">12&nbsp;月&nbsp;8&nbsp;日</span>
+                      <span class="bar-track"><span class="bar" style="--v: 85"></span></span>
+                      <span class="bar-value">8.5 米/秒</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">12&nbsp;月&nbsp;14&nbsp;日</span>
+                      <span class="bar-track"><span class="bar" style="--v: 52"></span></span>
+                      <span class="bar-value">5.2 米/秒</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">12&nbsp;月&nbsp;21&nbsp;日</span>
+                      <span class="bar-track"><span class="bar bar-accent" style="--v: 64"></span></span>
+                      <span class="bar-value">6.4 米/秒</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+            <p>
+              第二个版本出拳快得多，但几乎每场比赛都有拳手摔倒。不过它还是上线了，作为手工编写的动作之外的一个可选项。第三个版本在 MuJoCo 中练习，又站稳了，但出拳很慢。第四个版本摔倒的次数和第三个差不多，但出拳时会用上肩膀和髋部的力量，所以一记重拳就能击倒对手。如今，游戏里用的就是它。
+            </p>
+            <p>
+              拳手摔倒的次数还是太多。每次改动游戏，这个数字都会变化：在最近几次检查中，100 场比赛里有 8 到 17 场出现拳手摔倒。被对手打倒也算在内，除非是被 KO。
+            </p>
+
+            <h3>第四个版本之前遇到的两个问题</h3>
+            <ul>
+              <li>
+                <strong>游戏里比练习时摔得更多。</strong>同一个 AI，在我的游戏里摔倒的次数，比在 MuJoCo 里练习时多得多。我试玩时看到，拳手单腿着地，向前滑动。我怀疑问题出在物理引擎，而不是 AI。编程智能体在两个模拟器里运行了同样的比赛，找到了原因：以前手工编写动作时留下的旧代码，还在推动拳手的脚。关掉这段代码后，没有做任何新的训练，摔倒次数就降到了原来的三分之一左右。
+              </li>
+              <li>
+                <strong>得分规则的漏洞。</strong>AI 不好好出拳，而是每秒抖动手肘 15 次。我怀疑它找到了得分规则的漏洞，它的动作记录也证实了这一点：越早打中，得分越高，所以快速碰一下就很划算。编程智能体修改了这条规则，并给 AI 示范了直拳动作。此后，它击中头部的频率提高到了原来的两倍以上。
+              </li>
+            </ul>
 
             <h2>一次改动的检查流程</h2>
             <figure class="flow" aria-labelledby="flow-caption">
@@ -81,7 +194,7 @@
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/search.svg --></span>
                   <span class="step-name">借鉴他人</span>
-                  <span class="step-desc">在自己设计修复方案之前，智能体会先查看开源引擎和研究论文是怎样解决这个问题的。</span>
+                  <span class="step-desc">在自己设计修复方案之前，编程智能体会先查看开源引擎和研究论文是怎样解决这个问题的。</span>
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/code.svg --></span>
@@ -91,7 +204,7 @@
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/list-checks.svg --></span>
                   <span class="step-name">重放测试</span>
-                  <span class="step-desc">每个挥击测试都运行 45 次，每次的落点和骨骼强度都略有不同。</span>
+                  <span class="step-desc">每个击打测试都由脚本运行 45 次，每次的落点和骨骼强度都略有不同。拳手还要打完那 100 场测试赛。</span>
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/book.svg --></span>
@@ -100,50 +213,33 @@
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/image.svg --></span>
-                  <span class="step-name">我看画面评判</span>
-                  <span class="step-desc">智能体给我看真实应用中的截图。之后，这次改动才会上线。</span>
+                  <span class="step-name">我看录像评判</span>
+                  <span class="step-desc">编程智能体给我看真实游戏中的截图和录像。之后，这次改动才会上线。</span>
                 </li>
               </ol>
               <ul class="sidecars">
                 <li><strong>浏览器与桌面端</strong>浏览器版必须给出与 Windows 应用完全相同的结果</li>
-                <li><strong>真实尺寸</strong>假人按身高 1.75 米的成年人设定，大锤和球棒都有真实的重量</li>
+                <li><strong>真实尺寸</strong>每名拳手都按身高 1.75 米的成年人设定，大锤和球棒都有真实的重量</li>
                 <li><strong>声音</strong>每一声闷响和断裂声都根据物理模拟实际发生的情况合成，没有使用任何录音</li>
               </ul>
               <figcaption id="flow-caption">
-                这是一次改动从我指出问题到发布上线的全过程。智能体的书面规则要求每一项检查都必须通过。
+                这是一次改动从我指出问题到发布上线的全过程。书面规则告诉编程智能体，上线前必须通过哪些检查。
               </figcaption>
             </figure>
-            <ul class="shots">
-              <li>
-                <a class="shot" href="/screenshots/body-physics-app.jpg">
-                  <img
-                    src="/screenshots/body-physics-app-thumb.jpg"
-                    srcset="/screenshots/body-physics-app-thumb.jpg 480w, /screenshots/body-physics-app-medium.jpg 960w, /screenshots/body-physics-app.jpg 1280w"
-                    sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
-                    alt=""
-                    width="480"
-                    height="270"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="shot-caption">游戏画面：当前手持大锤，操作按钮排在底部</span>
-                </a>
-              </li>
-            </ul>
             <ul class="shots">
               <li>
                 <a class="shot" href="/screenshots/body-physics-layers.jpg">
                   <img
                     src="/screenshots/body-physics-layers-thumb.jpg"
-                    srcset="/screenshots/body-physics-layers-thumb.jpg 480w, /screenshots/body-physics-layers-medium.jpg 960w, /screenshots/body-physics-layers.jpg 998w"
+                    srcset="/screenshots/body-physics-layers-thumb.jpg 480w, /screenshots/body-physics-layers-medium.jpg 960w, /screenshots/body-physics-layers.jpg 1124w"
                     sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
                     alt=""
                     width="480"
-                    height="385"
+                    height="384"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="shot-caption">玩家看到的身体，以及仅用于检查的内部视图：肌肉网格和下面的骨骼</span>
+                  <span class="shot-caption">玩家看到的身体，以及仅用于检查的透视视图，可以看到里面的肌肉和骨骼</span>
                 </a>
               </li>
             </ul>
@@ -152,41 +248,42 @@
                 <a class="shot" href="/screenshots/body-physics-bruise.jpg">
                   <img
                     src="/screenshots/body-physics-bruise-thumb.jpg"
-                    srcset="/screenshots/body-physics-bruise-thumb.jpg 480w, /screenshots/body-physics-bruise-medium.jpg 960w, /screenshots/body-physics-bruise.jpg 1048w"
+                    srcset="/screenshots/body-physics-bruise-thumb.jpg 480w, /screenshots/body-physics-bruise-medium.jpg 960w, /screenshots/body-physics-bruise.jpg 1044w"
                     sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
                     alt=""
                     width="480"
-                    height="339"
+                    height="294"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="shot-caption">用大锤以中等力度击打上臂后，皮肤立刻发红（左）。17&nbsp;分钟后，瘀伤已完全显现，和真实的瘀伤一样（右）。骨头没有折断。</span>
+                  <span class="shot-caption">用大锤以中等力度击打背部后，皮肤立刻发红（左）。模拟时间过去 17&nbsp;分钟后，瘀伤已完全显现（右）。骨头没有折断。</span>
                 </a>
               </li>
             </ul>
 
             <h2>亲自试玩</h2>
             <p>
-              游戏直接在浏览器中运行，手机上也能玩，无需安装任何东西。游戏中会出现模拟的损伤，包括血液。
+              游戏直接在浏览器中运行，手机上也能玩，无需安装任何东西。您可以和电脑对打，也可以和朋友对打：共用一个键盘、使用游戏手柄，或者用两部手机都行。在沙盒里，您可以拿大锤、球棒和刀在一名拳手身上试试。游戏和沙盒中都会出现模拟的损伤，包括血液。
             </p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/">在浏览器中试玩</a>
+              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/fight/">玩拳击游戏</a>
+              <a class="btn" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/">打开沙盒</a>
             </div>
-            <a class="video-card" href="https://www.youtube.com/watch?v=YSuN8D9t4ZI">
+            <a class="video-card" href="https://www.youtube.com/watch?v=A0crxeqfIg4">
               <span class="video-play" aria-hidden="true"><!-- include: partials/icons/play.svg --></span>
               <span class="video-text">
-                <strong>在 YouTube 上观看 4 分钟的更新视频</strong>
-                <span>2026&nbsp;年&nbsp;10&nbsp;月的版本：大锤先在手臂上留下瘀伤，接着造成骨折。</span>
+                <strong>在 YouTube 上观看 42 秒视频</strong>
+                <span>AI 如何学会从地上站起来。</span>
               </span>
             </a>
 
             <h2>设计决策</h2>
             <ul>
               <li>
-                <strong>测试写明现实中的结果。</strong>我不是医生，也不是物理学家，所以光看一个数字，对我来说说明不了什么。每项测试都写明真人身上会发生什么，以及这一结论出自哪项研究。例如，缓慢的推压绝不会导致骨折，刀也绝不会让手臂或腿部的骨头折断。
+                <strong>测试写明现实中的结果。</strong>我不是医生，也不是物理学家，所以光看一个数字，对我来说说明不了什么。每项损伤测试都写明真人身上会发生什么，以及这一结论出自哪项研究。例如，缓慢的推压绝不会导致骨折，刀也绝不会让手臂或腿部的骨头折断。
               </li>
               <li>
-                <strong>真实的击打各不相同。</strong>每个挥击测试都运行 45 次，落点会略微偏移，骨骼也会调弱或调强。现实中“有时”才会发生的损伤，必须只在其中一部分运行中出现，而不是每次都出现。
+                <strong>真实的击打各不相同。</strong>每个击打测试都由脚本运行 45 次，落点会略微偏移，骨骼也会调弱或调强。研究很少给出确切的发生率，所以每项检查都用一个词来描述频率：从不、很少、有时、通常或总是。现实中“有时”才会发生的损伤，必须只在其中一部分运行中出现，而不是每次都出现。
               </li>
             </ul>
             <figure class="viz viz-wide sweep" aria-labelledby="sweep-title">
@@ -209,41 +306,46 @@
               </div>
               <div class="viz-side">
                 <ol class="viz-steps">
-                  <li><strong>多个落点。</strong>同一次挥击反复运行，落点沿着手臂、也横跨手臂稍作移动。每个方格代表一次运行。</li>
-                  <li><strong>更弱和更强的骨骼。</strong>同样的落点，再分别用稍弱和稍强的骨骼运行，因为每个人的骨骼都不一样。这样一共是 45 次运行。</li>
-                  <li><strong>先计数，再对照。</strong>研究表明，这种击打有时会造成骨折。所以在 45 次运行中，骨头必须在部分运行中折断，但不能全部折断。这里折断了 16 次，所以测试通过。</li>
+                  <li><strong>多次微调位置。</strong>同一次挥击反复运行，每次沿挥击方向稍作移动，或向两侧稍作偏移。每个方格代表一次运行。</li>
+                  <li><strong>更弱和更强的骨骼。</strong>同样的挥击，再分别用稍弱和稍强的骨骼运行，因为每个人的骨骼都不一样。这样一共是 45 次运行。</li>
+                  <li><strong>先计数，再对照。</strong>研究表明，这种击打有时会造成骨折。所以在 45 次运行中，骨头必须在部分运行中折断，但不能全部折断。这里折断了 9 次，所以测试通过。</li>
                 </ol>
-                <p class="viz-note">示意图：这 45 次运行按真实测试的方式设置，但结果是虚构的。</p>
+                <p class="viz-note">2026&nbsp;年&nbsp;12&nbsp;月其中一项测试的真实结果：大锤以每秒约 3 米的速度挥向抬起的前臂。</p>
               </div>
             </figure>
             <ul>
               <li>
-                <strong>看画面，不看数字。</strong>应用可以自动保存截图和逐帧画面。我根据这些图片评判每一处画面上的改动；测试漏掉的问题，会变成一项新的测试。
+                <strong>电脑不作弊。</strong>电脑对手只知道玩家也能看到的信息，绝不会知道玩家按了哪个键；它的反应也和真人一样，会慢一拍。出拳快到谁都来不及反应，所以电脑会留意对方出拳前的脚步。
               </li>
               <li>
-                <strong>浏览器版必须与桌面版一致。</strong>一个脚本会分别在 Windows 应用和浏览器中运行每一项测试，再比较结果。有一次，两边的结果只差了一处瘀伤。智能体追查到，原因是一个数学函数在不同平台上的舍入方式不同，于是把它换掉了。
+                <strong>看录像，不看数字。</strong>游戏可以自动截图和录像。我根据这些画面评判每一处视觉上的改动；测试漏掉的问题，会变成一项新的测试。
               </li>
               <li>
-                <strong>先借鉴，再实测。</strong>刀口张开的方式借鉴自开源物理引擎 Rapier。血液沿皮肤流下的方式借鉴自游戏 Overgrowth。我曾尝试把整个模拟迁移到 Rapier 上。它运行得更快，但通过的测试更少，所以我保留了自己的引擎。
+                <strong>浏览器版必须与桌面版一致。</strong>一个脚本会分别在 Windows 应用和浏览器中运行每一项测试，再比较结果。有一次，两边的结果只差了一处瘀伤。编程智能体追查到，原因是一个数学函数在不同平台上的舍入方式不同，于是把它换掉了。
+              </li>
+              <li>
+                <strong>先借鉴，再实测。</strong>皮肤撕裂的模拟方法借鉴自开源物理引擎 Rapier，皮肤上血液的模拟方法借鉴自游戏 Overgrowth。我曾尝试把整个模拟迁移到 Rapier 上。它运行得更快，但通过的测试更少，所以我保留了自己的引擎。
               </li>
             </ul>
 
             <h2>状态</h2>
             <ul class="metric-grid">
-              <li><span class="num">27 个</span><span class="lbl">挥击测试，每次改动后都会重放</span></li>
-              <li><span class="num">45 次</span><span class="lbl">每个挥击测试的运行次数，落点和骨骼强度每次都不同</span></li>
+              <li><span class="num">100 场</span><span class="lbl">测试赛，每个新版本上线前都要打完</span></li>
+              <li><span class="num">61/63 项</span><span class="lbl">损伤检查与研究相符，2026&nbsp;年&nbsp;12&nbsp;月的结果</span></li>
               <li><span class="num">60 步/秒</span><span class="lbl">物理模拟每秒计算的步数，在访问者自己的设备上运行</span></li>
             </ul>
             <p>
-              截至 2026&nbsp;年&nbsp;10&nbsp;月，几乎每种损伤的发生频率都与研究结果大致相符。测试报告会列出引擎目前还达不到的检查项。例如，球棒自上而下击中肩膀时，从来不会造成锁骨骨折，而在现实中通常会。
+              测试报告列出了仍未通过的两项检查。两项的原因相同：拳手的腹部凹陷得太深。所以重拳打在腹部时，经常会撕裂皮肤，而在现实中只会留下瘀伤。
             </p>
             <p>
-              代码、测试以及它们所依据的研究，都已在
-              <a href="https://github.com/AzizjonKasimov/realistic-human-body-deformation-physics">GitHub</a> 上公开。
+              这个 AI 还有很多东西要学。它会移动、会出拳，也会从地上站起来，但不会格挡，也不会下蹲躲闪；玩家只要飞快地连按出拳键，就能打败每一个对手。
+            </p>
+            <p>
+              代码、测试以及它们所依据的研究，都已在 GitHub 上公开，包括<a href="https://github.com/AzizjonKasimov/realistic-human-body-deformation-physics">物理引擎</a>和<a href="https://github.com/AzizjonKasimov/realistic-physics-fight">拳击游戏</a>。
             </p>
 
             <p class="callout">
-              除了一处瘀伤，本页的图片展示的都是尚未受到任何击打的身体。游戏本身会显示模拟的损伤，包括血液。
+              除了一处瘀伤，本页的图片都没有展示损伤。游戏和沙盒会显示模拟的损伤，包括血液。
             </p>
           </div>
 

@@ -5,14 +5,14 @@
     <title>可导入银行流水的 AI 记账应用 — Azizjon Kasimov</title>
     <meta
       name="description"
-      content="项目案例：一款我每天都在用的 Android 记账应用。代码从银行的 Excel 文件中读取每一笔金额和日期，AI 选择类别，每一行在保存前都由我检查。"
+      content="项目案例：我用来管理自己收支的 Android 记账应用。代码从银行的 Excel 文件中读取每一笔金额和日期，AI 选择类别，每一行在保存前都由我检查。"
     />
     <link rel="canonical" href="https://azizjonkasimov.github.io/zh/work/expense-tracker/" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="可导入银行流水的 AI 记账应用 — 项目案例" />
     <meta
       property="og:description"
-      content="代码读取数字，AI 选择类别，每一行都由我检查。这是一款我每天都在用的个人应用，附有演示视频。"
+      content="代码读取数字，AI 选择类别，每一行都由我检查。这是一款我一直在用的个人应用，任何人都能在浏览器中试用演示版。"
     />
     <meta property="og:url" content="https://azizjonkasimov.github.io/zh/work/expense-tracker/" />
   </head>
@@ -24,7 +24,7 @@
         <header class="case-hero container">
           <a class="back-link" href="/zh/#how-i-build">← 工作方式</a>
           <div class="card-meta">
-            <span class="badge badge-prod">日常使用中</span>
+            <span class="badge badge-prod">持续使用中</span>
             <span class="mono">个人项目 · 2026</span>
           </div>
           <h1>可导入银行流水的 AI 记账应用</h1>
@@ -38,7 +38,7 @@
             </div>
             <div>
               <dt>状态</dt>
-              <dd>我从 2026&nbsp;年&nbsp;4&nbsp;月起每天使用它。代码不公开，所以由一段使用示例数据的演示视频来展示它的实际运行。</dd>
+              <dd>我从 2026&nbsp;年&nbsp;4&nbsp;月起一直在用它。代码不公开，但任何人都能在浏览器中试用演示版。</dd>
             </div>
             <div>
               <dt>技术栈</dt>
@@ -46,7 +46,7 @@
             </div>
             <div>
               <dt>规模</dt>
-              <dd>两年间约 1000 笔交易，包括我从旧应用迁移过来的历史记录</dd>
+              <dd>两年间超过 1800 笔交易，包括我从旧应用迁移过来的历史记录</dd>
             </div>
           </dl>
         </header>
@@ -92,7 +92,7 @@
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/list-checks.svg --></span>
                   <span class="step-name">我逐行检查</span>
-                  <span class="step-desc">我标记由谁付款：I Pay Full（我付全款）、Half（各付一半）或 She Pays（她付）。我可以修改任何字段，也可以跳过某一行。</span>
+                  <span class="step-desc">我标记由谁付款：I Pay Full（我付全款）、Half（各付一半）或 She Pays（她付）。我可以修改某一行，也可以跳过它。</span>
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/send.svg --></span>
@@ -137,16 +137,16 @@
                   <code lang="ko">2026-09-23 11:52 - 쿠팡(쿠페이)_KCP — A4 복사용지 500매 [Printing &amp; scanning] - 6,400 KRW (total: 12,800 KRW)</code>
                 </li>
               </ol>
-              <figcaption id="trace-caption">取自应用示例数据的一行虚构记录，用来演示各个步骤。</figcaption>
+              <figcaption id="trace-caption">一行虚构的记录，用来演示各个步骤。</figcaption>
             </figure>
 
             <h2>设计决策</h2>
             <ul>
               <li>
-                <strong>数字交给代码处理。</strong>有一次，AI 把我的账户余额当成了收入。现在，每一笔金额和日期都由代码读取，金额的正负号决定这一行是收入还是支出。AI 只选择类别，所以它改变不了任何总额。
+                <strong>数字交给代码处理。</strong>有一次，AI 把我的账户余额当成了收入。现在，银行文件中的每一笔金额和日期都由代码读取，金额的正负号决定这一行是收入还是支出。AI 只选择类别，所以它改变不了任何总额。
               </li>
               <li>
-                <strong>更好的输入胜过更好的提示词。</strong>Coupang 的扣款在流水上看起来几乎一模一样，所以任何提示词都没法把它们分好类。把每笔扣款与对应的订单邮件匹配之后，AI 就拿到了真实的商品名称。只有当收据的总额与扣款金额相等，并且邮件与扣款的时间相差不超过两小时，这张收据才算数。
+                <strong>更好的输入胜过更好的提示词。</strong>Coupang 的扣款在流水上看起来几乎一模一样，所以任何提示词都没法把它们分好类。把每笔扣款与对应的订单邮件匹配之后，AI 就拿到了真实的商品名称。只有当收据的总额与扣款金额相等，并且邮件与扣款的时间相差不超过两小时，这张收据才算数。AI 还会读取我转账时写的备注，比如“牙科治疗”。
               </li>
             </ul>
             <figure class="viz viz-wide receipts" aria-labelledby="receipts-title">
@@ -184,22 +184,28 @@
                 <strong>绝不静默失败。</strong>如果 AI 调用失败，或者它给出的类别不在列表里，就由本地规则为这些行分类，并有提醒说明原因。如果某一行怎么也分不了类，它会保持为“Unknown”（未知），等我来修正。
               </li>
               <li>
-                <strong>决策来自真实数据。</strong>退款过去会被算作收入。在我自己的流水中，17 笔 Coupang 退款里有 10 笔恰好只对应一笔之前的扣款。所以现在，应用会自动把这些退款从对应的那笔购买中扣除，其余的留给我手动匹配。
+                <strong>决策来自真实数据。</strong>退款过去会被算作收入。在我自己的流水中，17 笔 Coupang 退款里有 10 笔恰好只对应一笔之前的扣款。所以现在，应用会自动把这些退款从对应的那笔购买中扣除。如果是部分退款，要恰好只有一张收据上有这个价格的商品，应用才会把它从那笔订单中扣除。其余的由我手动匹配。
               </li>
               <li>
-                <strong>默认保护隐私。</strong>数据保存在手机上。导入时，只有流水的文本会经由我自己的网关发送给 AI。备份存放在一个私有 GitHub 仓库中，从不包含密码或令牌。
+                <strong>默认保护隐私。</strong>数据保存在手机上。导入时，只有流水的文本和匹配到的商品名称会经由我自己的网关发送给 AI。备份存放在一个私有 GitHub 仓库中，从不包含密码或令牌。
               </li>
             </ul>
 
-            <h2>实际演示</h2>
+            <h2>亲自试用</h2>
+            <p>
+              演示版在您的浏览器中运行这款应用的一个副本，手机和电脑都能用。它只显示示例数据，AI 的回答也是预先保存好的，所以您在里面做的任何操作都不会发送给 AI。
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/expenses-demo/">在浏览器中试用演示版</a>
+            </div>
             <a class="video-card" href="https://www.youtube.com/watch?v=8pA2G70gYdI">
               <span class="video-play" aria-hidden="true"><!-- include: partials/icons/play.svg --></span>
               <span class="video-text">
                 <strong>在 YouTube 上观看 12 分钟的演示视频</strong>
-                <span>视频展示的是应用的演示模式，只使用示例数据。</span>
+                <span>我在演示模式下讲解这款 Android 应用，只使用示例数据。</span>
               </span>
             </a>
-            <p class="shots-note">截图来自应用的演示模式，其中只有示例数据。</p>
+            <p class="shots-note">截图来自演示版，其中只有示例数据。</p>
             <ul class="shots shots-phone">
               <li>
                 <a class="shot" href="/screenshots/expenses-review.jpg">
@@ -251,14 +257,13 @@
             <h2>结果</h2>
             <ul class="metric-grid">
               <li><span class="num">40–100 小时</span><span class="lbl">每年节省的时间，据我自己估算</span></li>
-              <li><span class="num">约 1000 笔</span><span class="lbl">已记录的交易，涵盖两年的历史</span></li>
-              <li><span class="num">每日</span><span class="lbl">自 2026&nbsp;年&nbsp;4&nbsp;月起一直在用</span></li>
+              <li><span class="num">1800+ 笔</span><span class="lbl">已记录的交易，涵盖两年的历史</span></li>
+              <li><span class="num">5–10 分钟</span><span class="lbl">完成一次导入，而手动记账要 30 到 60 分钟</span></li>
             </ul>
-            <p>过去，每次更新要花 30 到 60 分钟。现在，一次导入只要 5 到 10 分钟。</p>
             <p>按类别看清自己的支出，也帮我省下了钱。</p>
 
             <p class="callout">
-              这款应用的代码不公开。视频和截图展示的都是演示模式，它使用示例数据运行。
+              这款应用的代码不公开。演示版、视频和截图都只展示示例数据。
             </p>
           </div>
 
@@ -269,7 +274,7 @@
             </a>
             <a class="next" href="/zh/work/body-physics/">
               <span class="dir">下一个 →</span>
-              <span class="ttl">对照损伤研究检验的人体物理引擎</span>
+              <span class="ttl">学会拳击的 AI，运行在我自己的物理引擎上</span>
             </a>
           </nav>
 

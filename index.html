@@ -32,6 +32,7 @@
           "LLM systems",
           "Retrieval-augmented generation",
           "Vector search",
+          "Reinforcement learning",
           "MLOps",
           "AWS",
           "Python"
@@ -68,8 +69,9 @@
               I build AI systems that run in production: LLM and vector search, data pipelines on AWS, and MLOps.
             </p>
             <p class="sub">
-              I have spent 2+ years building and running AI/ML systems. Most recently I was the only AI/ML engineer at
-              an online store for used auto parts. Before that, I led the AI team at a renewable-energy company.
+              I have spent 2+ years building and running AI/ML systems. I led the AI team at a renewable-energy
+              company, and then I was the only AI/ML engineer at an online store for used auto parts until July 2026.
+              Now I am teaching an AI to box in my own browser game.
             </p>
             <p class="availability">
               I live in Daejeon, South Korea, and I am looking for AI/ML engineering roles in South Korea first.
@@ -270,7 +272,7 @@
           <p>
             Since April 2026 I write most software by directing coding agents, Claude Code and Codex. The agents are
             fast. The rules, project notes, and checks I put around them keep the work reliable.
-            <span class="wide-only">An app I use myself and a physics engine anyone can play show the result.</span>
+            <span class="wide-only">An app I use myself and a boxing game anyone can play show the result.</span>
           </p>
         </div>
 
@@ -278,7 +280,7 @@
           <article class="card card-link">
             <div class="card-art" aria-hidden="true"><!-- include: partials/art/expense-tracker.svg --></div>
             <div class="card-meta">
-              <span class="badge badge-prod">In daily use</span>
+              <span class="badge badge-prod">In regular use</span>
               <span class="mono">Personal project · 2026</span>
             </div>
             <h3><a href="/work/expense-tracker/">AI expense tracker with bank-statement import</a></h3>
@@ -301,20 +303,24 @@
           <article class="card card-link">
             <div class="card-art" aria-hidden="true"><!-- include: partials/art/body-physics.svg --></div>
             <div class="card-meta">
-              <span class="badge badge-proto">Prototype</span>
+              <span class="badge badge-proto">Playable prototype</span>
               <span class="mono">Personal project · public code · 2026</span>
             </div>
-            <h3><a href="/work/body-physics/">A body physics engine, checked against injury research</a></h3>
+            <h3><a href="/work/body-physics/">An AI that learned to box, on my own physics engine</a></h3>
             <p>
-              Skin, muscle, and bone respond to each blow through real physics, right in the browser.
-              <span class="wide-only">I can't judge physics numbers, so each test names the real outcome and the study
-              behind it.</span>
+              You box against the computer, right in the browser. One AI drives the muscles of both boxers, and it
+              learned mostly by practicing. <span class="wide-only">It practiced in more than 2,000 fights at once, on
+              my laptop. There are no recorded animations.</span>
             </p>
-            <p class="result wide-only">Every change replays each test swing 45 ways before it goes live.</p>
+            <p class="result wide-only">
+              Every new version plays the same 100 test fights. In the second version, a boxer fell over in 91 of them.
+              Now it is fewer than 20.
+            </p>
             <ul class="tags" aria-label="Technologies">
-              <li>Physics simulation</li>
+              <li>Reinforcement learning</li>
+              <li>PyTorch</li>
+              <li>MuJoCo</li>
               <li>WebAssembly</li>
-              <li>Test automation</li>
               <li>Claude Code</li>
             </ul>
             <span class="card-cta" aria-hidden="true">Read the case study <span>→</span></span>
@@ -328,13 +334,14 @@
               <div class="card-meta"><span class="mono">Private repo · 2026</span></div>
               <h3>Shared rules for coding agents</h3>
               <p>
-                I keep one central set of rules and project notes, and 19 projects load it: 9 at work and 10 personal.
-                Claude Code and Codex read the same standards and pick up the context of earlier sessions. An agent that
-                cannot load the rules must stop and ask.
+                I keep one central set of rules and project notes, and all my projects load it. Claude Code and Codex
+                read the same standards and pick up the context of earlier sessions. An agent that cannot load the rules
+                must stop and tell me.
               </p>
               <p>
-                The rules make agents keep changes small, update the docs, and never read secrets or touch production
-                databases. A task counts as done only after a real end-to-end check passes.
+                I often run several agents at once, and the rules keep them from overwriting each other's work. Agents
+                must keep changes small, update the docs, and never read secrets or change a production database. A
+                change to a running system counts as done only after a real end-to-end check.
               </p>
             </article>
 
@@ -342,8 +349,8 @@
               <div class="card-meta"><span class="mono">Private repo · 2026</span></div>
               <h3>Private AI gateway</h3>
               <p>
-                A small service, backed by Claude, that gives all my apps one AI endpoint. It accepts OpenAI-style
-                requests, so existing clients work unchanged, and it returns output that matches a JSON Schema.
+                A small service, backed by Claude, that gives my apps one AI endpoint. It accepts OpenAI-style requests,
+                so most existing clients work unchanged. When an app sends a JSON Schema, the output matches it.
               </p>
               <p>
                 It can also run an agent loop: the model decides which tool to call, but the calling app runs the tool on
@@ -355,9 +362,11 @@
               <div class="card-meta"><span class="mono">Android · 2026</span></div>
               <h3>Android apps built entirely with AI agents</h3>
               <p>
-                Besides the expense tracker Sorted, the agents built Notes and Life Simulator. The apps update themselves
-                from signed GitHub Releases.
+                Besides the expense tracker Sorted, the agents built Notes and Life Simulator, a small text game. In
+                Notes, I type or say something, and an AI assistant files it in my notes. I can undo each of its
+                changes.
               </p>
+              <p>The apps get their updates from signed GitHub Releases.</p>
               <ul class="card-links">
                 <li><a href="https://github.com/AzizjonKasimov/note-taking-app">Notes</a></li>
                 <li><a href="https://github.com/AzizjonKasimov/life_simulator_app">Life Simulator</a></li>
@@ -368,7 +377,9 @@
 
           <p class="note">
             Earlier ML work includes image classifiers that grade diabetic retinopathy, built for freelance clients, and
-            reinforcement-learning experiments for solar forecasting. More is on
+            reinforcement-learning experiments for solar forecasting. I also published
+            <a href="https://github.com/AzizjonKasimov/public-mirror">public-mirror</a>, an open-source tool that makes a
+            public copy of a private repository and stops if anything in it still looks private. More is on
             <a href="https://github.com/AzizjonKasimov?tab=repositories">GitHub</a>.
           </p>
         </details>
@@ -488,7 +499,7 @@
               <dt>Machine learning</dt>
               <dd>
                 PyTorch, TensorFlow, scikit-learn, Hugging Face, spaCy (NER), time-series forecasting, anomaly detection,
-                computer vision
+                computer vision, reinforcement learning
               </dd>
             </div>
             <div class="skill-row">
@@ -557,10 +568,19 @@
                 <li>
                   <a class="what" href="https://www.facebook.com/people/Daejeon-Global-Tech-Coffee/61574706492153/">Daejeon Global Tech Coffee</a>
                   <span class="who">
-                    I co-founded and co-organize an English-friendly meetup in Daejeon for people in tech, AI, and data. Later sessions added
-                    a screen for code and AI-agent demos.
+                    I co-founded and co-organize an English-friendly meetup in Daejeon for people in tech, AI, and data.
+                    We held 18 meetups in 2026. Now each one starts with short talks by people from the community. In
+                    December I gave one about my boxing game.
                   </span>
                   <span class="when">Since January 2026</span>
+                </li>
+                <li>
+                  <a class="what" href="https://seoul.aitinkerers.org/">AI Tinkerers Seoul</a>
+                  <span class="who">
+                    I co-organize the Seoul chapter of a global community where people who build with AI show each other
+                    working code. I led the promotion of its November demo night at the AWS office in Seoul.
+                  </span>
+                  <span class="when">Since autumn 2026</span>
                 </li>
               </ul>
             </details>

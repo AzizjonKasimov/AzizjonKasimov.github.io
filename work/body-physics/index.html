@@ -2,17 +2,17 @@
 <html lang="en">
   <head>
     <!-- include: partials/head.html -->
-    <title>A body physics engine, checked against injury research — Azizjon Kasimov</title>
+    <title>An AI that learned to box, on my own physics engine — Azizjon Kasimov</title>
     <meta
       name="description"
-      content="Case study: a 2D physics engine where skin, muscle, and bone respond to each blow, playable in the browser. AI coding agents wrote it, and every test names the real outcome and the study behind it."
+      content="Case study: a boxing game in the browser where one AI drives the muscles of both boxers. It learned mostly by practicing, in more than 2,000 fights at once. The game's physics is checked against injury research."
     />
     <link rel="canonical" href="https://azizjonkasimov.github.io/work/body-physics/" />
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="A body physics engine, checked against injury research — case study" />
+    <meta property="og:title" content="An AI that learned to box, on my own physics engine — case study" />
     <meta
       property="og:description"
-      content="I can't judge physics numbers, so each test names the real outcome and its source, and I judge pictures. AI coding agents wrote the engine."
+      content="One AI drives both boxers in a browser game. It learned mostly by practicing, and every new version plays the same 100 test fights. AI coding agents wrote the code."
     />
     <meta property="og:url" content="https://azizjonkasimov.github.io/work/body-physics/" />
   </head>
@@ -24,31 +24,32 @@
         <header class="case-hero container">
           <a class="back-link" href="/#how-i-build">← How I build</a>
           <div class="card-meta">
-            <span class="badge badge-proto">Prototype</span>
+            <span class="badge badge-proto">Playable prototype</span>
             <span class="mono">Personal project · public code · 2026</span>
           </div>
-          <h1>A body physics engine, checked against injury research</h1>
+          <h1>An AI that learned to box, on my own physics engine</h1>
           <p class="lead">
-            I wanted a toy where a body reacts to a blow through real physics, not canned animations. I had never
-            made a game, so I directed AI coding agents to build the engine. Skin, muscle, and bone respond to each
-            blow, and anyone can try it in a browser.
+            I wanted a small game where a body reacts to a hit through real physics, not ready-made animations. I had never
+            made a game, so I directed AI coding agents to build the physics engine. It has grown into a boxing game
+            that anyone can play in a browser. One AI, which learned mostly by practicing, drives the muscles of both
+            boxers.
           </p>
           <dl class="glance">
             <div>
               <dt>My role</dt>
-              <dd>I set the goals and judged the results. Coding agents wrote the code under my rules and checks, Claude Code since October 2026.</dd>
+              <dd>I set the goals, decided what the AI gets points for, and judged each version by playing it. Coding agents (Claude Code since October 2026) wrote the code and ran the training under my rules and checks.</dd>
             </div>
             <div>
               <dt>Status</dt>
-              <dd>A playable prototype. The browser version has been live since October 2026, and the code is public on GitHub.</dd>
+              <dd>A playable prototype, live in the browser since October 2026. The code is public on GitHub.</dd>
             </div>
             <div>
               <dt>Stack</dt>
-              <dd>One code base for Windows and the browser (WebAssembly), GitHub Pages, Claude Code</dd>
+              <dd>PyTorch and MuJoCo Warp to train the AI, one code base for Windows and the browser (WebAssembly), GitHub Pages, Claude Code</dd>
             </div>
             <div>
               <dt>Scale</dt>
-              <dd>27 scripted test swings, each checked against injury research</dd>
+              <dd>About 300 training runs in three weeks, all on my laptop</dd>
             </div>
           </dl>
         </header>
@@ -57,8 +58,8 @@
           <div class="prose">
             <h2>The problem</h2>
             <p>
-              Games usually show injuries with canned animations and painted-on wounds. I wanted every bruise, cut,
-              and broken bone to come from the physics of the blow itself.
+              Games usually show injuries with ready-made animations and painted-on wounds. I wanted every bruise, cut,
+              and broken bone to come from the physics of the hit itself.
             </p>
             <p>I started in May 2026, after I saw how much coding agents had improved.</p>
 
@@ -68,13 +69,151 @@
               and break, but the layers did not yet work well together, and bones broke along fixed patterns.
             </p>
             <p>
-              At the end of June, the agents rewrote the whole engine. In October 2026 it gained a browser version,
-              and the body became a plain mannequin.
+              At the end of June, the agents rewrote the whole engine. In October 2026 it went live in the browser, and
+              I asked for injuries that match real life. A slow push should only bruise, and a hard swing should break
+              a bone about as often as it does in published studies.
             </p>
             <p>
-              Then I asked for injuries that match real life. A slow push should only bruise, and a hard swing
-              should break a bone about as often as it does in published studies.
+              In November it became a boxing game, with rounds, a referee's count, and a computer opponent. Boxing was
+              the smallest step toward a fighting game, because boxers need no weapons.
             </p>
+            <p>
+              At first the boxers' moves were written by hand, and they were painful for me to watch. In December I let
+              an AI learn the moves instead.
+            </p>
+            <ul class="shots">
+              <li>
+                <a class="shot" href="/screenshots/boxing-game.jpg">
+                  <img
+                    src="/screenshots/boxing-game-thumb.jpg"
+                    srcset="/screenshots/boxing-game-thumb.jpg 480w, /screenshots/boxing-game-medium.jpg 960w, /screenshots/boxing-game.jpg 1600w"
+                    sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
+                    alt=""
+                    width="480"
+                    height="270"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="shot-caption">The boxing game. The player tells the blue boxer when to step and punch, and the computer opponent tells the red one. The AI moves both bodies.</span>
+                </a>
+              </li>
+            </ul>
+
+            <h2>How the AI learned to box</h2>
+            <p>
+              The AI does not choose the moves. The player chooses them with buttons, and for the other boxer, the
+              computer opponent chooses them by simple rules. The AI has to carry them out without falling.
+            </p>
+            <p>
+              It is one neural network that works 30 times a second. Each time, it reads both bodies and the pressed
+              button, and it tells each joint of its boxer where to go. Simulated muscles do the rest. The network has
+              about 240,000 parameters, so it is small enough to run on a phone.
+            </p>
+            <p>
+              It learns through reinforcement learning, with a method called PPO: it tries moves and gets points for what
+              works. A hard punch to the head earns points, and a fall loses them. The same AI drives both boxers, so it
+              learns from the mistakes of both.
+            </p>
+            <p>
+              At first it practiced inside my game, in 24 fights at a time, and that was slow. So I moved the practice to
+              MuJoCo, a fast physics simulator used in robotics research, where the agents built a copy of the boxer.
+              There it practices in 2,048 fights at once on my laptop's graphics card. One minute now gives it more
+              practice than an hour did before.
+            </p>
+            <p>
+              Two skills were too hard to find by trying alone: a straight punch, and getting up from the floor. So the
+              agents worked out a good punch, and they trained a second AI that only gets up. The first AI copied both,
+              and then it practiced them in whole fights.
+            </p>
+
+            <h3>The same 100 fights for every version</h3>
+            <p>
+              A new version can get better at one thing and worse at another. So each one plays the same 100 test fights,
+              in which a script presses the same buttons at the same moments.
+            </p>
+            <figure class="chart" aria-labelledby="chart-versions">
+              <figcaption id="chart-versions" class="chart-title">The four versions that went live, on the same 100 test fights</figcaption>
+              <div class="chart-pair">
+                <div>
+                  <p class="chart-sub">Fights in which a boxer fell without a knockout</p>
+                  <div class="bars">
+                    <div class="bar-row">
+                      <span class="bar-label">Dec 4</span>
+                      <span class="bar-track"><span class="bar" style="--v: 6"></span></span>
+                      <span class="bar-value">6</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Dec 8</span>
+                      <span class="bar-track"><span class="bar" style="--v: 91"></span></span>
+                      <span class="bar-value">91</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Dec 14</span>
+                      <span class="bar-track"><span class="bar" style="--v: 11"></span></span>
+                      <span class="bar-value">11</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Dec 21</span>
+                      <span class="bar-track"><span class="bar bar-accent" style="--v: 8"></span></span>
+                      <span class="bar-value">8</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <p class="chart-sub">Average speed of the punches that hit the head</p>
+                  <div class="bars">
+                    <div class="bar-row">
+                      <span class="bar-label">Dec 4</span>
+                      <span class="bar-track"><span class="bar" style="--v: 56"></span></span>
+                      <span class="bar-value">5.6 m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Dec 8</span>
+                      <span class="bar-track"><span class="bar" style="--v: 85"></span></span>
+                      <span class="bar-value">8.5 m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Dec 14</span>
+                      <span class="bar-track"><span class="bar" style="--v: 52"></span></span>
+                      <span class="bar-value">5.2 m/s</span>
+                    </div>
+                    <div class="bar-row">
+                      <span class="bar-label">Dec 21</span>
+                      <span class="bar-track"><span class="bar bar-accent" style="--v: 64"></span></span>
+                      <span class="bar-value">6.4 m/s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </figure>
+            <p>
+              The second version punched much faster, but a boxer fell in almost every fight. It still went live, as an
+              option beside the hand-written moves. The third practiced in MuJoCo and stood well again, but its punches
+              were slow. The fourth falls about as often as the third, but it puts its shoulder and hips into a punch, so
+              one hard punch can knock the other boxer down. It is the one in the game today.
+            </p>
+            <p>
+              The boxers still fall too often. The number changes with every change to the game: in the latest checks, a
+              boxer fell in 8 to 17 of the 100 fights. A boxer who goes down from a punch counts too, unless it is a
+              knockout.
+            </p>
+
+            <h3>Two problems on the way to the fourth version</h3>
+            <ul>
+              <li>
+                <strong>More falls in the game than in practice.</strong> The same AI fell much more often in my game than
+                in its practice in MuJoCo. When I played it, the boxers slid forward on one leg, and I suspected the
+                physics engine, not the AI. The agents ran the same fights in both simulators and found the cause: old
+                code for the hand-written moves was still pushing the boxers' feet. With that code turned off, the falls
+                dropped to about a third, without any new training.
+              </li>
+              <li>
+                <strong>A loophole in the points.</strong> The AI shook its elbow 15 times a second instead of punching
+                cleanly. I suspected that it had found a loophole in the points, and a recording of its moves showed one:
+                a punch that landed sooner earned more, so a quick touch paid off. The agents changed that rule and showed
+                the AI a straight punch. After that, it hit the head more than twice as often.
+              </li>
+            </ul>
 
             <h2>How a change gets checked</h2>
             <figure class="flow" aria-labelledby="flow-caption">
@@ -97,7 +236,7 @@
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/list-checks.svg --></span>
                   <span class="step-name">Replay the tests</span>
-                  <span class="step-desc">Every scripted swing runs 45 times, with the aim and the bone strength varied a little.</span>
+                  <span class="step-desc">Every scripted hit runs 45 times, with small changes in aim and bone strength. The boxers also play the 100 test fights.</span>
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/book.svg --></span>
@@ -106,50 +245,33 @@
                 </li>
                 <li>
                   <span class="step-icon" aria-hidden="true"><!-- include: partials/icons/image.svg --></span>
-                  <span class="step-name">I judge pictures</span>
-                  <span class="step-desc">The agent shows me screenshots from the real app. Then the change goes live.</span>
+                  <span class="step-name">I judge films</span>
+                  <span class="step-desc">The agent shows me pictures and films from the real game. Then the change goes live.</span>
                 </li>
               </ol>
               <ul class="sidecars">
                 <li><strong>Browser and desktop</strong>The browser must give exactly the same results as the Windows app</li>
-                <li><strong>Real sizes</strong>The figure is a 1.75 m adult, and the hammer and bat have real weights</li>
+                <li><strong>Real sizes</strong>Each boxer is a 1.75 m adult, and the hammer and bat have real weights</li>
                 <li><strong>Sound</strong>Each thud and crack is made from what the physics did, with no recordings</li>
               </ul>
               <figcaption id="flow-caption">
-                One change, from my complaint to the live site. The agents' written rules require every check to pass.
+                One change, from my complaint to the live site. Written rules tell the agents which checks must pass first.
               </figcaption>
             </figure>
-            <ul class="shots">
-              <li>
-                <a class="shot" href="/screenshots/body-physics-app.jpg">
-                  <img
-                    src="/screenshots/body-physics-app-thumb.jpg"
-                    srcset="/screenshots/body-physics-app-thumb.jpg 480w, /screenshots/body-physics-app-medium.jpg 960w, /screenshots/body-physics-app.jpg 1280w"
-                    sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
-                    alt=""
-                    width="480"
-                    height="270"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="shot-caption">The game, with the sledgehammer in hand and the controls along the bottom</span>
-                </a>
-              </li>
-            </ul>
             <ul class="shots">
               <li>
                 <a class="shot" href="/screenshots/body-physics-layers.jpg">
                   <img
                     src="/screenshots/body-physics-layers-thumb.jpg"
-                    srcset="/screenshots/body-physics-layers-thumb.jpg 480w, /screenshots/body-physics-layers-medium.jpg 960w, /screenshots/body-physics-layers.jpg 998w"
+                    srcset="/screenshots/body-physics-layers-thumb.jpg 480w, /screenshots/body-physics-layers-medium.jpg 960w, /screenshots/body-physics-layers.jpg 1124w"
                     sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
                     alt=""
                     width="480"
-                    height="385"
+                    height="384"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="shot-caption">The body as players see it, and a see-through view used only for checking: the muscle mesh and the bones underneath</span>
+                  <span class="shot-caption">The body as players see it, and a see-through view used only for checking, with the muscles and the bones underneath</span>
                 </a>
               </li>
             </ul>
@@ -158,32 +280,34 @@
                 <a class="shot" href="/screenshots/body-physics-bruise.jpg">
                   <img
                     src="/screenshots/body-physics-bruise-thumb.jpg"
-                    srcset="/screenshots/body-physics-bruise-thumb.jpg 480w, /screenshots/body-physics-bruise-medium.jpg 960w, /screenshots/body-physics-bruise.jpg 1048w"
+                    srcset="/screenshots/body-physics-bruise-thumb.jpg 480w, /screenshots/body-physics-bruise-medium.jpg 960w, /screenshots/body-physics-bruise.jpg 1044w"
                     sizes="(min-width: 653px) 580px, calc(100vw - 50px)"
                     alt=""
                     width="480"
-                    height="339"
+                    height="294"
                     loading="lazy"
                     decoding="async"
                   />
-                  <span class="shot-caption">After a moderate sledgehammer swing on the upper arm, the skin turns red at once (left). 17&nbsp;minutes later, the bruise has fully developed, as a real one does (right). No bone broke.</span>
+                  <span class="shot-caption">After a moderate swing of the sledgehammer at the back, the skin turns red at once (left). After 17&nbsp;simulated minutes, the bruise is fully developed (right). No bone broke.</span>
                 </a>
               </li>
             </ul>
 
             <h2>Try it</h2>
             <p>
-              The game runs in the browser, phones included, and nothing is installed. It shows simulated injuries,
-              including blood.
+              The game runs in the browser, phones included, and nothing is installed. You can box against the computer,
+              or against a friend on one keyboard, with game controllers, or with two phones. In the sandbox, you can try
+              a sledgehammer, a bat, and a knife on one boxer. Both show simulated injuries, including blood.
             </p>
             <div class="actions">
-              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/">Play it in your browser</a>
+              <a class="btn btn-primary" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/fight/">Play the boxing game</a>
+              <a class="btn" href="https://azizjonkasimov.github.io/realistic-human-body-deformation-physics/">Open the sandbox</a>
             </div>
-            <a class="video-card" href="https://www.youtube.com/watch?v=YSuN8D9t4ZI">
+            <a class="video-card" href="https://www.youtube.com/watch?v=A0crxeqfIg4">
               <span class="video-play" aria-hidden="true"><!-- include: partials/icons/play.svg --></span>
               <span class="video-text">
-                <strong>Watch the 4-minute update on YouTube</strong>
-                <span>The October 2026 version: a sledgehammer bruises the arm, then breaks it.</span>
+                <strong>Watch the 42-second video on YouTube</strong>
+                <span>How the AI learned to get up from the floor.</span>
               </span>
             </a>
 
@@ -191,13 +315,14 @@
             <ul>
               <li>
                 <strong>Tests state real outcomes.</strong> I'm not a doctor or a physicist, so a number alone tells
-                me little. Each test names what happens to a real person and the study it comes from. For example, a
-                slow push never breaks a bone, and a knife never breaks an arm or leg bone.
+                me little. Each injury test names what happens to a real person and the study it comes from. For
+                example, a slow push never breaks a bone, and a knife never breaks an arm or leg bone.
               </li>
               <li>
-                <strong>Real blows vary.</strong> Each test swing runs 45 times, with the aim moved a little and the
-                bones made weaker or stronger. An injury that happens "sometimes" in real life must happen in some of
-                the runs, not in all of them.
+                <strong>Real hits vary.</strong> Each scripted hit runs 45 times, with the aim moved a little and the
+                bones made weaker or stronger. Studies rarely give an exact rate, so each check uses a word: never,
+                rarely, sometimes, usually, or always. An injury that happens "sometimes" in real life must happen in
+                some of the runs, not in all of them.
               </li>
             </ul>
             <figure class="viz viz-wide sweep" aria-labelledby="sweep-title">
@@ -220,17 +345,22 @@
               </div>
               <div class="viz-side">
                 <ol class="viz-steps">
-                  <li><strong>Many aims.</strong> The swing runs again and again, its aim moved a little along the arm and across it. Each square is one run.</li>
-                  <li><strong>Weaker and stronger bones.</strong> The same aims run with bones a little weaker and a little stronger, as people's bones differ. That makes 45 runs.</li>
-                  <li><strong>Count, then compare.</strong> The study says this blow sometimes breaks the bone. So it must break in some of the 45 runs, but not in all of them. Here it broke in 16, so the test passes.</li>
+                  <li><strong>Many small shifts.</strong> The swing runs again and again, moved a little along its path and a little to each side. Each square is one run.</li>
+                  <li><strong>Weaker and stronger bones.</strong> The same swings run with bones a little weaker and a little stronger, as people's bones differ. That makes 45 runs.</li>
+                  <li><strong>Count, then compare.</strong> The study says this hit sometimes breaks the bone. So it must break in some of the 45 runs, but not in all of them. Here it broke in 9, so the test passes.</li>
                 </ol>
-                <p class="viz-note">An illustration: the 45 runs are set up as in the real tests, but the results are made up.</p>
+                <p class="viz-note">The real results of one test, from December 2026: a sledgehammer swung at about 3 meters a second at a raised forearm.</p>
               </div>
             </figure>
             <ul>
               <li>
-                <strong>Pictures, not numbers.</strong> The app can save screenshots and film strips by itself. I
-                judge every visual change from them, and a problem that the tests miss becomes a new test.
+                <strong>The computer plays fair.</strong> The computer opponent knows only what the player can see, never
+                which button the player presses, and it reacts a moment late, as a person does. A punch is faster than
+                anyone can react, so the computer watches for the step that comes before it.
+              </li>
+              <li>
+                <strong>Films, not numbers.</strong> The game can take pictures and record films by itself. I judge
+                every visual change from them, and a problem that the tests miss becomes a new test.
               </li>
               <li>
                 <strong>The browser must match the desktop.</strong> A script plays every test in the Windows app and
@@ -238,8 +368,8 @@
                 a math function that rounds differently on each platform, and replaced it.
               </li>
               <li>
-                <strong>Learn from others, then measure.</strong> The way knife cuts open comes from Rapier, an
-                open-source physics engine. The way blood runs down the skin comes from the game Overgrowth. When I
+                <strong>Learn from others, then measure.</strong> The method for torn skin comes from Rapier, an
+                open-source physics engine. The method for blood on the skin comes from the game Overgrowth. When I
                 tried moving the whole simulation onto Rapier, it ran faster but passed fewer tests, so I kept my own
                 engine.
               </li>
@@ -247,23 +377,27 @@
 
             <h2>Status</h2>
             <ul class="metric-grid">
-              <li><span class="num">27</span><span class="lbl">scripted test swings, replayed after every change</span></li>
-              <li><span class="num">45</span><span class="lbl">runs of each swing, with the aim and the bones varied</span></li>
+              <li><span class="num">100</span><span class="lbl">test fights that every new version plays before it goes live</span></li>
+              <li><span class="num">61/63</span><span class="lbl">injury checks that agree with the research, in December 2026</span></li>
               <li><span class="num">60</span><span class="lbl">physics steps a second, on the visitor's own device</span></li>
             </ul>
             <p>
-              As of October 2026, almost every injury happens about as often as the research says. The test report
-              lists the checks that the engine cannot meet yet. For example, a bat brought down on the shoulder never
-              breaks the collarbone, though in real life it usually does.
+              The test report lists the two checks that still fail. Both come from the boxer's belly, which gives way too
+              far: a hard punch there often opens the skin, where a real one would only leave a bruise.
             </p>
             <p>
-              The code, the tests, and the research behind them are public on
-              <a href="https://github.com/AzizjonKasimov/realistic-human-body-deformation-physics">GitHub</a>.
+              The AI still has a lot to learn. It can step, punch, and get up, but it cannot block or duck, and a player
+              who presses the punch buttons very fast beats every opponent.
+            </p>
+            <p>
+              The code, the tests, and the research behind them are public on GitHub:
+              <a href="https://github.com/AzizjonKasimov/realistic-human-body-deformation-physics">the physics engine</a> and
+              <a href="https://github.com/AzizjonKasimov/realistic-physics-fight">the boxing game</a>.
             </p>
 
             <p class="callout">
-              Apart from one bruise, the pictures on this page show the body before any blow. The game itself shows
-              simulated injuries, including blood.
+              Apart from one bruise, the pictures on this page show no injuries. The game and the sandbox show simulated
+              injuries, including blood.
             </p>
           </div>
 
