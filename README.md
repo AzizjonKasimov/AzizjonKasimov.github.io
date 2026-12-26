@@ -284,9 +284,9 @@ sentence you change.
 ### Hidden case study
 
 The Network App case study (`work/network-app/` in every language) has been hidden since
-2026-11-29: its app moved into Notes and its repository was deleted. Its pages stay in the repo but
-are not in `pages` in `site.mjs`, so they are not built, published, or in the sitemap, and nothing
-links to them. To bring it back, add it to `pages` again, restore its How I build card and the
+2026-11-29: its app moved into Butler (then called Notes) and its repository was deleted. Its pages
+stay in the repo but are not in `pages` in `site.mjs`, so they are not built, published, or in the
+sitemap, and nothing links to them. To bring it back, add it to `pages` again, restore its How I build card and the
 previous/next links from the commit that hid it, and update its links to the deleted repository.
 
 ## Social preview image and touch icon
